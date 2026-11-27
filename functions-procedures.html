@@ -1,0 +1,2021 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and procedures practice</title>
+<meta name="description" content="Scaffolded GCSE Python exercises on subroutines: procedures, functions, def, parameters, return values, and local and global variables.">
+<style>
+:root{
+  color-scheme: light;
+  --surface:#f3f3f3; --surface-card:#d9f3d0; --surface-plain:#ffffff;
+  --ink:#212121; --muted:#4a4a4a; --heading:#00642d; --card-border:#008741;
+  --accent:#008741; --accent-deep:#00642d; --on-accent:#ffffff; --label:#8cc841;
+  --mode:#e05d08; --err-ink:#9b1c1c; --err-bg:#fdecea; --err-line:#c0392b;
+  --ok-bg:#e9f7e4; --gap-bg:#eef9ea;
+  --font: Aptos, "Segoe UI", Arial, sans-serif;
+  --display: "Aptos Display", Aptos, "Segoe UI", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.5}
+b,strong{font-weight:700}
+code{font-family:var(--mono);font-size:.92em;background:#fff;border:1px solid #c9c9c9;border-radius:5px;padding:0 .3em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px}
+
+/* layout */
+.topbar{position:sticky;top:0;z-index:10;background:var(--surface-plain);border-bottom:2px solid var(--card-border)}
+.topbar-inner{display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;margin:0;white-space:nowrap}
+.progress{flex:1;min-width:160px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.bar{flex:1;height:12px;border-radius:6px;background:#e2e2e2;border:1px solid #b9b9b9;overflow:hidden}
+.bar > span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.pystatus{font-size:15px;padding:4px 10px;border-radius:999px;border:1px solid #9a9a9a;background:#fafafa;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.pystatus .dot{width:10px;height:10px;border-radius:50%;background:#9a9a9a}
+.pystatus.ready .dot{background:var(--accent)}
+.pystatus.offline .dot{background:var(--err-line)}
+.pystatus.loading .dot{background:#d9a400}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;min-height:calc(100vh - 120px)}
+nav.sections{background:var(--surface-plain);border-right:1px solid #d6d6d6;padding:16px 12px}
+nav.sections ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+nav.sections button{width:100%;text-align:left;background:none;border:2px solid transparent;border-radius:10px;padding:8px 10px;display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px}
+nav.sections button:hover{background:#f0f7ed}
+nav.sections button[aria-current="true"]{border-color:var(--card-border);background:var(--surface-card);font-weight:700}
+.navnum{flex:none;width:28px;height:28px;border-radius:50%;background:#e2e2e2;display:grid;place-items:center;font-weight:700;font-size:14px}
+.navdone .navnum{background:var(--accent);color:var(--on-accent)}
+.navlabel{flex:1;line-height:1.25}
+.navcount{font-size:13px;color:var(--muted);white-space:nowrap}
+main{padding:24px 32px 48px;max-width:980px;width:100%}
+footer.values{background:var(--accent);color:var(--on-accent);text-align:center;font-size:15px;padding:10px;border-bottom:12px solid var(--label)}
+
+@media (max-width: 880px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.sections{border-right:none;border-bottom:1px solid #d6d6d6;padding:8px 12px;overflow-x:auto}
+  nav.sections ol{flex-direction:row;gap:6px}
+  nav.sections button{white-space:nowrap;padding:6px 10px}
+  .navlabel,.navcount{display:none}
+  nav.sections button[aria-current="true"] .navlabel{display:inline}
+  main{padding:16px}
+  .topbar-inner{padding:8px 12px}
+}
+
+/* headings */
+.sechead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+h1.title{font-family:var(--display);font-size:34px;line-height:1.15;margin:0}
+.kicker{color:var(--muted);font-size:15px;margin:0 0 4px}
+.mode{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;border:2px solid var(--mode);border-radius:999px;padding:4px 12px 4px 8px;background:#fff}
+.mode svg{flex:none}
+
+/* cards */
+.card{background:var(--surface-card);border:2px solid var(--card-border);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px}
+.card h2,.plain h2{color:var(--heading);font-size:22px;margin:0 0 10px}
+.plain{background:var(--surface-plain);border:2px solid var(--ink);border-radius:var(--radius);padding:20px 24px;margin-bottom:24px}
+.key p{margin:0 0 12px;font-size:19px}
+details.key > summary{cursor:pointer;color:var(--heading);font-weight:700;font-size:22px;list-style:none;display:flex;align-items:center;gap:8px}
+details.key > summary::-webkit-details-marker{display:none}
+details.key > summary::before{content:"▾";display:inline-block;transition:transform .15s}
+details.key:not([open]) > summary::before{transform:rotate(-90deg)}
+details.key[open] > summary{margin-bottom:12px}
+.example{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.example .lbl,.lbl{font-size:15px;font-weight:700;color:var(--heading);margin:0 0 4px}
+@media (max-width:640px){.example{grid-template-columns:1fr}}
+.parts{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.parts li{background:#fff;border:1px solid #9cc79a;border-radius:10px;padding:8px 12px;font-size:16px}
+.parts code{font-weight:700}
+table.rt{border-collapse:collapse;margin:4px 0 14px;background:#fff;font-size:17px}
+table.rt th,table.rt td{border:1px solid var(--ink);padding:6px 12px;text-align:left}
+table.rt th{background:var(--label)}
+table.rt td.m{font-family:var(--mono)}
+.tip{margin:12px 0 0;padding:10px 14px;background:#fff;border:1px solid #9cc79a;border-radius:10px;font-size:17px}
+ul.qs{margin:6px 0 0;padding-left:1.2em;font-size:19px}
+
+/* code display */
+pre.code,pre.out{font-family:var(--mono);font-size:17px;line-height:1.55;margin:0;padding:12px 16px;border-radius:10px;overflow-x:auto;white-space:pre}
+pre.code{background:#fff;border:1px solid var(--ink)}
+pre.out{background:#1f2a24;color:#f1f7ef;border:1px solid #1f2a24;min-height:2.2em}
+pre.out.empty{color:#b9c7b4}
+.t-kw{color:#00642d;font-weight:700}
+.t-bi{color:#6b21a8}
+.t-str{color:#9a3412}
+.t-num{color:#1d4ed8}
+.t-com{color:#5b6660;font-style:italic}
+
+/* task */
+.taskhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.taskhead h2{margin:0}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:2px solid #8a8a8a;background:#fff;font-weight:700;font-size:15px;color:var(--ink);display:grid;place-items:center;padding:0}
+.stepper button.cur{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.stepper button.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.stepper button.helped{background:#fff;border-color:var(--accent);color:var(--heading)}
+.stepper button.plus{border-style:dashed}
+.stepper .stlabel{font-size:15px;color:var(--muted);margin-left:6px}
+.tag{font-size:14px;font-weight:700;border-radius:999px;padding:2px 10px;background:#fff;border:1px solid var(--card-border);color:var(--heading)}
+.plusbadge{display:inline-grid;place-items:center;min-width:40px;height:32px;padding:0 8px;border-radius:8px;background:var(--accent);color:#fff;font-weight:800;font-size:18px}
+.prompt{font-size:19px;margin:0 0 14px}
+.subq{font-weight:700;margin:16px 0 8px}
+
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.opt{background:#fff;border:2px solid #8a8a8a;border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.opt:hover{border-color:var(--ink)}
+.opt .olabel{font-size:14px;font-weight:700;color:var(--muted)}
+.opt pre{margin:0;font-family:var(--mono);font-size:16px;white-space:pre-wrap}
+.opt.wrong{border-color:var(--err-line);border-style:dashed;background:#fff7f6}
+.opt.wrong .olabel{color:var(--err-ink)}
+.opt.right{border-color:var(--accent);border-width:3px;background:var(--ok-bg)}
+.opt.right .olabel{color:var(--heading)}
+
+.gapcode input{font-family:var(--mono);font-size:17px;padding:1px 4px;border:2px solid var(--card-border);border-radius:5px;background:var(--gap-bg);color:var(--ink);text-align:center;margin:0 1px}
+.gapcode input.bad{border-color:var(--err-line);border-style:dashed;background:#fff7f6}
+.gapcode input.good{border-color:var(--accent);background:#d9f3d0}
+
+.parsons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.parsons li{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #8a8a8a;border-radius:10px;padding:6px 8px}
+.parsons li.dragging{opacity:.5}
+.parsons li.over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.parsons .grip{cursor:grab;color:#6a6a6a;font-size:20px;padding:0 4px;user-select:none}
+.parsons .pline{flex:1;font-family:var(--mono);font-size:17px;white-space:pre;overflow-x:auto}
+.parsons .ind{display:inline-block;border-left:2px dotted #9cc79a}
+.parsons .ctl{display:flex;gap:4px}
+.parsons .ctl button{width:36px;height:34px;border-radius:8px;border:1px solid var(--ink);background:#fafafa;font-size:16px;padding:0}
+.parsons .ctl button:disabled{opacity:.35;cursor:default}
+
+table.trace{border-collapse:collapse;background:#fff;margin:8px 0}
+table.trace th,table.trace td{border:1px solid var(--ink);padding:6px 10px;text-align:center}
+table.trace th{background:var(--label);font-family:var(--mono);font-size:16px}
+table.trace td.pass{font-size:14px;color:var(--muted);text-align:left}
+table.trace input{width:90px;font-family:var(--mono);font-size:17px;text-align:center;border:2px solid var(--card-border);border-radius:5px;background:var(--gap-bg);padding:2px}
+table.trace input.bad{border-color:var(--err-line);border-style:dashed;background:#fff7f6}
+table.trace input.good{border-color:var(--accent);background:#d9f3d0}
+table.trace .given{font-family:var(--mono);font-size:17px}
+.traceout{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700}
+.traceout input{width:110px;font-family:var(--mono);font-size:17px;border:2px solid var(--card-border);border-radius:5px;background:var(--gap-bg);padding:2px 6px}
+.traceout input.bad{border-color:var(--err-line);border-style:dashed}
+.traceout input.good{border-color:var(--accent);background:#d9f3d0}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.twocol{grid-template-columns:1fr}}
+
+/* editor */
+.editor{display:flex;border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}
+.gutter{flex:none;padding:12px 8px 12px 10px;text-align:right;font-family:var(--mono);font-size:17px;line-height:1.55;color:#7a7a7a;background:#f4f4f4;border-right:1px solid #d0d0d0;user-select:none;overflow:hidden;white-space:pre}
+.editor textarea{flex:1;border:none;outline:none;resize:vertical;padding:12px 14px;font-family:var(--mono);font-size:17px;line-height:1.55;color:var(--ink);background:#fff;white-space:pre;overflow-wrap:normal;overflow-x:auto;tab-size:4;min-height:8em}
+.editor:focus-within{box-shadow:0 0 0 3px #1a5fb4}
+.gutter .errline{color:#fff;background:var(--err-line);border-radius:3px;padding:0 3px}
+.expected{margin-bottom:16px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btn{border-radius:10px;padding:9px 18px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:17px}
+.btn:hover{background:#f0f0f0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep)}
+.btn.quiet{border-color:#9a9a9a;font-weight:400}
+.btn:disabled{opacity:.5;cursor:default}
+.outwrap .lbl{color:var(--ink)}
+.offline-note{background:#fff8e1;border:2px solid #b58500;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:17px}
+.paste textarea{width:100%;min-height:6em;font-family:var(--mono);font-size:16px;border:2px solid var(--ink);border-radius:10px;padding:10px}
+
+/* feedback */
+.fb{margin-top:14px}
+.fb:empty{display:none}
+.msg{border-radius:12px;padding:12px 16px;border:2px solid;font-size:18px}
+.msg h3{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:8px}
+.msg p{margin:4px 0}
+.msg.ok{background:var(--ok-bg);border-color:var(--accent)}
+.msg.ok h3{color:var(--heading)}
+.msg.bad{background:var(--err-bg);border-color:var(--err-line)}
+.msg.bad h3{color:var(--err-ink)}
+.msg.info{background:#fff;border-color:#8a8a8a}
+.msg .raw{font-family:var(--mono);font-size:14px;color:#5a2a2a;margin-top:6px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media (max-width:640px){.diff{grid-template-columns:1fr}}
+.diff pre{background:#fff;border:1px solid var(--ink);border-radius:8px;padding:8px 10px;margin:0;font-family:var(--mono);font-size:15px;white-space:pre;overflow-x:auto}
+.diff mark{background:#ffe1dc;color:var(--err-ink);font-weight:700}
+.hints{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.hint{background:#fff;border:1px solid #9cc79a;border-left-width:1px;border-radius:10px;padding:8px 12px;font-size:17px}
+.hint b.hl{color:var(--heading)}
+.solution{margin-top:10px}
+.nav-next{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+
+/* intro & summary */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:19px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:17px}
+table.summary{border-collapse:collapse;width:100%;background:#fff;font-size:17px}
+table.summary th,table.summary td{border:1px solid var(--ink);padding:8px 12px;text-align:left}
+table.summary th{background:var(--label)}
+table.summary td.n{text-align:center;font-weight:700}
+.bigstat{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 16px}
+.bigstat div{background:#fff;border:2px solid var(--card-border);border-radius:12px;padding:10px 18px;min-width:150px}
+.bigstat b{display:block;font-size:30px;color:var(--heading);font-family:var(--display)}
+.stamp{font-size:15px;color:var(--muted);margin-top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.keyhint{font-weight:400;font-size:16px;color:var(--ink)}
+.parsons{max-width:760px}
+pre.out.exp{background:#fff;color:var(--ink);border:2px dashed #6a6a6a}
+h1.title:focus{outline:none}
+.edgrid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+@media (max-width:760px){.edgrid{grid-template-columns:1fr}}
+.inputs textarea{width:100%;font-family:var(--mono);font-size:17px;line-height:1.55;border:2px solid var(--card-border);border-radius:10px;background:var(--gap-bg);padding:10px 12px;resize:vertical;min-height:7em}
+.inote{font-size:15px;color:var(--muted);margin:6px 0 0}
+.inputs label{display:block}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="brand">Functions and procedures</p>
+    <div class="progress"><div class="bar" id="bar" role="progressbar" aria-label="Tasks completed"><span></span></div><span id="progtext"></span></div>
+    <div class="pystatus loading" id="pystatus" role="status"><span class="dot" aria-hidden="true"></span><span id="pytext">Python loading…</span></div>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sections" aria-label="Sections"><ol id="navlist"></ol></nav>
+  <main id="main"></main>
+</div>
+<footer class="values">Aspiration · Respect · Kindness</footer>
+<script>
+/* ===== Lesson content ===== */
+const SECTIONS = [
+{
+id: "s1", title: "Recall, and why subroutines",
+key: "Subroutines are built from things you already know: **variables** store values, **selection** (`if`, `elif`, `else`) makes decisions, and **loops** (`for`, `while`) repeat. A **subroutine** is a **named block of code** that does one job. You write it once, then **call** it by its name whenever you need it.",
+questions: [
+  "**Reuse**: write the code once and call it as many times as you like.",
+  "**Decomposition**: break a big problem into smaller jobs, one subroutine for each.",
+  "**Easier testing**: you can test each subroutine on its own.",
+  "**Easier maintenance**: to fix or change something, you change it in **one place** and every call uses the new version."
+],
+example: `score = 0
+for i in range(3):
+    score = score + 5
+if score >= 15:
+    print("Pass: " + str(score))
+else:
+    print("Try again")`,
+exampleOut: "Pass: 15",
+tip: "This section is a warm-up on things you have already learned. If you get stuck, look back at your **for loops** and **while loops** pages.",
+tasks: [
+{ id: "s1-1", type: "predict", title: "Predict",
+  prompt: "Warm-up: variables and loops. What will this program print?",
+  code: `total = 0
+for n in range(1, 4):
+    total = total + n
+print(total)`,
+  options: [
+      { out: "6", fb: "Yes. `n` is 1, 2, then 3, so `total` is 1 + 2 + 3 = 6. The print is **not indented**, so it runs once, after the loop." },
+      { out: "10", fb: "`range(1, 4)` stops **before** 4, so `n` is only 1, 2 and 3." },
+      { out: "1\n3\n6", fb: "The print is **not indented**, so it isn't inside the loop. It runs once, at the end." },
+      { out: "3", fb: "3 is the last value of `n`. The program prints `total`." }
+    ],
+  answer: 0 },
+{ id: "s1-2", type: "predict", title: "Predict",
+  prompt: "Warm-up: selection. What will this program print?",
+  code: `age = 15
+if age >= 16:
+    print("You can apply")
+elif age >= 13:
+    print("Ask a parent")
+else:
+    print("Too young")`,
+  options: [
+      { out: "You can apply", fb: "Is `15 >= 16` True? No, so the first branch is skipped." },
+      { out: "Ask a parent\nToo young", fb: "Only **one** branch of an if, elif, else ever runs. Once one is True, the rest are skipped." },
+      { out: "Ask a parent", fb: "Yes. `15 >= 16` is False, then `15 >= 13` is True, so that branch runs and the rest are skipped." },
+      { out: "Too young", fb: "`else` only runs if **every** condition above it was False. Check `15 >= 13`." }
+    ],
+  answer: 2 },
+{ id: "s1-3", type: "gap", title: "Fill the gaps",
+  prompt: "Warm-up: while loops. Complete the program so it prints **3, 2, 1**.",
+  code: `count = [[0]]
+while count [[1]] 0:
+    print(count)
+    count = count - 1`,
+  gaps: [
+      { accept: ["3"], w: 3 },
+      { accept: [">", "!="], w: 3 }
+    ],
+  output: "3\n2\n1",
+  hints: ["The first number printed is the start value.", "The loop should keep going while `count` is **bigger than** 0. Should 0 be printed?"] },
+{ id: "s1-4", type: "predict", title: "Why subroutines?",
+  prompt: "A program prints the same 4-line menu in **6 different places**. One line of the menu has a spelling mistake. Why does putting the menu in a subroutine help most here?",
+  choose: "Choose the best answer:",
+  options: [
+      { out: "The program will run faster.", fb: "Speed isn't the point. The computer still runs the same lines." },
+      { out: "You fix the spelling in one place, and every call uses the fixed version.", fb: "Yes. This is **easier maintenance**: one change, and all 6 calls use the new version." },
+      { out: "You no longer need to test the program.", fb: "You still need to test. Subroutines make testing **easier**, because you can test each one on its own." },
+      { out: "Python only lets you print a menu from a subroutine.", fb: "Python lets you print anything, anywhere. Subroutines are about organising your code." }
+    ],
+  answer: 1 },
+{ id: "s1-5", type: "predict", title: "Decomposition",
+  prompt: "A team is writing a quiz game. Which plan uses **decomposition**?",
+  choose: "Choose the best answer:",
+  options: [
+      { out: "Write the whole game as one long program, top to bottom.", fb: "That is one big block, not broken down. It would be hard to test and to share out." },
+      { out: "Copy and paste the question code for every question.", fb: "That repeats code. If one copy has a bug, you have to fix every copy." },
+      { out: "Split it into subroutines: show_question, check_answer, update_score and show_results.", fb: "Yes. **Decomposition** means breaking a big problem into smaller jobs. Each subroutine can be written and tested on its own, even by different people." },
+      { out: "Ask the best programmer to write it all.", fb: "That is about who writes it, not how the problem is broken down." }
+    ],
+  answer: 2 },
+{ id: "s1-6", type: "code", kind: "Modify",
+  title: "Modify",
+  prompt: "Warm-up: this program prints the **even** numbers from 1 to 5. Change it so it checks the numbers **1 to 9** and prints the **odd** ones.",
+  starter: `for i in range(1, 6):
+    if i % 2 == 0:
+        print(str(i) + " is even")`,
+  expected: "1 is odd\n3 is odd\n5 is odd\n7 is odd\n9 is odd",
+  require: [
+      { re: "for\\s+\\w+\\s+in", msg: "Keep the for loop: it should do the repeating for you." },
+      { re: "if\\s", msg: "Keep the if: it should decide which numbers to print." }
+    ],
+  hints: ["`range(1, 6)` stops **before** 6. What do you need to reach 9?", "A number is odd when `i % 2` is **1**.", "Don't forget to change the text inside the quotes."],
+  solution: `for i in range(1, 10):
+    if i % 2 == 1:
+        print(str(i) + " is odd")` },
+{ id: "s1-7", type: "code", kind: "Make",
+  title: "Make",
+  prompt: "Warm-up: use a loop to print the **4 times table**, from `4 x 1 = 4` to `4 x 5 = 20`.",
+  starter: "# Write your program here\n",
+  expected: `4 x 1 = 4
+4 x 2 = 8
+4 x 3 = 12
+4 x 4 = 16
+4 x 5 = 20`,
+  require: [
+      { re: "(for|while)\\s", msg: "Use a loop to do the repeating." }
+    ],
+  hints: ["`for i in range(1, 6):` gives you 1 to 5.", "Join the parts with +: `\"4 x \" + str(i) + \" = \" + str(4 * i)`"],
+  solution: `for i in range(1, 6):
+    print("4 x " + str(i) + " = " + str(4 * i))` },
+{ id: "s1-8", type: "code", kind: "Make",
+  title: "Clap",
+  plus: true,
+  prompt: "Print the numbers **1 to 10**, but print **Clap** instead of any number that is a **multiple of 3**.",
+  starter: "# Write your program here\n",
+  expected: "1\n2\nClap\n4\n5\nClap\n7\n8\nClap\n10",
+  require: [
+      { re: "(for|while)\\s", msg: "Use a loop." },
+      { re: "if\\s", msg: "Use an if to decide what to print." }
+    ],
+  hints: ["A number is a multiple of 3 when `n % 3 == 0`.", "Inside the loop: if it's a multiple of 3 print Clap, **else** print the number."],
+  solution: `for n in range(1, 11):
+    if n % 3 == 0:
+        print("Clap")
+    else:
+        print(n)` }
+]},
+
+{
+id: "s2", title: "Procedures: def and calling",
+key: "A **procedure** is a subroutine that does a job but does **not** send a value back. You write it with **def**, a name, brackets and a colon. The indented lines underneath are its **body**. Writing the def doesn't run the body: it only runs when you **call** the procedure, by writing its name **with brackets**. Python reads from the top, so the **def** must come **before** the first call.",
+example: `def greet():
+    print("Hello")
+    print("Welcome to Computing")
+
+greet()
+greet()`,
+exampleOut: "Hello\nWelcome to Computing\nHello\nWelcome to Computing",
+parts: [
+  ["def greet():", "**def** is short for **define**. Then the **name**, **brackets** and a **colon**."],
+  ["print(\"Hello\")", "the **body** is indented under the def line. It doesn't run yet."],
+  ["greet()", "a **call**: the name with brackets, not indented. Each call runs the whole body, so there are two greetings."]
+],
+tip: "In Python we call both procedures and functions **functions**, and both are written with **def**. In the exam, use the words **procedure** and **function** correctly.",
+tasks: [
+{ id: "s2-1", type: "predict", title: "Predict",
+  prompt: "What will this program print?",
+  code: `def stars():
+    print("*****")
+
+print("Start")
+stars()
+print("End")`,
+  options: [
+      { out: "*****\nStart\nEnd", fb: "The def line only **defines** the procedure. Its body runs when it is **called**, which is after Start." },
+      { out: "Start\n*****\nEnd", fb: "Yes. Python skips over the body when it reads the def. `stars()` calls it between Start and End." },
+      { out: "Start\nEnd", fb: "`stars()` is a **call**, so the body does run." },
+      { out: `Start
+stars()
+End`, fb: "`stars()` has no quotes, so it isn't text. It is a call that runs the procedure." }
+    ],
+  answer: 1 },
+{ id: "s2-2", type: "predict", title: "Predict",
+  prompt: "Look carefully at the line after the def. What will this program print?",
+  code: `def beep():
+    print("Beep!")
+
+beep
+print("Done")`,
+  options: [
+      { out: "Beep!\nDone", fb: "Look again at `beep`. Without brackets, it isn't a call." },
+      { out: "beep\nDone", fb: "There is no print around `beep`, so its name isn't printed." },
+      { out: "Done", fb: "Yes. Without brackets, `beep` just names the subroutine. It is **not a call**, so the body never runs. Python doesn't even give an error, which makes this bug easy to miss. Always add the brackets: `beep()`" },
+      { out: "Beep!\nBeep!\nDone", fb: "The body can run at most once here, and it only runs if there is a call **with brackets**." }
+    ],
+  answer: 2 },
+{ id: "s2-3", type: "predict", title: "Predict",
+  prompt: "What happens when this program runs?",
+  code: `say_hi()
+
+def say_hi():
+    print("Hi there")`,
+  options: [
+      { out: "Hi there", fb: "Python runs from the top. On line 1 it hasn't read the def yet, so it doesn't know `say_hi`." },
+      { out: "(nothing is printed)", fb: "The call on line 1 does try to run. Something goes wrong first." },
+      { out: "Hi there\nHi there", fb: "There is only one call, and it comes too early." },
+      { out: "NameError: name 'say_hi' is not defined", fb: "Yes. Python reads from the top. When it reaches `say_hi()` on line 1, the def hasn't happened yet. **Define before you call.**" }
+    ],
+  answer: 3 },
+{ id: "s2-4", type: "gap", title: "Fill the gaps",
+  prompt: "Complete the program so it prints a line, then **Menu**, then another line.",
+  code: `[[0]] line()[[1]]
+    print("----------")
+
+line[[2]]
+print("Menu")
+line()`,
+  gaps: [
+      { accept: ["def"], w: 4 },
+      { accept: [":"], w: 2 },
+      { accept: ["()"], w: 3 }
+    ],
+  output: "----------\nMenu\n----------",
+  hints: ["Which keyword **defines** a subroutine?", "The def line ends with the same punctuation as an if or for line.", "A call needs **brackets** after the name."] },
+{ id: "s2-5", type: "parsons", title: "Put in order",
+  prompt: "Put the lines in order so the program prints the output shown. Drag the lines, or use the arrow buttons. The chorus is a procedure.",
+  lines: [["def chorus():", 0], ["print(\"La la la\")", 1], ["print(\"Oh yeah\")", 1], ["print(\"Verse one\")", 0], ["chorus()", 0], ["print(\"Verse two\")", 0], ["chorus()", 0]],
+  fixedIndent: true,
+  start: [3, 4, 1, 6, 0, 5, 2],
+  solutions: [[0, 1, 2, 3, 4, 5, 6], [0, 1, 2, 3, 6, 5, 4], [3, 0, 1, 2, 4, 5, 6], [3, 0, 1, 2, 6, 5, 4]],
+  output: "Verse one\nLa la la\nOh yeah\nVerse two\nLa la la\nOh yeah",
+  hints: ["The **def** and its body must come **before** the first call.", "Put the def at the top, with its two indented lines straight under it.", "Then: Verse one, the chorus, Verse two, the chorus."] },
+{ id: "s2-6", type: "code", kind: "Modify",
+  title: "Modify",
+  prompt: "Change the procedure so the banner says **Year 11 quiz**. Then **call** it again, so the banner appears **twice**.",
+  starter: `def banner():
+    print("**********")
+    print("Year 10 quiz")
+    print("**********")
+
+banner()`,
+  expected: "**********\nYear 11 quiz\n**********\n**********\nYear 11 quiz\n**********",
+  require: [
+      { re: "def\\s+banner\\s*\\(\\s*\\)\\s*:", msg: "Keep the `banner` procedure." },
+      { re: "\\nbanner\\(\\)[\\s\\S]*\\nbanner\\(\\)", msg: "Show the banner twice by **calling** `banner()` twice, not by copying the print lines." }
+    ],
+  hints: ["There are two jobs: change the text inside the procedure, and add a call.", "A call is the name with brackets, on its own line, **not** indented: `banner()`"],
+  solution: `def banner():
+    print("**********")
+    print("Year 11 quiz")
+    print("**********")
+
+banner()
+banner()` },
+{ id: "s2-7", type: "code", kind: "Make",
+  title: "Make",
+  prompt: "Write a procedure called `countdown` that uses a loop to print **3, 2, 1** and then **Go!**. Call it **twice**.",
+  starter: "# Write your procedure here\n",
+  expected: "3\n2\n1\nGo!\n3\n2\n1\nGo!",
+  require: [
+      { re: "def\\s+countdown\\s*\\(\\s*\\)\\s*:", msg: "Define a procedure called `countdown` with `def countdown():`" },
+      { re: "(for|while)\\s", msg: "Use a loop inside the procedure to count down." },
+      { re: "\\ncountdown\\(\\)[\\s\\S]*\\ncountdown\\(\\)", msg: "**Call** `countdown()` twice." }
+    ],
+  hints: ["Start with `def countdown():` and indent everything that belongs to it.", "Inside, a for loop can count down: `for i in range(3, 0, -1):`", "Print Go! **after** the loop but still **inside** the procedure. Then add two calls at the bottom, not indented."],
+  solution: `def countdown():
+    for i in range(3, 0, -1):
+        print(i)
+    print("Go!")
+
+countdown()
+countdown()` },
+{ id: "s2-8", type: "code", kind: "Fix",
+  title: "Two bugs",
+  plus: true,
+  prompt: "This program should print the rules, then **Let's play**, then the rules again. It has **two** bugs. Run it, read the error, and fix both.",
+  starter: `show_rules()
+
+def show_rules():
+    print("Rule 1: be kind")
+    print("Rule 2: take turns")
+
+print("Let's play")
+show_rules`,
+  expected: "Rule 1: be kind\nRule 2: take turns\nLet's play\nRule 1: be kind\nRule 2: take turns",
+  require: [
+      { re: "def\\s+show_rules", msg: "Keep the `show_rules` procedure." },
+      { re: "\\nshow_rules\\(\\)[\\s\\S]*\\nshow_rules\\(\\)", msg: "Call `show_rules()` twice, with brackets." }
+    ],
+  forbid: [
+      { re: "Rule 1[\\s\\S]*Rule 1", msg: "Don't copy the print lines. **Call** the procedure instead." }
+    ],
+  hints: ["The first bug: where is the first call compared with the def?", "Move the def (and its body) to the **top**, and put the first call after it.", "The second bug is on the last line. What does every call need?"],
+  solution: `def show_rules():
+    print("Rule 1: be kind")
+    print("Rule 2: take turns")
+
+show_rules()
+print("Let's play")
+show_rules()` }
+]},
+
+{
+id: "s3", title: "Passing values in",
+key: "You can **pass values in** to a subroutine, so it can do its job with different data each time. The names in the brackets of the **def** line are **parameters**: they work like variables inside the subroutine. The values in the brackets of a **call** are **arguments**: they are copied into the parameters, **in order**. The names **don't have to match**.",
+example: `def greet(name, times):
+    for i in range(times):
+        print("Hi " + name)
+
+greet("Sam", 2)
+person = "Ali"
+greet(person, 1)`,
+exampleOut: "Hi Sam\nHi Sam\nHi Ali",
+parts: [
+  ["name, times", "the **parameters**, in the def line."],
+  ["\"Sam\", 2", "the **arguments**, in the call. \"Sam\" goes into `name` and 2 goes into `times`: first to first, second to second."],
+  ["greet(person, 1)", "the argument can be a variable with a **different name**. Its value, \"Ali\", is copied into `name`."]
+],
+tip: "**Parameter** is the name in the def line; **argument** is the value you pass in when you call. You need the words for the exam, but the big idea is simple: values go in, **in order**.",
+tasks: [
+{ id: "s3-1", type: "predict", title: "Predict",
+  prompt: "What will this program print?",
+  code: `def double(n):
+    print(n * 2)
+
+double(4)
+double(10)`,
+  options: [
+      { out: "8\n20", fb: "Yes. The first call puts 4 into `n`, the second puts 10 into `n`. Each call prints double." },
+      { out: "4\n10", fb: "Those are the values passed in. The procedure prints `n * 2`." },
+      { out: "n * 2\nn * 2", fb: "`n * 2` has no quotes, so Python works it out." },
+      { out: "8", fb: "There are **two** calls, and each one runs the body." }
+    ],
+  answer: 0 },
+{ id: "s3-2", type: "predict", title: "Predict",
+  prompt: "The variable and the parameter have **different names**. What happens?",
+  code: `def show_score(points):
+    print("Score: " + str(points))
+
+my_score = 7
+show_score(my_score)`,
+  options: [
+      { out: "NameError: name 'points' is not defined", fb: "`points` is the parameter. The call copies a value into it, so it does exist inside the procedure." },
+      { out: "Score: my_score", fb: "`my_score` has no quotes, so its **value** is passed in, not its name." },
+      { out: "Score: 7", fb: "Yes. The names **don't have to match**. The value of `my_score`, 7, is copied into the parameter `points`." },
+      { out: "Score: points", fb: "`points` is inside `str()`, with no quotes, so Python uses the value it holds." }
+    ],
+  answer: 2 },
+{ id: "s3-3", type: "predict", title: "Predict",
+  prompt: "Values are matched **in order**. What will this print?",
+  code: `def subtract(a, b):
+    print(a - b)
+
+subtract(10, 3)
+subtract(3, 10)`,
+  options: [
+      { out: "7\n7", fb: "Order matters. In the second call, `a` is 3 and `b` is 10." },
+      { out: "7\n-7", fb: "Yes. First call: 10 - 3. Second call: the first value, 3, goes into `a`, so it is 3 - 10." },
+      { out: "13\n13", fb: "The procedure takes away: `a - b`." },
+      { out: "7", fb: "There are two calls, so two lines are printed." }
+    ],
+  answer: 1 },
+{ id: "s3-4", type: "gap", title: "Fill the gaps",
+  prompt: "Complete the program so it prints **Area: 12**, then **Area: 10**.",
+  code: `def area(width, [[0]]):
+    print("Area: " + str(width * height))
+
+area(3, 4)
+area([[1]], 2)`,
+  gaps: [
+      { accept: ["height"], w: 7 },
+      { accept: ["5"], w: 3 }
+    ],
+  output: "Area: 12\nArea: 10",
+  hints: ["The body uses two parameters. One is `width`. What is the other?", "In the second call, `height` is 2. What `width` gives an area of 10?"] },
+{ id: "s3-5", type: "trace", title: "Trace table",
+  prompt: "The call passes **4** into `n`. Fill in the trace table, one row per time round the loop. The first row is done for you.",
+  code: `def total_to(n):
+    total = 0
+    for i in range(1, n + 1):
+        total = total + i
+    print(total)
+
+total_to(4)`,
+  columns: ["i", "total"],
+  rows: [[["1", 1], ["1", 1]], [["2"], ["3"]], [["3"], ["6"]], [["4"], ["10"]]],
+  outputAccept: ["10"],
+  hints: ["`n` is 4, so `range(1, n + 1)` is 1, 2, 3, 4.", "Each row, add `i` to the total: 1, then 1 + 2, then…", "The print is after the loop, so it prints the final total once."] },
+{ id: "s3-6", type: "code", kind: "Modify",
+  title: "Modify",
+  prompt: "Add a second parameter, `room`, so the procedure prints which room to go to. Then change the calls so the program prints the output shown.",
+  starter: `def welcome(name):
+    print("Welcome, " + name)
+
+welcome("Amir")
+welcome("Bea")`,
+  expected: "Welcome, Amir. Go to room 12\nWelcome, Bea. Go to room 7",
+  require: [
+      { re: "def\\s+welcome\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)", msg: "Give `welcome` **two** parameters: `def welcome(name, room):`" },
+      { re: "welcome\\([^)]*,\\s*12\\s*\\)", msg: "Pass the room number into the call, e.g. `welcome(\"Amir\", 12)`" }
+    ],
+  hints: ["The def line becomes `def welcome(name, room):`", "The room is a number, so join it with `str(room)`.", "Each call now needs two values: `welcome(\"Amir\", 12)`"],
+  solution: `def welcome(name, room):
+    print("Welcome, " + name + ". Go to room " + str(room))
+
+welcome("Amir", 12)
+welcome("Bea", 7)` },
+{ id: "s3-7", type: "code", kind: "Make",
+  title: "Make",
+  prompt: "Write a procedure `times_table(n)` that prints the `n` times table from 1 to 5, like `3 x 1 = 3`. Call it with **3**, then with **7**.",
+  starter: "# Write your procedure here\n",
+  expected: `3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35`,
+  require: [
+      { re: "def\\s+times_table\\s*\\(\\s*\\w+\\s*\\)\\s*:", msg: "Define `times_table` with **one** parameter: `def times_table(n):`" },
+      { re: "(for|while)\\s", msg: "Use a loop inside the procedure." },
+      { re: "times_table\\(\\s*3\\s*\\)[\\s\\S]*times_table\\(\\s*7\\s*\\)", msg: "Call `times_table(3)`, then `times_table(7)`." }
+    ],
+  hints: ["Start with `def times_table(n):`", "Inside it: `for i in range(1, 6):` and print `str(n) + \" x \" + str(i) + \" = \" + str(n * i)`", "Two calls at the bottom, not indented."],
+  solution: `def times_table(n):
+    for i in range(1, 6):
+        print(str(n) + " x " + str(i) + " = " + str(n * i))
+
+times_table(3)
+times_table(7)` },
+{ id: "s3-8", type: "code", kind: "Make",
+  title: "Grades",
+  plus: true,
+  prompt: "Write a procedure `grade(mark)` that prints the mark and a grade: **Merit** for 70 or more, **Pass** for 50 or more, otherwise **Fail**. Call it with **45**, **62** and **88**.",
+  starter: "# Write your procedure here\n",
+  expected: "45: Fail\n62: Pass\n88: Merit",
+  require: [
+      { re: "def\\s+grade\\s*\\(\\s*\\w+\\s*\\)\\s*:", msg: "Define `grade` with one parameter: `def grade(mark):`" },
+      { re: "elif", msg: "Use if, elif and else to choose the grade." }
+    ],
+  hints: ["Check the **highest** grade first: `if mark >= 70:`", "Then `elif mark >= 50:`, then `else:`", "Print like this: `print(str(mark) + \": Merit\")`"],
+  solution: `def grade(mark):
+    if mark >= 70:
+        print(str(mark) + ": Merit")
+    elif mark >= 50:
+        print(str(mark) + ": Pass")
+    else:
+        print(str(mark) + ": Fail")
+
+grade(45)
+grade(62)
+grade(88)` }
+]},
+
+{
+id: "s4", title: "Functions return a value",
+key: "A **function** is a subroutine that **returns** a value: it sends an answer **back** to the line that called it, using the **return** keyword. You can then **store** the answer in a variable, **print** it, or use it in a **calculation**. When Python reaches `return`, the function stops straight away.",
+example: `def add(a, b):
+    total = a + b
+    return total
+
+answer = add(3, 4)
+print("Answer: " + str(answer))
+print(add(10, 5) * 2)`,
+exampleOut: "Answer: 7\n30",
+parts: [
+  ["return total", "sends the value of `total` **back** to where the function was called."],
+  ["answer = add(3, 4)", "the returned value, 7, is **stored** in `answer`."],
+  ["add(10, 5) * 2", "the returned value, 15, is **used in a calculation**."]
+],
+tip: "**print** shows a value on the screen for a person to read. **return** hands a value back to the **program** so it can use it. A function that only prints gives the rest of the program nothing to work with.",
+tasks: [
+{ id: "s4-1", type: "predict", title: "Predict",
+  prompt: "What will this program print?",
+  code: `def triple(n):
+    return n * 3
+
+x = triple(5)
+print(x + 1)`,
+  options: [
+      { out: "15", fb: "The returned value, 15, is stored in `x`. Then the program prints `x + 1`." },
+      { out: "15\n16", fb: "`return` doesn't print anything. It only hands the value back." },
+      { out: "16", fb: "Yes. `triple(5)` returns 15, which is stored in `x`. Then `x + 1` is printed." },
+      { out: "x + 1", fb: "No quotes, so Python works out `x + 1`." }
+    ],
+  answer: 2 },
+{ id: "s4-2", type: "predict", title: "Predict",
+  prompt: "This function works out an answer. What will the program print?",
+  code: `def square(n):
+    answer = n * n
+
+square(4)
+print("Done")`,
+  options: [
+      { out: "16\nDone", fb: "The function works out 16 and stores it in `answer`, but it never prints or returns it. The answer is lost." },
+      { out: "Done", fb: "Yes. Working out a value isn't the same as showing it or sending it back. Without `print` or `return`, the 16 is lost when the function ends." },
+      { out: "answer\nDone", fb: "There is no print inside the function." },
+      { out: "16", fb: "`print(\"Done\")` is in the main program, so it definitely runs." }
+    ],
+  answer: 1 },
+{ id: "s4-3", type: "predict", title: "Predict",
+  prompt: "This function **returns** a value. What will the program print?",
+  code: `def add_fee(price):
+    return price + 20
+
+add_fee(100)
+print("Finished")`,
+  options: [
+      { out: "120\nFinished", fb: "`return` sends 120 back, but the call doesn't **store** it or **print** it, so it is thrown away." },
+      { out: "Finished", fb: "Yes. The function returns 120, but the program doesn't use it. To see it, write `print(add_fee(100))` or store it: `cost = add_fee(100)`." },
+      { out: "100\nFinished", fb: "Nothing prints the price. And the value returned would be 120, not 100." },
+      { out: "price + 20\nFinished", fb: "Nothing is printed by the function at all." }
+    ],
+  answer: 1 },
+{ id: "s4-4", type: "predict", title: "Predict",
+  prompt: "`return` stops the function straight away. What will this print?",
+  code: `def check(age):
+    if age >= 18:
+        return "Adult"
+    return "Child"
+
+print(check(20))
+print(check(9))`,
+  options: [
+      { out: "Adult\nChild\nChild", fb: "When `age` is 20, the function returns \"Adult\" and **stops**. The last line of the function never runs for that call." },
+      { out: "Adult\nAdult", fb: "When `age` is 9, `9 >= 18` is False, so the first return is skipped." },
+      { out: "Adult\nChild", fb: "Yes. For 20, it returns \"Adult\" and stops. For 9, the if is False, so it reaches `return \"Child\"`." },
+      { out: "Child\nChild", fb: "For 20, the if is True, so it returns \"Adult\" first." }
+    ],
+  answer: 2 },
+{ id: "s4-5", type: "gap", title: "Fill the gaps",
+  prompt: "Complete the program so it prints **2 cubed is 8**.",
+  code: `def cube(n):
+    [[0]] n * n * n
+
+result = [[1]](2)
+print("2 cubed is " + [[2]](result))`,
+  gaps: [
+      { accept: ["return"], w: 7 },
+      { accept: ["cube"], w: 5 },
+      { accept: ["str"], w: 4 }
+    ],
+  output: "2 cubed is 8",
+  hints: ["Which keyword sends the answer back?", "To use the function, **call** it by its name.", "`result` is a number. What turns a number into text so you can join it with +?"] },
+{ id: "s4-6", type: "parsons", title: "Put in order",
+  prompt: "Put the lines in order so the program prints the output shown. The indentation is done for you.",
+  lines: [["def perimeter(w, h):", 0], ["total = w + h", 1], ["return total * 2", 1], ["p = perimeter(3, 5)", 0], ["print(\"Perimeter: \" + str(p))", 0]],
+  fixedIndent: true,
+  start: [3, 2, 4, 0, 1],
+  solutions: [[0, 1, 2, 3, 4]],
+  output: "Perimeter: 16",
+  hints: ["The def comes first, then its body.", "Inside the function, work out `total` **before** you return it.", "Store the returned value in `p`, then print it."] },
+{ id: "s4-7", type: "code", kind: "Fix",
+  title: "Return, don't print",
+  prompt: "This `area` function **prints** its answer, so the program can't use it. Change it so it **returns** the area. Then change the last line so the program prints **Area: 12**.",
+  starter: `def area(width, height):
+    print(width * height)
+
+area(3, 4)`,
+  tests: [
+      { inputs: [], expected: "Area: 12\n24", after: "print(area(3, 4) * 2)" }
+    ],
+  require: [
+      { re: "return\\s", msg: "Use `return` inside the function to send the area back." }
+    ],
+  hints: ["Inside the function, swap `print(...)` for `return ...`", "Now the call gives you a value. Use it in a print: `print(\"Area: \" + str(area(3, 4)))`", "The hidden line doubles the returned value. If your function still prints, you will see extra lines."],
+  solution: `def area(width, height):
+    return width * height
+
+print("Area: " + str(area(3, 4)))` },
+{ id: "s4-8", type: "code", kind: "Make",
+  title: "Make",
+  prompt: "Write a function `to_minutes(hours)` that **returns** the number of minutes in that many hours. Then use it to print **3 hours is 180 minutes**.",
+  starter: "# Write your function here\n",
+  tests: [
+      { inputs: [], expected: "3 hours is 180 minutes\n150", after: "print(to_minutes(2) + 30)" }
+    ],
+  require: [
+      { re: "def\\s+to_minutes\\s*\\(\\s*\\w+\\s*\\)\\s*:", msg: "Define `to_minutes` with one parameter: `def to_minutes(hours):`" },
+      { re: "return\\s", msg: "Use `return` to send the answer back." }
+    ],
+  hints: ["There are 60 minutes in an hour.", "Inside the function: `return hours * 60`", "Then: `print(\"3 hours is \" + str(to_minutes(3)) + \" minutes\")`"],
+  solution: `def to_minutes(hours):
+    return hours * 60
+
+print("3 hours is " + str(to_minutes(3)) + " minutes")` },
+{ id: "s4-9", type: "code", kind: "Problem",
+  title: "Biggest of three",
+  plus: true,
+  prompt: "Write a function `biggest(a, b, c)` that **returns** the largest of three numbers, **without** using `max()`. Then print `biggest(4, 9, 2)`.",
+  starter: "# Write your function here\n",
+  tests: [
+      { inputs: [], expected: "9\n10\n8\n5", after: `print(biggest(10, 3, 7))
+print(biggest(1, 2, 8))
+print(biggest(5, 5, 1))` }
+    ],
+  require: [
+      { re: "def\\s+biggest\\s*\\(", msg: "Define a function called `biggest`." },
+      { re: "return\\s", msg: "Use `return` to send the answer back." }
+    ],
+  forbid: [
+      { re: "max\\s*\\(", msg: "`max()` would work, but practise using **if** to compare." },
+      { re: "sorted\\s*\\(|\\.sort\\s*\\(", msg: "Sorting would work, but practise using **if** to compare." }
+    ],
+  hints: ["One way: keep the biggest so far in a variable. Start with `big = a`.", "`if b > big:` then `big = b`. Do the same for `c`.", "Finally `return big`."],
+  solution: `def biggest(a, b, c):
+    big = a
+    if b > big:
+        big = b
+    if c > big:
+        big = c
+    return big
+
+print(biggest(4, 9, 2))` }
+]},
+
+{
+id: "s5", title: "Function or procedure?",
+key: "Functions and procedures are both **subroutines**. The test is one question: **does it send a value back with return?** If yes, it is a **function**. If no, it is a **procedure**. In Python we call both of them **functions**, and both are written with **def**, but in the exam you should use the right word.",
+questions: [
+  "**The same**: both are named blocks of code, written with **def**. Both run only when they are **called**, and both can have **parameters**.",
+  "**Different**: a function **returns** a value; a procedure doesn't. A function call is usually **used as a value**, like `x = area(3, 4)`. A procedure call usually stands **on its own line**, like `banner()`.",
+  "**Where the comparison breaks down**: it isn't about printing. A function can print **and** return, and it is still a function. A procedure can have parameters, loops and ifs, and it is still a procedure.",
+  "**Analogy**: a procedure is like asking someone to **switch the lights off**: the job gets done, but nothing comes back to you. A function is like asking someone **what time it is**: they hand you an answer to use. **Its limit**: a person can do a job and tell you something at the same time. In code, as soon as a subroutine returns a value, we call it a function, whatever else it does."
+],
+example: `def show_total(a, b):
+    print("Total: " + str(a + b))
+
+def get_total(a, b):
+    return a + b
+
+show_total(2, 3)
+t = get_total(2, 3)
+print(t * 10)`,
+exampleOut: "Total: 5\n50",
+parts: [
+  ["show_total", "a **procedure**: it prints, but returns nothing. Its call stands on its own line."],
+  ["get_total", "a **function**: it returns `a + b`. Its call is used as a value and stored in `t`."]
+],
+tasks: [
+{ id: "s5-1", type: "predict", title: "Spot the function",
+  prompt: "Which of these subroutines is a **function**?",
+  choose: "Choose the function:",
+  codeOptions: true,
+  options: [
+      { out: `def hello():
+    print("Hello")`, fb: "It prints, but nothing is sent back. That is a **procedure**." },
+      { out: `def show_half(n):
+    print(n / 2)`, fb: "It works out an answer and prints it, but doesn't **return** it. That is a **procedure**." },
+      { out: `def line(n):
+    for i in range(n):
+        print("-")`, fb: "A parameter and a loop don't make it a function. Nothing is returned, so it is a **procedure**." },
+      { out: `def half(n):
+    return n / 2`, fb: "Yes. It **returns** a value, so it is a **function**." }
+    ],
+  answer: 3 },
+{ id: "s5-2", type: "predict", title: "Spot the procedure",
+  prompt: "Which of these subroutines is a **procedure**?",
+  choose: "Choose the procedure:",
+  codeOptions: true,
+  options: [
+      { out: `def total(a, b):
+    t = a + b
+    print(t)
+    return t`, fb: "It prints, but it **also returns** `t`. Anything that returns a value is a **function**." },
+      { out: `def welcome(name):
+    print("Hi " + name)`, fb: "Yes. It does a job (printing) and returns nothing, so it is a **procedure**." },
+      { out: `def is_even(n):
+    return n % 2 == 0`, fb: "It returns True or False. That is still a returned value, so it is a **function**." },
+      { out: `def double(n):
+    return n * 2`, fb: "It returns a value, so it is a **function**." }
+    ],
+  answer: 1 },
+{ id: "s5-3", type: "predict", title: "Who is right?",
+  prompt: "Sam says: \"If a subroutine prints something, it must be a procedure.\" Is Sam right?",
+  choose: "Choose the best answer:",
+  options: [
+      { out: "Yes. Printing means it is a procedure.", fb: "Printing doesn't decide it. Look for **return**." },
+      { out: "Yes. Functions are not allowed to print.", fb: "A function can print as well as return. It is still a function." },
+      { out: "No. If it also returns a value, it is a function.", fb: "Yes. The test is whether it **returns** a value. A subroutine that prints and returns is a function." },
+      { out: "No. Anything written with def is a procedure.", fb: "Both functions and procedures are written with def in Python, so def doesn't tell you which." }
+    ],
+  answer: 2 },
+{ id: "s5-4", type: "predict", title: "Predict",
+  prompt: "This program uses one procedure and one function. What will it print?",
+  code: `def show(n):
+    print("Value: " + str(n))
+
+def add_ten(n):
+    return n + 10
+
+x = add_ten(5)
+show(x)
+show(add_ten(x))`,
+  options: [
+      { out: "Value: 15\nValue: 25", fb: "Yes. `x` is 15, so `show(x)` prints Value: 15. Then `add_ten(x)` returns 25, which is passed straight into `show`." },
+      { out: "15\nValue: 15\nValue: 25", fb: "`add_ten` **returns** its answer. It doesn't print it." },
+      { out: "Value: 5\nValue: 15", fb: "`x` holds the **returned** value, 5 + 10." },
+      { out: "Value: 15\nValue: 15", fb: "`add_ten(x)` adds another 10 to `x`, so it returns 25." }
+    ],
+  answer: 0 },
+{ id: "s5-5", type: "gap", title: "Fill the gaps",
+  prompt: "Complete the **function** and use it, so the program prints **3000 grams**.",
+  code: `def kg_to_g(kg):
+    [[0]] kg * 1000
+
+weight = [[1]]
+print(str(weight) + " grams")`,
+  gaps: [
+      { accept: ["return"], w: 7 },
+      { accept: ["kg_to_g(3)"], w: 11 }
+    ],
+  output: "3000 grams",
+  hints: ["A function sends its answer back with which keyword?", "Call the function with 3 kg, and store the returned value: `kg_to_g(...)`"] },
+{ id: "s5-6", type: "code", kind: "Modify",
+  title: "Procedure to function",
+  prompt: "`show_cost` is a **procedure**. Change it into a **function** called `ticket_cost` that **returns** the cost of the tickets (5 pounds each). Then print **Cost: 20** using the value it returns.",
+  starter: `def show_cost(tickets):
+    print("Cost: " + str(tickets * 5))
+
+show_cost(4)`,
+  tests: [
+      { inputs: [], expected: "Cost: 20\n25", after: "print(ticket_cost(3) + ticket_cost(2))" }
+    ],
+  require: [
+      { re: "def\\s+ticket_cost\\s*\\(", msg: "Rename the subroutine to `ticket_cost`." },
+      { re: "return\\s", msg: "A function needs `return` to send the cost back." }
+    ],
+  hints: ["Rename it: `def ticket_cost(tickets):`", "Inside, `return tickets * 5`. The function shouldn't print anything.", "Outside: `print(\"Cost: \" + str(ticket_cost(4)))`"],
+  solution: `def ticket_cost(tickets):
+    return tickets * 5
+
+print("Cost: " + str(ticket_cost(4)))` },
+{ id: "s5-7", type: "code", kind: "Make",
+  title: "Make",
+  prompt: "Write a **function** `is_even(n)` that **returns** True if `n` is even, and False if it isn't. Then print `is_even(4)`.",
+  starter: "# Write your function here\n",
+  tests: [
+      { inputs: [], expected: "True\nFalse\nTrue", after: `print(is_even(7))
+print(is_even(10))` }
+    ],
+  require: [
+      { re: "def\\s+is_even\\s*\\(\\s*\\w+\\s*\\)\\s*:", msg: "Define `is_even` with one parameter: `def is_even(n):`" },
+      { re: "return\\s", msg: "Use `return` to send True or False back." }
+    ],
+  hints: ["`n % 2 == 0` is True when `n` is even.", "You can use an if: `return True` in one branch, `return False` in the other.", "Then `print(is_even(4))`"],
+  solution: `def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+print(is_even(4))` },
+{ id: "s5-8", type: "code", kind: "Make",
+  title: "One of each",
+  plus: true,
+  prompt: "Write a **function** `percent(score, total)` that **returns** the percentage as a whole number (use `score * 100 // total`). Then write a **procedure** `report(name, score, total)` that uses your function to print a line like **Ali: 75%**. Call `report(\"Ali\", 30, 40)` and `report(\"Bea\", 18, 20)`.",
+  starter: "# Write your function and procedure here\n",
+  tests: [
+      { inputs: [], expected: "Ali: 75%\nBea: 90%\n25", after: "print(percent(1, 4))" }
+    ],
+  require: [
+      { re: "def\\s+percent\\s*\\(", msg: "Define a function called `percent`." },
+      { re: "def\\s+report\\s*\\(", msg: "Define a procedure called `report`." },
+      { re: "return\\s", msg: "`percent` must **return** its answer." },
+      { re: "def\\s+report[\\s\\S]*percent\\(", msg: "`report` should **call** `percent` to work out the percentage." }
+    ],
+  hints: ["`percent` has one line in its body: `return score * 100 // total`", "Inside `report`: `print(name + \": \" + str(percent(score, total)) + \"%\")`", "Define both before the two calls."],
+  solution: `def percent(score, total):
+    return score * 100 // total
+
+def report(name, score, total):
+    print(name + ": " + str(percent(score, total)) + "%")
+
+report("Ali", 30, 40)
+report("Bea", 18, 20)` }
+]},
+
+{
+id: "s6", title: "Local and global variables",
+key: "A variable created **inside** a subroutine is **local**: it only exists while that subroutine runs, and the rest of the program can't see it. A variable created in the **main program**, outside any subroutine, is **global**: it can be seen anywhere in the program. To get a value **out** of a subroutine, **return** it.",
+example: `def make_total():
+    total = 5 + 3
+    return total
+
+answer = make_total()
+print(answer)
+print(total)`,
+exampleOut: "8\nNameError: name 'total' is not defined",
+parts: [
+  ["total", "is **local** to `make_total`. It disappears when the function ends, so the last line gives an error."],
+  ["answer", "is **global**. It holds the value that was **returned**, so it can be printed."]
+],
+tip: "Local variables are a good thing: subroutines can't accidentally change each other's variables, and you can reuse the same names in different subroutines.",
+tasks: [
+{ id: "s6-1", type: "predict", title: "Predict",
+  prompt: "What happens when this program runs?",
+  code: `def set_score():
+    score = 10
+
+set_score()
+print(score)`,
+  options: [
+      { out: "10", fb: "`score` was made **inside** the subroutine, so it is **local**. It is gone once the subroutine ends." },
+      { out: "NameError: name 'score' is not defined", fb: "Yes. `score` is **local** to `set_score`. The main program can't see it. To get it out, the subroutine should **return** it." },
+      { out: "0", fb: "Nothing sets `score` to 0. The main program has no `score` at all." },
+      { out: "score", fb: "`score` has no quotes, so Python looks for a variable with that name." }
+    ],
+  answer: 1 },
+{ id: "s6-2", type: "predict", title: "Predict",
+  prompt: "There is an `x` in the main program **and** an `x` inside the subroutine. What will this print?",
+  code: `x = 1
+
+def change():
+    x = 99
+
+change()
+print(x)`,
+  options: [
+      { out: "99", fb: "The `x = 99` inside `change` makes a new **local** `x`. It doesn't touch the global one." },
+      { out: "1", fb: "Yes. The `x` inside `change` is a separate **local** variable. The global `x` is still 1." },
+      { out: "NameError: name 'x' is not defined", fb: "`x = 1` is in the main program, so the global `x` exists." },
+      { out: "1\n99", fb: "There is only one print, in the main program." }
+    ],
+  answer: 1 },
+{ id: "s6-3", type: "code", kind: "Fix",
+  title: "Fix the bug",
+  prompt: "This program should print **Hello Priya**, but it gives an error. Run it to see the error. Fix it by making `get_name` a function that **returns** the name.",
+  starter: `def get_name():
+    name = "Priya"
+
+get_name()
+print("Hello " + name)`,
+  expected: "Hello Priya",
+  require: [
+      { re: "return\\s", msg: "Use `return` to send the name out of the function." }
+    ],
+  forbid: [
+      { re: "\\bglobal\\b", msg: "`global` would work, but returning the value is the better way. Use `return`." }
+    ],
+  hints: ["`name` is **local**: it only exists inside `get_name`.", "Add `return name` as the last line of the function.", "Then store what it returns: `name = get_name()`"],
+  solution: `def get_name():
+    name = "Priya"
+    return name
+
+name = get_name()
+print("Hello " + name)` }
+]},
+
+{
+id: "s7", title: "Problem solving with subroutines",
+key: "Big programs are built from small subroutines. **Decompose** the problem: give each job its own subroutine, test each one, then call them from the main program. A subroutine can **call another one**, and you can call a function inside an **if** or a **loop**.",
+example: `def is_pass(mark):
+    return mark >= 40
+
+def show_result(name, mark):
+    if is_pass(mark):
+        print(name + ": pass")
+    else:
+        print(name + ": not yet")
+
+show_result("Ali", 55)
+show_result("Ben", 32)`,
+exampleOut: "Ali: pass\nBen: not yet",
+tip: "Test each function on its own before you build on it. A quick `print(is_pass(40))` tells you straight away if it works.",
+tasks: [
+{ id: "s7-1", type: "predict", title: "Predict",
+  prompt: "The function is called inside a loop. What will this print?",
+  code: `def square(n):
+    return n * n
+
+total = 0
+for i in range(1, 4):
+    total = total + square(i)
+print(total)`,
+  options: [
+      { out: "6", fb: "That is 1 + 2 + 3. Each number is **squared** first." },
+      { out: "1\n4\n9", fb: "The print is after the loop, so it prints once." },
+      { out: "14", fb: "Yes. 1 + 4 + 9 = 14. Each time round, `square(i)` returns a value that is added to `total`." },
+      { out: "9", fb: "9 is only the last square. The loop adds them all up." }
+    ],
+  answer: 2 },
+{ id: "s7-2", type: "trace", title: "Trace table",
+  prompt: "Fill in the trace table, one row per time round the loop. `bonus(s)` is the value the function returns. The first row is done for you.",
+  code: `def bonus(score):
+    if score >= 10:
+        return 5
+    return 0
+
+total = 0
+for s in [4, 12, 10]:
+    total = total + s + bonus(s)
+print(total)`,
+  columns: ["s", "bonus(s)", "total"],
+  rows: [[["4", 1], ["0", 1], ["4", 1]], [["12"], ["5"], ["21"]], [["10"], ["5"], ["36"]]],
+  outputAccept: ["36"],
+  hints: ["`s` takes each value from the list in turn: 4, then 12, then 10.", "`bonus(12)`: is 12 >= 10? Then it returns 5. Total is 4 + 12 + 5.", "Is 10 >= 10? Yes, so 10 gets a bonus too."] },
+{ id: "s7-3", type: "gap", title: "Fill the gaps",
+  prompt: "One function can call another. Complete the program so it prints **20**.",
+  code: `def double(n):
+    return n * 2
+
+def quadruple(n):
+    return [[0]](double(n))
+
+print(quadruple([[1]]))`,
+  gaps: [
+      { accept: ["double"], w: 7 },
+      { accept: ["5"], w: 3 }
+    ],
+  output: "20",
+  hints: ["Quadruple means times 4. Doubling **twice** does that.", "What number, times 4, makes 20?"] },
+{ id: "s7-4", type: "code", kind: "Make",
+  title: "Make",
+  prompt: "Write a function `valid_age(age)` that **returns** True if `age` is from **11 to 18** (including 11 and 18), otherwise False. Then print `valid_age(15)`.",
+  starter: "# Write your function here\n",
+  tests: [
+      { inputs: [], expected: "True\nFalse\nTrue\nFalse\nTrue", after: `print(valid_age(10))
+print(valid_age(18))
+print(valid_age(19))
+print(valid_age(11))` }
+    ],
+  require: [
+      { re: "def\\s+valid_age\\s*\\(", msg: "Define a function called `valid_age`." },
+      { re: "return\\s", msg: "Use `return` to send True or False back." }
+    ],
+  hints: ["Two things must both be True: `age >= 11` **and** `age <= 18`.", "`if age >= 11 and age <= 18:` then `return True`, else `return False`.", "Check 11 and 18 carefully: they should both be True."],
+  solution: `def valid_age(age):
+    if age >= 11 and age <= 18:
+        return True
+    else:
+        return False
+
+print(valid_age(15))` },
+{ id: "s7-5", type: "code", kind: "Make",
+  title: "Count the vowels",
+  prompt: "Write a function `count_vowels(word)` that **returns** how many vowels (a, e, i, o, u) are in a word. Then print `count_vowels(\"computer\")`.",
+  starter: "# Write your function here\n",
+  tests: [
+      { inputs: [], expected: "3\n5\n0", after: `print(count_vowels("aeiou"))
+print(count_vowels("rhythm"))` }
+    ],
+  require: [
+      { re: "def\\s+count_vowels\\s*\\(", msg: "Define a function called `count_vowels`." },
+      { re: "(for|while)\\s", msg: "Use a loop to look at each letter." },
+      { re: "return\\s", msg: "Use `return` to send the count back." }
+    ],
+  forbid: [
+      { re: "\\.count\\s*\\(", msg: "`.count()` would work, but practise using a loop and a counter here." }
+    ],
+  hints: ["Start a counter at 0 inside the function.", "`for letter in word:` looks at each letter. `if letter in \"aeiou\":` adds 1.", "After the loop (not inside it), `return` the counter."],
+  solution: `def count_vowels(word):
+    count = 0
+    for letter in word:
+        if letter in "aeiou":
+            count = count + 1
+    return count
+
+print(count_vowels("computer"))` },
+{ id: "s7-6", type: "code", kind: "Problem",
+  title: "Strong password",
+  plus: true,
+  prompt: "Write a function `is_strong(password)` that **returns** True only if the password has **at least 8 characters** and **at least one digit** (0 to 9). Then print `is_strong(\"letmein\")`.",
+  starter: "# Write your function here\n",
+  tests: [
+      { inputs: [], expected: "False\nTrue\nFalse\nTrue", after: `print(is_strong("password1"))
+print(is_strong("longpassword"))
+print(is_strong("12345678"))` }
+    ],
+  require: [
+      { re: "def\\s+is_strong\\s*\\(", msg: "Define a function called `is_strong`." },
+      { re: "return\\s", msg: "Use `return` to send True or False back." }
+    ],
+  hints: ["Decompose it: one check for the length, `len(password) >= 8`, and one for a digit.", "To find a digit, loop over the letters: `if letter in \"0123456789\":`", "Return True only if **both** checks pass."],
+  solution: `def has_digit(text):
+    for letter in text:
+        if letter in "0123456789":
+            return True
+    return False
+
+def is_strong(password):
+    if len(password) >= 8 and has_digit(password):
+        return True
+    return False
+
+print(is_strong("letmein"))` }
+]}
+];
+
+/* ===== App ===== */
+(function(){
+"use strict";
+const PYODIDE_BASE = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/";
+const STORE_KEY = "bhoa-functions-procedures-v1";
+const RUN_TIMEOUT = 6000;
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function md(s){ // tiny markdown: **bold** and `code`
+  return esc(s).replace(/`([^`]+)`/g, (m,c)=>"<code>"+c+"</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+}
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)){
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()){ if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(k)); }
+  return e;
+}
+const KW = new Set(["for","in","if","elif","else","while","def","return","and","or","not","True","False","None","import","from","break","continue"]);
+const BI = new Set(["print","range","len","input","str","int","float","sum","reversed"]);
+function hl(src){
+  let out = ""; const re = /(#.*$)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|(\s+)|([^])/gm;
+  let m;
+  while ((m = re.exec(src))){
+    if (m[1]) out += '<span class="t-com">'+esc(m[1])+'</span>';
+    else if (m[2]) out += '<span class="t-str">'+esc(m[2])+'</span>';
+    else if (m[3]) out += '<span class="t-num">'+esc(m[3])+'</span>';
+    else if (m[4]) out += KW.has(m[4]) ? '<span class="t-kw">'+m[4]+'</span>' : BI.has(m[4]) ? '<span class="t-bi">'+m[4]+'</span>' : esc(m[4]);
+    else out += esc(m[0]);
+  }
+  return out;
+}
+function codeBlock(src, label){ const p = el("pre", {class:"code", "aria-label": label || "Python code"}); p.innerHTML = hl(src); return p; }
+function expBlock(text){ const p = el("pre", { class:"out exp" }); p.textContent = text; return p; }
+function outBlock(text){ const p = el("pre", {class:"out" + (text ? "" : " empty")}); p.textContent = text || "(nothing printed)"; return p; }
+function normLines(s, ignoreSpaces){
+  let L = String(s).replace(/\r/g,"").split("\n").map(l => l.replace(/\s+$/,""));
+  while (L.length && L[L.length-1] === "") L.pop();
+  if (ignoreSpaces) L = L.map(l => l.replace(/\s+/g,""));
+  return L;
+}
+function normGap(s){ return String(s).replace(/\s+/g,"").replace(/'/g,'"'); }
+
+/* ---------- state ---------- */
+let state = { tasks:{}, view:{ page:"intro", task:0 }, started:null };
+try { const raw = localStorage.getItem(STORE_KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e){}
+let saveTimer = null;
+function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(()=>{ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e){} }, 150); }
+function ts(id){ return state.tasks[id] || (state.tasks[id] = { attempts:0, hints:0 }); }
+function setStatus(id, s){ const t = ts(id); if (t.status === "done") return; if (t.status === "helped" && s === "done") return; t.status = s; save(); refreshChrome(); }
+
+const ALL = []; SECTIONS.forEach((s,si)=> s.tasks.forEach((t,ti)=> ALL.push({s, si, t, ti})));
+const CORE = ALL.filter(x => !x.t.plus);
+function isDone(id){ const s = state.tasks[id]; return !!(s && (s.status === "done" || s.status === "helped")); }
+
+/* ---------- Python (Pyodide in a worker) ---------- */
+const PY = { status:"loading", worker:null, pending:null, seq:0, loadTimer:null };
+const WORKER_SRC = `
+let py = null;
+const ready = (async () => {
+  try {
+    importScripts("${PYODIDE_BASE}pyodide.js");
+    py = await loadPyodide({ indexURL: "${PYODIDE_BASE}" });
+    postMessage({ type: "ready" });
+  } catch (e) { postMessage({ type: "fail", msg: String(e) }); }
+})();
+onmessage = async (e) => {
+  await ready;
+  if (!py) return;
+  const { id, code, inputs } = e.data;
+  let out = "";
+  const dec = new TextDecoder();
+  const write = (buf) => { out += dec.decode(buf, { stream: true }); if (out.length > 20000) throw new Error("TOO_MUCH_OUTPUT"); return buf.length; };
+  py.setStdout({ write }); py.setStderr({ write });
+  const g = py.globals.get("dict")();
+  let err = null;
+  // input() reads from the Inputs list and echoes what was "typed", like Thonny
+  const prelude = "def _make_input(q):\\n    def input(prompt=''):\\n        print(prompt, end='')\\n        if not q:\\n            print()\\n            raise EOFError('NO_MORE_INPUT')\\n        v = q.pop(0)\\n        print(v)\\n        return v\\n    return input\\n";
+  try { py.runPython("exec(compile(" + JSON.stringify(prelude) + ", '<inputs>', 'exec'))\\ninput = _make_input(" + JSON.stringify((inputs || []).map(String)) + ")\\ndel _make_input", { globals: g }); }
+  catch (ex) { postMessage({ type: "result", id, out: "", err: String(ex) }); return; }
+  try { py.runPython(code, { globals: g }); }
+  catch (ex) { err = String((ex && ex.message) || ex); }
+  try { py.runPython("import sys\\nsys.stdout.flush()"); } catch (_) {}
+  // drain anything still buffered (e.g. after TOO_MUCH_OUTPUT) so it can't leak into the next run
+  const sink = { write: (buf) => buf.length };
+  py.setStdout(sink); py.setStderr(sink);
+  try { py.runPython("import sys\\nsys.stdout.flush()\\nsys.stderr.flush()"); } catch (_) {}
+  try { g.destroy(); } catch (_) {}
+  postMessage({ type: "result", id, out, err, tooMuch: out.length > 20000 });
+};`;
+function setPyStatus(s){ PY.status = s; refreshChrome(); document.dispatchEvent(new CustomEvent("pystatus")); }
+function startPy(){
+  try { if (PY.worker) PY.worker.terminate(); } catch(e){}
+  setPyStatus("loading");
+  let w;
+  try {
+    const url = URL.createObjectURL(new Blob([WORKER_SRC], { type:"text/javascript" }));
+    w = new Worker(url);
+  } catch(e){ setPyStatus("offline"); return; }
+  PY.worker = w;
+  w.onmessage = (e) => {
+    const d = e.data;
+    if (d.type === "ready"){ clearTimeout(PY.loadTimer); setPyStatus("ready"); }
+    else if (d.type === "fail"){ clearTimeout(PY.loadTimer); setPyStatus("offline"); }
+    else if (d.type === "result" && PY.pending && PY.pending.id === d.id){ const p = PY.pending; PY.pending = null; clearTimeout(p.timer); p.resolve({ ok: !d.err, out: d.out, err: d.err, tooMuch: d.tooMuch }); }
+  };
+  w.onerror = () => { clearTimeout(PY.loadTimer); if (PY.status === "loading") setPyStatus("offline"); };
+  clearTimeout(PY.loadTimer);
+  PY.loadTimer = setTimeout(()=>{ if (PY.status === "loading"){ try{ w.terminate(); }catch(e){} setPyStatus("offline"); } }, 60000);
+}
+function runPy(code, inputs){
+  return new Promise(resolve => {
+    if (PY.status !== "ready" || !PY.worker){ resolve({ ok:false, offline:true }); return; }
+    const id = ++PY.seq;
+    const timer = setTimeout(()=>{ if (PY.pending && PY.pending.id === id){ PY.pending = null; resolve({ ok:false, timeout:true, out:"" }); startPy(); } }, RUN_TIMEOUT);
+    PY.pending = { id, resolve, timer };
+    PY.worker.postMessage({ id, code, inputs: inputs || [] });
+  });
+}
+
+/* ---------- friendly errors ---------- */
+const ERRS = [
+  [/NO_MORE_INPUT/, "Your program asked for **more input** than there was. Add another line to the **Inputs** box, or check that your loop stops when it should."],
+  [/invalid literal for int\(\) with base 10: '([^']*)'/, (m)=>"int() can only turn a **whole number** into a number, but it was given `" + m[1] + "`. Check the **Inputs** box, or don't use int() if the answer is meant to be text."],
+  [/not supported between instances of '(str|int)' and '(str|int)'/, "You compared **text** with a **number**. Did you forget `int()` around `input(...)`?"],
+  [/expected ':'/, "Python expected a **colon** `:` at the end of this line. Lines starting with **while**, **for**, **if** and **else** end with a colon."],
+  [/IndentationError: expected an indented block/, "The line after a colon must be **indented** (4 spaces) so Python knows it belongs inside."],
+  [/IndentationError: unexpected indent/, "This line is **indented** when it shouldn't be. Line it up with the lines around it."],
+  [/unindent does not match|inconsistent use of tabs/, "The indentation doesn't line up. Use exactly 4 spaces for each level."],
+  [/Maybe you meant '=='/, "To **compare** in an if, use `==`. A single `=` stores a value."],
+  [/unterminated string literal|EOL while scanning/, "A piece of text is missing its **closing quote mark**."],
+  [/'\(' was never closed|unexpected EOF|'\[' was never closed/, "A **bracket** is missing. Check every `(` has a matching `)`."],
+  [/unmatched '\)'|unmatched '\]'/, "There is an extra **closing bracket**."],
+  [/NameError: name '([^']+)' is not defined/, (m)=>"Python doesn't know the name `"+m[1]+"`. Check the spelling and capital letters, and that you created it **before** using it. If it is a subroutine, the **def** must come **before** the line that calls it. If it was made inside a subroutine, it is **local** and can't be used outside. If it is meant to be text, put it in \"quotes\"."],
+  [/missing (\d+) required positional arguments?/, (m)=>"The call didn't pass in enough values: it is missing " + m[1] + ". Count the parameters in the **def** line. The call needs **one value for each**, in the same order."],
+  [/takes (\d+) positional arguments? but (\d+) (?:was|were) given/, (m)=>"The **def** line has " + m[1] + " parameter" + (m[1] === "1" ? "" : "s") + ", but the call passed in " + m[2] + " value" + (m[2] === "1" ? "" : "s") + ". Pass in **one value for each parameter**."],
+  [/'return' outside function/, "`return` can only be used **inside** a subroutine. Check it is indented under the **def** line."],
+  [/NoneType/, "Your function didn't **return** a value, so there was nothing to use. Inside the function, use `return` to send the answer back, instead of print."],
+  [/'break' outside loop/, "`break` can only be used **inside** a loop. Check its indentation."],
+  [/'(float|int)' object is not callable/, "Did you forget a `*` for multiply? `3(4)` should be `3 * 4`."],
+  [/can only concatenate str|unsupported operand type\(s\) for \+: 'int' and 'str'|unsupported operand type\(s\) for \+: 'str' and 'int'/, "You can't join **text and a number** with `+`. Turn the number into text first with **str()**, e.g. `\"Lap \" + str(i)`."],
+  [/invalid syntax/, "Python couldn't understand this line. Check **colons**, **brackets**, **quote marks**, and `==` versus `=`."],
+  [/invalid character/, "There is a character Python doesn't recognise. Did a curly quote or symbol get pasted in?"],
+  [/ZeroDivisionError/, "Your program divided by **zero**."]
+];
+function explainError(err, code){
+  const lines = String(err).trim().split("\n");
+  let lineNo = null;
+  for (const l of lines){ const m = l.match(/File "<(?:exec|string|code)>", line (\d+)/); if (m) lineNo = +m[1]; }
+  let last = lines[lines.length-1] || "";
+  for (let i = lines.length-1; i >= 0; i--){ if (/^\w*(Error|Exception)\b/.test(lines[i])){ last = lines[i]; break; } }
+  let friendly = "Something went wrong when Python ran your code.";
+  for (const [re, f] of ERRS){ const m = last.match(re) || String(err).match(re); if (m){ friendly = typeof f === "function" ? f(m) : f; break; } }
+  if (lineNo && code){ const src = code.split("\n")[lineNo-1] || ""; if (/=>/.test(src)) friendly = "`=>` isn't Python. For \"greater than or equal to\", write `>=` (the > comes first)."; }
+  return { lineNo, last, friendly };
+}
+
+/* ---------- top chrome ---------- */
+function refreshChrome(){
+  const done = CORE.filter(x => isDone(x.t.id)).length;
+  const bar = $("#bar > span"); if (bar) bar.style.width = (100*done/CORE.length) + "%";
+  const pt = $("#progtext"); if (pt) pt.textContent = done + " of " + CORE.length + " tasks";
+  const ps = $("#pystatus");
+  if (ps){
+    ps.className = "pystatus " + PY.status;
+    $("#pytext").textContent = PY.status === "ready" ? "Python ready" : PY.status === "loading" ? "Python loading…" : "Python offline";
+  }
+  document.querySelectorAll("nav.sections button[data-si]").forEach(b => {
+    const s = SECTIONS[+b.dataset.si];
+    const core = s.tasks.filter(t => !t.plus);
+    const n = core.filter(t => isDone(t.id)).length;
+    b.querySelector(".navcount").textContent = n + "/" + core.length;
+    b.classList.toggle("navdone", n === core.length);
+  });
+}
+function buildNav(){
+  const ol = $("#navlist"); ol.innerHTML = "";
+  ol.append(el("li", null, el("button", { "data-page":"intro", onclick: ()=>go("intro") }, el("span",{class:"navnum"},"▶"), el("span",{class:"navlabel"},"Start here"), el("span",{class:"navcount"},""))));
+  SECTIONS.forEach((s, si) => {
+    ol.append(el("li", null, el("button", { "data-si": si, onclick: ()=>go(s.id, 0) }, el("span",{class:"navnum"}, String(si+1)), el("span",{class:"navlabel"}, s.title), el("span",{class:"navcount"},""))));
+  });
+  ol.append(el("li", null, el("button", { "data-page":"finish", onclick: ()=>go("finish") }, el("span",{class:"navnum"},"✓"), el("span",{class:"navlabel"},"Finish"), el("span",{class:"navcount"},""))));
+}
+function markNav(){
+  document.querySelectorAll("nav.sections button").forEach(b => {
+    const cur = (b.dataset.page && b.dataset.page === state.view.page) || (b.dataset.si != null && SECTIONS[+b.dataset.si].id === state.view.page);
+    b.setAttribute("aria-current", cur ? "true" : "false");
+  });
+}
+function go(page, task){
+  state.view = { page, task: task || 0 }; save();
+  render(); window.scrollTo({ top: 0 });
+  const h = $("main h1"); if (h){ h.setAttribute("tabindex","-1"); h.focus({ preventScroll:true }); }
+}
+
+/* ---------- icons ---------- */
+function modeIcon(){
+  const s = '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3.6" fill="#e05d08"/><path d="M5 22c0-5 3-8.5 7-8.5s7 3.5 7 8.5z" fill="#e05d08"/></svg>';
+  const sp = el("span", { html: s }); return sp.firstChild;
+}
+function modeChip(){ return el("div", { class:"mode" }, modeIcon(), "Individual work"); }
+
+/* ---------- pages ---------- */
+function render(){
+  markNav(); refreshChrome();
+  const main = $("main"); main.innerHTML = "";
+  const v = state.view;
+  if (v.page === "intro") return renderIntro(main);
+  if (v.page === "finish") return renderFinish(main);
+  const si = SECTIONS.findIndex(s => s.id === v.page);
+  if (si < 0){ state.view = { page:"intro", task:0 }; return renderIntro(main); }
+  renderSection(main, si, Math.min(v.task || 0, SECTIONS[si].tasks.length-1));
+}
+
+function renderIntro(main){
+  main.append(el("div", { class:"sechead" }, el("div", null, el("p", { class:"kicker" }, "GCSE Computer Science · Programming"), el("h1", { class:"title" }, "Functions and procedures practice")), modeChip()));
+  main.append(el("div", { class:"card key" },
+    el("h2", null, "In this lesson you will"),
+    el("ul", { class:"qs" },
+      el("li", { html: md("recall **variables**, **selection** and **loops**, and see why we use **subroutines**") }),
+      el("li", { html: md("write and call **procedures** with **def**") }),
+      el("li", { html: md("**pass values in** to a subroutine") }),
+      el("li", { html: md("write **functions** that **return** a value, and use that value") }),
+      el("li", { html: md("compare **functions** and **procedures**: what is the same and what is different") }),
+      el("li", { html: md("see the difference between **local** and **global** variables") }),
+      el("li", { html: md("solve problems by splitting them into **subroutines**") }))));
+  main.append(el("div", { class:"plain" },
+    el("h2", null, "How it works"),
+    el("ol", { class:"steps" },
+      el("li", { html: md("Read the **key idea** at the top of each section. It stays there while you work.") }),
+      el("li", { html: md("Do the tasks **in order**. Each one is a little harder than the last.") }),
+      el("li", { html: md("Press **Check**. If you're stuck, open a **hint**. After 3 tries you can see an answer.") }),
+      el("li", { html: md("Some tasks add a **test line** after your code when you press Check, to make sure your function **returns** the right value.") }),
+      el("li", { html: md("Tasks marked **+1** are challenges. Try them if you finish a section early.") }),
+      el("li", { html: md("At the end, open **Finish**, take a screenshot and hand it in on Teams.") }))));
+  const pynote = el("p", { id:"intropy", class:"prompt" });
+  const upd = () => {
+    pynote.innerHTML = PY.status === "ready" ? md("Python is **ready**. You can run code on this page.")
+      : PY.status === "loading" ? md("Python is **loading**. You can start now; it will be ready in a few seconds.")
+      : md("Python **couldn't load** on this computer. You can still do the tasks: for coding tasks, run your code in **Thonny** and paste the output back here.");
+  };
+  upd(); document.addEventListener("pystatus", upd);
+  main.append(pynote);
+  main.append(el("div", { class:"btnrow" }, el("button", { class:"btn primary", onclick: ()=>{ if (!state.started) state.started = new Date().toISOString(); go(SECTIONS[0].id, 0); } }, "Start section 1 →")));
+}
+
+function keyCard(s, ti){
+  state.keyOpen = state.keyOpen || {};
+  const open = ti === 0 ? state.keyOpen[s.id] !== false : state.keyOpen[s.id] === true;
+  const d = el("details", { class:"card key", open: open });
+  const sum = el("summary", null, "Key idea");
+  const hintTxt = el("span", { class:"keyhint" }, "(click to show the example)");
+  sum.append(hintTxt);
+  d.append(sum);
+  d.addEventListener("toggle", ()=>{ hintTxt.hidden = d.open; });
+  sum.addEventListener("click", ()=>{ setTimeout(()=>{ state.keyOpen[s.id] = d.open; save(); }, 0); });
+  hintTxt.hidden = open;
+  d.append(el("p", { html: md(s.key) }));
+  if (s.questions) d.append(el("ul", { class:"qs" }, s.questions.map(q => el("li", { html: md(q) }))));
+  if (s.table){
+    d.append(el("table", { class:"rt" },
+      el("thead", null, el("tr", null, (s.tableHead || ["Code", "Numbers made", "Note"]).map(h => el("th", null, h)))),
+      el("tbody", null, s.table.map(r => el("tr", null, el("td", { class:"m" }, r[0]), el("td", { class:"m" }, r[1]), el("td", null, r[2]))))));
+  }
+  if (s.example){
+    d.append(el("div", { class:"example" },
+      el("div", null, el("p", { class:"lbl" }, "Example"), codeBlock(s.example)),
+      el("div", null, el("p", { class:"lbl" }, s.exampleIn ? "It prints, when the user types " + s.exampleIn.join(", ") : "It prints"), outBlock(s.exampleOut))));
+  }
+  if (s.parts) d.append(el("ul", { class:"parts" }, s.parts.map(p => el("li", { html: "<code>"+esc(p[0])+"</code> " + md(p[1]) }))));
+  if (s.tip) d.append(el("p", { class:"tip", html: "<strong>Tip:</strong> " + md(s.tip) }));
+  return d;
+}
+
+function renderSection(main, si, ti){
+  const s = SECTIONS[si], t = s.tasks[ti];
+  main.append(el("div", { class:"sechead" }, el("div", null, el("p", { class:"kicker" }, "Section " + (si+1) + " of " + SECTIONS.length), el("h1", { class:"title" }, s.title)), modeChip()));
+  main.append(keyCard(s, ti));
+  // stepper
+  const st = el("div", { class:"stepper", role:"navigation", "aria-label":"Tasks in this section" });
+  s.tasks.forEach((tt, i) => {
+    const r = state.tasks[tt.id] || {};
+    const cls = [i === ti ? "cur" : "", r.status === "done" ? "done" : r.status === "helped" ? "helped" : "", tt.plus ? "plus" : ""].join(" ");
+    st.append(el("button", { class: cls, "aria-label": "Task " + (i+1) + (tt.plus ? " (+1 challenge)" : "") + (r.status ? ", done" : ""), "aria-current": i === ti ? "step" : null, onclick: ()=>go(s.id, i) }, tt.plus ? "+1" : String(i+1)));
+  });
+  st.append(el("span", { class:"stlabel" }, "Task " + (ti+1) + " of " + s.tasks.length));
+  main.append(st);
+  // task card
+  const card = el("section", { class:"plain", "aria-labelledby":"taskh" });
+  const head = el("div", { class:"taskhead" });
+  if (t.plus) head.append(el("span", { class:"plusbadge", "aria-hidden":"true" }, "+1"));
+  head.append(el("h2", { id:"taskh" }, t.plus ? "Plus one challenge: " + t.title : t.title));
+  if (t.kind && t.kind !== t.title) head.append(el("span", { class:"tag" }, t.kind));
+  card.append(head);
+  const ctx = { s, si, t, ti, card };
+  ({ predict: taskPredict, gap: taskGap, parsons: taskParsons, trace: taskTrace, code: taskCode })[t.type](card, ctx);
+  main.append(card);
+  // prev / next
+  const prev = ti > 0 ? ()=>go(s.id, ti-1) : si > 0 ? ()=>go(SECTIONS[si-1].id, SECTIONS[si-1].tasks.length-1) : ()=>go("intro");
+  main.append(el("div", { class:"nav-next" },
+    el("button", { class:"btn quiet", onclick: prev }, "← Back"),
+    el("button", { class:"btn quiet", id:"skipbtn", onclick: ()=>next(ctx) }, isDone(t.id) ? nextLabel(ctx) : "Skip for now →")));
+}
+function nextLabel(ctx){ return ctx.ti < ctx.s.tasks.length-1 ? "Next task →" : ctx.si < SECTIONS.length-1 ? "Next section →" : "Finish →"; }
+function next(ctx){
+  if (ctx.ti < ctx.s.tasks.length-1) go(ctx.s.id, ctx.ti+1);
+  else if (ctx.si < SECTIONS.length-1) go(SECTIONS[ctx.si+1].id, 0);
+  else go("finish");
+}
+
+/* ---------- shared task bits ---------- */
+function fbBox(){ return el("div", { class:"fb", "aria-live":"polite" }); }
+function showMsg(box, kind, title, bodyHtml, extra){
+  box.innerHTML = "";
+  const m = el("div", { class:"msg " + kind }, el("h3", null, kind === "ok" ? "✓ " + title : kind === "bad" ? "✗ " + title : title));
+  if (bodyHtml) m.append(el("div", { html: bodyHtml }));
+  if (extra) m.append(extra);
+  box.append(m);
+}
+function success(ctx, box, bodyHtml, extra){
+  setStatus(ctx.t.id, "done");
+  const nb = el("button", { class:"btn primary", onclick: ()=>next(ctx) }, nextLabel(ctx));
+  const wrap = el("div", null); if (extra) wrap.append(extra); wrap.append(el("div", { class:"btnrow" }, nb));
+  showMsg(box, "ok", ctx.t.plus ? "Challenge complete!" : pick(["Correct!", "Well done!", "Spot on!", "Nailed it!"]), bodyHtml, wrap);
+  const sk = $("#skipbtn"); if (sk) sk.textContent = nextLabel(ctx);
+  refreshStepper(ctx);
+  setTimeout(()=>nb.focus({ preventScroll:false }), 50);
+}
+function refreshStepper(ctx){
+  const btns = document.querySelectorAll(".stepper button");
+  ctx.s.tasks.forEach((tt, i) => { const r = state.tasks[tt.id] || {}; if (btns[i]){ btns[i].classList.toggle("done", r.status === "done"); btns[i].classList.toggle("helped", r.status === "helped"); } });
+}
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function attempt(ctx){ const r = ts(ctx.t.id); r.attempts = (r.attempts||0) + 1; save(); return r.attempts; }
+function hintArea(ctx, revealFn){
+  const t = ctx.t, r = ts(t.id);
+  const list = el("div", { class:"hints" });
+  const hints = t.hints || [];
+  const hb = el("button", { class:"btn quiet" });
+  const ab = el("button", { class:"btn quiet", hidden: true }, "Show me an answer");
+  function draw(){
+    list.innerHTML = "";
+    for (let i = 0; i < Math.min(r.hints||0, hints.length); i++) list.append(el("div", { class:"hint", html: "<b class='hl'>Hint " + (i+1) + ":</b> " + md(hints[i]) }));
+    hb.textContent = (r.hints||0) < hints.length ? "Show a hint (" + ((r.hints||0)+1) + " of " + hints.length + ")" : "No more hints";
+    hb.disabled = (r.hints||0) >= hints.length;
+    hb.hidden = hints.length === 0;
+    ab.hidden = !(revealFn && (r.attempts||0) >= 3 && !r.revealed);
+  }
+  hb.onclick = () => { r.hints = Math.min((r.hints||0)+1, hints.length); save(); draw(); };
+  ab.onclick = () => { r.revealed = true; setStatus(t.id, "helped"); save(); revealFn(); draw(); refreshStepper(ctx); const sk = $("#skipbtn"); if (sk) sk.textContent = nextLabel(ctx); };
+  draw();
+  return { node: list, buttons: [hb, ab], update: draw };
+}
+
+/* ---------- predict ---------- */
+function taskPredict(card, ctx){
+  const t = ctx.t, r = ts(t.id);
+  card.append(el("p", { class:"prompt", html: md(t.prompt) }));
+  if (t.code) card.append(codeBlock(t.code));
+  card.append(el("p", { class:"subq" }, t.choose || "Choose the output:"));
+  const box = fbBox();
+  const grid = el("div", { class:"options", role:"group", "aria-label":"Possible outputs" });
+  r.wrong = r.wrong || [];
+  t.options.forEach((o, i) => {
+    const pre = el("pre"); if (t.codeOptions) pre.innerHTML = hl(o.out); else pre.textContent = o.out;
+    const b = el("button", { class:"opt" }, el("span", { class:"olabel" }, "Option " + "ABCD"[i]), pre);
+    if (r.wrong.includes(i)){ b.classList.add("wrong"); b.querySelector(".olabel").textContent = "Option " + "ABCD"[i] + " · not this one"; }
+    if (isDone(t.id) && i === t.answer){ b.classList.add("right"); }
+    b.onclick = () => {
+      if (i === t.answer){
+        b.classList.add("right"); b.querySelector(".olabel").textContent = "Option " + "ABCD"[i] + " · correct";
+        success(ctx, box, md(o.fb));
+      } else {
+        attempt(ctx);
+        if (!r.wrong.includes(i)) r.wrong.push(i); save();
+        b.classList.add("wrong"); b.querySelector(".olabel").textContent = "Option " + "ABCD"[i] + " · not this one";
+        showMsg(box, "bad", "Not this one", md(o.fb) + "<p>Try again.</p>");
+      }
+    };
+    grid.append(b);
+  });
+  card.append(grid, box);
+  if (isDone(t.id)) showMsg(box, "ok", "Done", md(t.options[t.answer].fb));
+}
+
+/* ---------- gap fill ---------- */
+function taskGap(card, ctx){
+  const t = ctx.t, r = ts(t.id);
+  r.gapv = r.gapv || [];
+  card.append(el("p", { class:"prompt", html: md(t.prompt) }));
+  const pre = el("pre", { class:"code gapcode" });
+  const inputs = [];
+  t.code.split(/(\[\[\d+\]\])/).forEach(part => {
+    const m = part.match(/^\[\[(\d+)\]\]$/);
+    if (m){
+      const gi = +m[1], g = t.gaps[gi];
+      const inp = el("input", { type:"text", size: g.w || 4, "aria-label": "Gap " + (gi+1), autocomplete:"off", autocapitalize:"off", spellcheck:"false" });
+      inp.value = r.gapv[gi] || "";
+      inp.addEventListener("input", ()=>{ r.gapv[gi] = inp.value; inp.classList.remove("bad","good"); save(); });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+      inputs[gi] = inp; pre.append(inp);
+    } else { const sp = el("span"); sp.innerHTML = hl(part); pre.append(sp); }
+  });
+  card.append(pre);
+  const box = fbBox();
+  const hints = hintArea(ctx, ()=>{ t.gaps.forEach((g, i) => { inputs[i].value = g.accept[0]; r.gapv[i] = g.accept[0]; inputs[i].classList.add("good"); }); save();
+    showMsg(box, "info", "Here is the answer", "<p>Read it through, then try to explain to yourself why each gap is right.</p>", outWith(t.output, ctx)); });
+  function check(){
+    let bad = [];
+    t.gaps.forEach((g, i) => {
+      const ok = g.accept.some(a => normGap(a) === normGap(inputs[i].value));
+      inputs[i].classList.toggle("good", ok); inputs[i].classList.toggle("bad", !ok);
+      if (!ok) bad.push(i+1);
+    });
+    if (!bad.length){ success(ctx, box, "<p>Your program prints:</p>", outBlock(t.output)); }
+    else {
+      attempt(ctx);
+      const empty = bad.filter(i => !inputs[i-1].value.trim());
+      showMsg(box, "bad", "Not yet", "<p>" + (bad.length === 1 ? "Gap " + bad[0] + " isn't right yet." : "Gaps " + bad.join(", ") + " aren't right yet.") + (empty.length ? " Fill in every gap." : "") + " The dashed boxes need another look.</p>");
+    }
+    hints.update();
+  }
+  card.append(el("div", { class:"btnrow" }, el("button", { class:"btn primary", onclick: check }, "Check"), hints.buttons));
+  card.append(hints.node, box);
+  if (isDone(t.id)){ inputs.forEach(i => i.classList.add("good")); showMsg(box, "ok", "Done", "<p>Your program prints:</p>", outBlock(t.output)); }
+}
+function outWith(text){ const d = el("div"); d.append(el("p", { class:"lbl" }, "It prints:"), outBlock(text)); return d; }
+
+/* ---------- parsons ---------- */
+function taskParsons(card, ctx){
+  const t = ctx.t, r = ts(t.id);
+  if (!r.order || r.order.length !== t.lines.length) r.order = t.start.slice();
+  if (!r.indent) r.indent = t.lines.map(l => t.fixedIndent ? l[1] : 0);
+  card.append(el("p", { class:"prompt", html: md(t.prompt) }));
+  const ul = el("ol", { class:"parsons", "aria-label":"Program lines" });
+  card.append(el("div", { class:"expected" }, el("p", { class:"lbl" }, "The program should print:"), expBlock(t.output)));
+  card.append(el("p", { class:"lbl" }, "Your program"), ul);
+  let dragFrom = null;
+  function draw(){
+    ul.innerHTML = "";
+    r.order.forEach((li, pos) => {
+      const ind = r.indent[li];
+      const line = el("span", { class:"pline" });
+      if (ind) line.append(el("span", { class:"ind", style:"width:" + (ind*2.4) + "em" }));
+      const code = el("span"); code.innerHTML = hl(t.lines[li][0]); line.append(code);
+      const ctl = el("span", { class:"ctl" },
+        el("button", { "aria-label":"Move line up", disabled: pos === 0, onclick: ()=>move(pos, pos-1) }, "▲"),
+        el("button", { "aria-label":"Move line down", disabled: pos === r.order.length-1, onclick: ()=>move(pos, pos+1) }, "▼"));
+      if (!t.fixedIndent){
+        ctl.append(el("button", { "aria-label":"Indent less", disabled: ind === 0, onclick: ()=>{ r.indent[li] = Math.max(0, ind-1); changed(); } }, "←"),
+                   el("button", { "aria-label":"Indent more", disabled: ind >= 2, onclick: ()=>{ r.indent[li] = Math.min(2, ind+1); changed(); } }, "→"));
+      }
+      const item = el("li", { draggable:"true" }, el("span", { class:"grip", "aria-hidden":"true" }, "⠿"), line, ctl);
+      item.addEventListener("dragstart", e => { dragFrom = pos; item.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try{ e.dataTransfer.setData("text/plain", String(pos)); }catch(_){} });
+      item.addEventListener("dragend", () => { item.classList.remove("dragging"); ul.querySelectorAll(".over").forEach(x=>x.classList.remove("over")); });
+      item.addEventListener("dragover", e => { e.preventDefault(); item.classList.add("over"); });
+      item.addEventListener("dragleave", () => item.classList.remove("over"));
+      item.addEventListener("drop", e => { e.preventDefault(); if (dragFrom != null && dragFrom !== pos) move(dragFrom, pos); dragFrom = null; });
+      ul.append(item);
+    });
+  }
+  function move(a, b){ const [x] = r.order.splice(a, 1); r.order.splice(b, 0, x); changed(b); }
+  function changed(focusPos){
+    save(); draw(); box.innerHTML = "";
+    if (focusPos != null){ const btns = ul.children[focusPos] && ul.children[focusPos].querySelectorAll("button"); if (btns && btns.length){ (btns[0].disabled ? btns[1] : btns[0]).focus(); } }
+  }
+  const box = fbBox();
+  const hints = hintArea(ctx, ()=>{ r.order = t.solutions[0].slice(); r.indent = t.lines.map(l => l[1]); save(); draw(); showMsg(box, "info", "Here is the answer", "<p>Read it through. Notice which line is indented, and why.</p>"); });
+  function check(){
+    const sol = t.solutions.find(s => s.every((v, i) => v === r.order[i]));
+    const indOK = t.lines.every((l, i) => r.indent[i] === l[1]);
+    if (sol && indOK){
+      const prog = r.order.map(i => "    ".repeat(t.lines[i][1]) + t.lines[i][0]).join("\n");
+      success(ctx, box, "<p>Your program:</p>", codeBlock(prog));
+    } else {
+      attempt(ctx);
+      if (sol) showMsg(box, "bad", "Nearly", "<p>The <strong>order</strong> is right. Now check the <strong>indentation</strong>: which line repeats?</p>");
+      else {
+        const best = Math.max(...t.solutions.map(s => s.filter((v, i) => v === r.order[i]).length));
+        showMsg(box, "bad", "Not yet", "<p>" + best + " of " + t.lines.length + " lines are in the right place. Think about what has to happen <strong>first</strong>.</p>");
+      }
+    }
+    hints.update();
+  }
+  draw();
+  card.append(el("div", { class:"btnrow" }, el("button", { class:"btn primary", onclick: check }, "Check"), hints.buttons));
+  card.append(hints.node, box);
+  if (isDone(t.id)) showMsg(box, "ok", "Done", "<p>This task is complete.</p>");
+}
+
+/* ---------- trace table ---------- */
+function traceOK(given, accept){
+  const v = String(given).trim().toLowerCase();
+  const a = String(accept).trim().toLowerCase();
+  if (a === "true") return ["true","t","yes","y"].includes(v);
+  if (a === "false") return ["false","f","no","n"].includes(v);
+  return v.replace(/\s+/g,"") === a;
+}
+function taskTrace(card, ctx){
+  const t = ctx.t, r = ts(t.id);
+  r.cells = r.cells || {};
+  card.append(el("p", { class:"prompt", html: md(t.prompt) }));
+  const tw = el("div", { class:"twocol" });
+  const table = el("table", { class:"trace" });
+  table.append(el("thead", null, el("tr", null, el("th", { scope:"col" }, "Time round"), t.columns.map(c => el("th", { scope:"col" }, c)))));
+  const tb = el("tbody"); const inputs = [];
+  t.rows.forEach((row, ri) => {
+    const tr = el("tr", null, el("td", { class:"pass" }, ordinal(ri+1)));
+    row.forEach((cell, ci) => {
+      if (cell[1]) tr.append(el("td", { class:"given" }, cell[0]));
+      else {
+        const key = ri + "-" + ci;
+        const inp = el("input", { type:"text", "aria-label": t.columns[ci] + ", " + ordinal(ri+1) + " time round", autocomplete:"off", spellcheck:"false" });
+        inp.value = r.cells[key] || "";
+        inp.addEventListener("input", ()=>{ r.cells[key] = inp.value; inp.classList.remove("bad","good"); save(); });
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+        inputs.push({ inp, accept: cell[0], key });
+        tr.append(el("td", null, inp));
+      }
+    });
+    tb.append(tr);
+  });
+  table.append(tb);
+  const outInp = el("input", { type:"text", "aria-label":"Final output", autocomplete:"off" });
+  outInp.value = r.cells.out || "";
+  outInp.addEventListener("input", ()=>{ r.cells.out = outInp.value; outInp.classList.remove("bad","good"); save(); });
+  tw.append(el("div", null, el("p", { class:"lbl" }, "Code"), codeBlock(t.code)), el("div", null, el("p", { class:"lbl" }, "Trace table"), table, el("label", { class:"traceout" }, "What is printed at the end?", outInp)));
+  card.append(tw);
+  const box = fbBox();
+  const hints = hintArea(ctx, ()=>{ inputs.forEach(x => { x.inp.value = x.accept; r.cells[x.key] = x.accept; x.inp.classList.add("good"); }); outInp.value = t.outputAccept[0]; r.cells.out = outInp.value; outInp.classList.add("good"); save();
+    showMsg(box, "info", "Here is the completed table", "<p>Follow it row by row against the code.</p>"); });
+  function check(){
+    let bad = 0;
+    inputs.forEach(x => { const ok = traceOK(x.inp.value, x.accept); x.inp.classList.toggle("good", ok); x.inp.classList.toggle("bad", !ok); if (!ok) bad++; });
+    const ook = t.outputAccept.some(a => traceOK(outInp.value, a)); outInp.classList.toggle("good", ook); outInp.classList.toggle("bad", !ook); if (!ook) bad++;
+    if (!bad) success(ctx, box, "<p>You traced the loop correctly.</p>");
+    else { attempt(ctx); showMsg(box, "bad", "Not yet", "<p>" + bad + (bad === 1 ? " box needs" : " boxes need") + " another look (the dashed ones). Work through one row at a time.</p>"); }
+    hints.update();
+  }
+  card.append(el("div", { class:"btnrow" }, el("button", { class:"btn primary", onclick: check }, "Check"), hints.buttons));
+  card.append(hints.node, box);
+  if (isDone(t.id)){ inputs.forEach(x => x.inp.classList.add("good")); outInp.classList.add("good"); showMsg(box, "ok", "Done", "<p>This task is complete.</p>"); }
+}
+function ordinal(n){ return ["1st","2nd","3rd"][n-1] || n + "th"; }
+
+/* ---------- code editor ---------- */
+function makeEditor(initial, onChange){
+  const wrap = el("div", { class:"editor" });
+  const gutter = el("div", { class:"gutter", "aria-hidden":"true" });
+  const ta = el("textarea", { spellcheck:"false", autocapitalize:"off", autocomplete:"off", autocorrect:"off", "aria-label":"Python code editor", wrap:"off" });
+  ta.value = initial;
+  wrap.append(gutter, ta);
+  let errLine = null;
+  function size(){
+    const n = ta.value.split("\n").length;
+    ta.rows = Math.max(6, n + 1);
+    let g = ""; for (let i = 1; i <= Math.max(n, ta.rows); i++) g += (i === errLine ? '<span class="errline">'+i+'</span>' : i) + "\n";
+    gutter.innerHTML = g;
+  }
+  function insert(s){
+    ta.focus();
+    let ok = false; try { ok = document.execCommand("insertText", false, s); } catch(e){}
+    if (!ok){ ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, "end"); ta.dispatchEvent(new Event("input")); }
+  }
+  ta.addEventListener("keydown", e => {
+    const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+    const lineStart = v.lastIndexOf("\n", a-1) + 1;
+    const lineBefore = v.slice(lineStart, a);
+    if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey){
+      if (e.shiftKey){
+        e.preventDefault();
+        const m = v.slice(lineStart).match(/^ {1,4}/);
+        if (m){ ta.setSelectionRange(lineStart, lineStart + m[0].length); insert(""); ta.setSelectionRange(Math.max(lineStart, a - m[0].length), Math.max(lineStart, b - m[0].length)); }
+      } else if (a === b){ e.preventDefault(); insert("    ".slice((lineBefore.length) % 4)); }
+      else { e.preventDefault(); insert("    "); }
+    } else if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey){
+      e.preventDefault();
+      let ind = (lineBefore.match(/^ */) || [""])[0];
+      if (/:\s*$/.test(lineBefore)) ind += "    ";
+      insert("\n" + ind);
+    } else if (e.key === "Backspace" && a === b && a > lineStart && /^ +$/.test(lineBefore) && lineBefore.length % 4 === 0){
+      e.preventDefault(); ta.setSelectionRange(a-4, a); insert("");
+    }
+  });
+  ta.addEventListener("input", ()=>{ errLine = null; size(); onChange && onChange(ta.value); });
+  ta.addEventListener("scroll", ()=>{ gutter.scrollTop = ta.scrollTop; });
+  size();
+  return { node: wrap, get value(){ return ta.value; }, set value(v){ ta.value = v; errLine = null; size(); onChange && onChange(v); }, markLine(n){ errLine = n; size(); }, focus(){ ta.focus(); } };
+}
+
+/* ---------- code task ---------- */
+function taskTests(t){ return t.tests || [{ inputs: [], expected: t.expected }]; }
+function inputList(a){ return a.map(x => "<code>" + esc(x) + "</code>").join(", "); }
+function taskCode(card, ctx){
+  const t = ctx.t, r = ts(t.id);
+  const tests = taskTests(t), usesInput = tests.some(x => x.inputs.length);
+  card.append(el("p", { class:"prompt", html: md(t.prompt) }));
+  if (usesInput){
+    card.append(el("div", { class:"expected" },
+      el("p", { class:"lbl", html: "For example, when the user types " + inputList(tests[0].inputs) + ", your program should print:" }),
+      expBlock(tests[0].expected),
+      tests.length > 1 ? el("p", { class:"inote" }, "Check will also try your program with " + (tests.length - 1) + " other set" + (tests.length > 2 ? "s" : "") + " of inputs.") : null));
+  } else card.append(el("div", { class:"expected" }, el("p", { class:"lbl" }, tests[0].after ? "When Check adds the test line below, your program should print:" : "Your program should print:"), expBlock(tests[0].expected),
+      tests[0].after ? el("p", { class:"inote", html: md("Check adds this test line after your code, to test that your function **returns** the right value. Run doesn't add it. In Thonny, add it to the end yourself.") }) : null,
+      tests[0].after ? codeBlock(tests[0].after, "Test line added by Check") : null));
+  const offNote = el("div", { class:"offline-note", hidden: true });
+  card.append(offNote);
+  const ed = makeEditor(r.code != null ? r.code : t.starter, v => { r.code = v; save(); });
+  const inTa = el("textarea", { id: "inputs-" + t.id, spellcheck:"false", autocomplete:"off", autocapitalize:"off", rows: 4 });
+  inTa.value = r.inputs != null ? r.inputs : tests[0].inputs.join("\n");
+  inTa.addEventListener("input", ()=>{ r.inputs = inTa.value; save(); });
+  if (usesInput){
+    card.append(el("div", { class:"edgrid" },
+      el("div", null, el("p", { class:"lbl" }, "Your code"), ed.node),
+      el("div", { class:"inputs" }, el("label", { class:"lbl", for: "inputs-" + t.id }, "Inputs (one per line)"), inTa,
+        el("p", { class:"inote" }, "What the user types, in order. Run uses these."))));
+  } else card.append(el("p", { class:"lbl" }, "Your code"), ed.node);
+  const runBtn = el("button", { class:"btn" }, "▶ Run");
+  const checkBtn = el("button", { class:"btn primary" }, "✓ Check");
+  const resetBtn = el("button", { class:"btn quiet" }, "Reset code");
+  const actionRow = el("div", { class:"btnrow" }, runBtn, checkBtn);
+  card.append(actionRow);
+  const pasteWrap = el("div", { class:"paste", hidden: true });
+  const pasteTa = el("textarea", { "aria-label":"Output from Thonny", spellcheck:"false" });
+  pasteTa.value = r.pasted || "";
+  pasteTa.addEventListener("input", ()=>{ r.pasted = pasteTa.value; save(); });
+  pasteWrap.append(el("p", { class:"lbl" }, "Paste what your program printed in Thonny:"), pasteTa);
+  card.append(pasteWrap);
+  const outLbl = el("p", { class:"lbl" }, "Output");
+  const outWrap = el("div", { class:"outwrap" }, outLbl);
+  const outPre = outBlock(""); outPre.textContent = "Press Run to see what your code prints."; outPre.classList.add("empty");
+  outWrap.append(outPre);
+  card.append(outWrap);
+  const box = fbBox();
+  const solWrap = el("div", { class:"solution" });
+  const hints = hintArea(ctx, ()=>{
+    solWrap.innerHTML = "";
+    solWrap.append(el("p", { class:"lbl" }, "A model answer"), codeBlock(t.solution),
+      el("div", { class:"btnrow" }, el("button", { class:"btn", onclick: ()=>{ ed.value = t.solution; ed.focus(); } }, "Put it in the editor")));
+    box.innerHTML = "";
+  });
+  actionRow.append(...hints.buttons, resetBtn);
+  card.append(hints.node, box, solWrap);
+
+  function modeUpdate(){
+    const off = PY.status === "offline", loading = PY.status === "loading";
+    runBtn.hidden = off; outWrap.hidden = off; pasteWrap.hidden = !off;
+    runBtn.disabled = loading; checkBtn.disabled = loading;
+    offNote.hidden = !(off || loading);
+    if (off){ offNote.innerHTML = md("Python couldn't load on this computer. **Copy your code into Thonny**, run it there, then paste what it printed into the box below and press **Check**. ")
+        + (usesInput ? md("When it asks, type " ) + inputList(tests[0].inputs) + ". " : "");
+      offNote.append(el("button", { class:"btn quiet", onclick: startPy }, "Try loading Python again")); }
+    else if (loading) offNote.innerHTML = md("Python is **loading**… Run and Check will work in a moment.");
+  }
+  modeUpdate();
+  document.addEventListener("pystatus", modeUpdate);
+  // remove listener when card leaves the page
+  const obs = new MutationObserver(()=>{ if (!document.body.contains(card)){ document.removeEventListener("pystatus", modeUpdate); obs.disconnect(); } });
+  obs.observe($("main"), { childList:true });
+
+  function boxInputs(){ const L = inTa.value.replace(/\r/g, "").split("\n"); while (L.length && L[L.length-1] === "") L.pop(); return L; }
+  async function execute(inputs, label, after){
+    runBtn.disabled = checkBtn.disabled = true;
+    outLbl.textContent = label || "Output";
+    outPre.className = "out empty"; outPre.textContent = "Running…";
+    const res = await runPy(after ? ed.value.replace(/\s+$/, "") + "\n" + after : ed.value, inputs);
+    runBtn.disabled = checkBtn.disabled = PY.status !== "ready";
+    if (res.offline){ modeUpdate(); return null; }
+    if (res.timeout){ outPre.className = "out"; outPre.textContent = "(stopped)"; return { kind:"timeout" }; }
+    outPre.className = "out" + (res.out ? "" : " empty");
+    outPre.textContent = res.out || "(nothing printed)";
+    if (res.tooMuch) return { kind:"toomuch" };
+    if (!res.ok){
+      const ex = explainError(res.err, ed.value); if (ex.lineNo > ed.value.replace(/\s+$/, "").split("\n").length) ex.lineNo = null; if (ex.lineNo) ed.markLine(ex.lineNo);
+      if (/NO_MORE_INPUT/.test(res.err)){ outPre.textContent = (res.out || "").replace(/\n$/, "") + "\n(no more input)"; outPre.className = "out"; return { kind:"noinput", ex }; }
+      outPre.textContent = (res.out || "") + (res.out ? "\n" : "") + ex.last; outPre.className = "out"; return { kind:"error", ex };
+    }
+    return { kind:"ok", out: res.out };
+  }
+  function errorMsg(res, checking){
+    if (res.kind === "timeout") showMsg(box, "bad", "Your program ran for ever", "<p>It ran for more than 6 seconds and was stopped. That usually means an <strong>infinite loop</strong>: does something inside the loop change the variable in the condition, so it can become False? Python is restarting, which takes a few seconds.</p>");
+    else if (res.kind === "toomuch") showMsg(box, "bad", "Too much output", "<p>Your program printed a huge amount, so it was stopped. Is your loop running <strong>for ever</strong>? Check the update line and the condition.</p>");
+    else if (res.kind === "noinput") showMsg(box, "bad", "Your program wanted more input", "<p>" + (checking ? md("Your program kept asking after the last input. Check that your loop **stops** when the user types the stop value, or a valid answer.") : md("Your program asked for more input than there is in the **Inputs** box. Add another line, or check that your loop stops when it should.")) + "</p>");
+    else if (res.kind === "error") showMsg(box, "bad", "Python found an error" + (res.ex.lineNo ? " on line " + res.ex.lineNo : ""), "<p>" + md(res.ex.friendly) + "</p><p class='raw'>" + esc(res.ex.last) + "</p>");
+  }
+  function testLabel(x){ return x.inputs.length ? "Output, when the user types " + x.inputs.join(", ") : "Output"; }
+  runBtn.onclick = async () => { box.innerHTML = ""; const inp = boxInputs(); const res = await execute(inp, usesInput ? testLabel({ inputs: inp }) : "Output"); if (res && res.kind !== "ok") errorMsg(res, false); };
+  resetBtn.onclick = () => { if (ed.value === t.starter || confirm("Put the starting code back? Your changes will be lost.")){ ed.value = t.starter; box.innerHTML = ""; } };
+  checkBtn.onclick = async () => {
+    const code = ed.value;
+    let results = [];
+    if (PY.status === "offline"){
+      if (!pasteTa.value.trim()){ showMsg(box, "bad", "Nothing pasted yet", "<p>Run your code in Thonny, then copy what it printed into the box above.</p>"); return; }
+      results = [{ test: tests[0], out: pasteTa.value }];
+    } else {
+      for (const x of tests){
+        const res = await execute(x.inputs, testLabel(x), x.after);
+        if (!res) return;
+        if (res.kind !== "ok"){ attempt(ctx); errorMsg(res, true); if (x.inputs.length) box.querySelector(".msg").append(el("p", { html: "This happened when the user typed " + inputList(x.inputs) + "." })); hints.update(); return; }
+        results.push({ test: x, out: res.out });
+        if (!sameOut(x.expected, res.out, t.ignoreSpaces)) break;
+      }
+    }
+    for (const f of (t.forbid || [])) if (new RegExp(f.re).test(code)){ showMsg(box, "info", "Try another way", "<p>" + md(f.msg) + "</p>"); return; }
+    if (printUsesComma(code)){ showMsg(box, "info", "Use + to join, not commas", "<p>" + md("In our lessons we join the parts of a print with **+**, not commas. Put spaces **inside the quotes**, and turn numbers into text with **str()**: `print(\"Total: \" + str(total))`") + "</p>"); return; }
+    const fail = results.find(x => !sameOut(x.test.expected, x.out, t.ignoreSpaces));
+    if (!fail){
+      const missing = (t.require || []).find(q => !new RegExp(q.re).test(code));
+      if (missing){ showMsg(box, "info", "Right output, but…", "<p>" + md(missing.msg) + "</p>"); return; }
+      success(ctx, box, "<p>" + (tests.length > 1 && PY.status !== "offline" ? "Your program passed all " + tests.length + " tests." : "Your output matches exactly.") + (t.plus ? " That was a real challenge." : "") + "</p>");
+      hints.update(); return;
+    }
+    attempt(ctx);
+    const exp = normLines(fail.test.expected, t.ignoreSpaces), got = normLines(fail.out, t.ignoreSpaces);
+    const which = fail.test.inputs.length ? "<p>" + (tests.length > 1 ? "Test " + (tests.indexOf(fail.test) + 1) + " of " + tests.length + ": " : "") + "the user typed " + inputList(fail.test.inputs) + ".</p>" : "";
+    showMsg(box, "bad", "Not quite", which + "<p>" + diffSummary(exp, got, t.ignoreSpaces) + "</p>", diffView(normLines(fail.test.expected), normLines(fail.out), exp, got));
+    hints.update();
+  };
+  if (isDone(t.id)) showMsg(box, "ok", "Done", "<p>This task is complete. You can still run and change your code.</p>");
+}
+function sameOut(expected, out, ig){ const a = normLines(expected, ig), b = normLines(out, ig); return a.length === b.length && a.every((l, i) => l === b[i]); }
+function printUsesComma(code){
+  const src = code.replace(/#.*$/gm, "").replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/g, '""');
+  const re = /\bprint\s*\(/g; let m;
+  while ((m = re.exec(src))){
+    let depth = 1;
+    for (let i = m.index + m[0].length; i < src.length && depth > 0; i++){
+      const c = src[i];
+      if (c === "(" || c === "[") depth++;
+      else if (c === ")" || c === "]") depth--;
+      else if (c === "," && depth === 1) return true;
+    }
+  }
+  return false;
+}
+function diffSummary(exp, got, ig){
+  if (!got.length) return "Your program didn't print anything.";
+  const squash = L => L.map(l => l.replace(/\s+/g, ""));
+  if (!ig && exp.length === got.length && squash(exp).every((l, i) => l === squash(got)[i])) return "Nearly! Only the <strong>spaces</strong> are different. Check for a space <strong>inside the quotes</strong>, next to each +.";
+  for (let i = 0; i < Math.max(exp.length, got.length); i++){
+    if (exp[i] !== got[i]){
+      if (i >= got.length) return "Your output stops too early: line " + (i+1) + " is missing.";
+      if (i >= exp.length) return "Your program prints <strong>too many lines</strong>. Line " + (i+1) + " shouldn't be there.";
+      return "Line " + (i+1) + " is different. Compare the two outputs below.";
+    }
+  }
+  return "Compare the two outputs below.";
+}
+function diffView(expRaw, gotRaw, exp, got){
+  const d = el("div", { class:"diff" });
+  const a = el("pre"), b = el("pre");
+  const n = Math.max(expRaw.length, gotRaw.length);
+  let first = -1; for (let i = 0; i < n; i++) if (exp[i] !== got[i]){ first = i; break; }
+  a.innerHTML = expRaw.map((l, i) => i === first ? "<mark>" + esc(l || " ") + "</mark>" : esc(l)).join("\n");
+  b.innerHTML = gotRaw.map((l, i) => i === first ? "<mark>" + esc(l || " ") + "</mark>" : esc(l)).join("\n") || "(nothing)";
+  if (first >= gotRaw.length && first >= 0) b.innerHTML += "\n<mark>(missing)</mark>";
+  d.append(el("div", null, el("p", { class:"lbl" }, "Should print"), a), el("div", null, el("p", { class:"lbl" }, "Your program printed"), b));
+  return d;
+}
+
+/* ---------- finish ---------- */
+function renderFinish(main){
+  main.append(el("div", { class:"sechead" }, el("div", null, el("p", { class:"kicker" }, "Finish"), el("h1", { class:"title" }, "Your functions and procedures summary")), modeChip()));
+  const coreDone = CORE.filter(x => isDone(x.t.id)).length;
+  const plus = ALL.filter(x => x.t.plus), plusDone = plus.filter(x => isDone(x.t.id)).length;
+  const hintsUsed = ALL.reduce((a, x) => a + ((state.tasks[x.t.id] || {}).hints || 0), 0);
+  const helped = ALL.filter(x => (state.tasks[x.t.id] || {}).status === "helped").length;
+  main.append(el("div", { class:"card" },
+    el("h2", null, "Take a screenshot of this page and hand it in on Teams"),
+    el("div", { class:"bigstat" },
+      el("div", null, el("b", null, coreDone + "/" + CORE.length), "tasks done"),
+      el("div", null, el("b", null, plusDone + "/" + plus.length), "+1 challenges"),
+      el("div", null, el("b", null, String(hintsUsed)), "hints used"),
+      el("div", null, el("b", null, String(helped)), "answers shown"))));
+  const tb = el("tbody");
+  SECTIONS.forEach((s, si) => {
+    const core = s.tasks.filter(t => !t.plus), pl = s.tasks.filter(t => t.plus);
+    const d = core.filter(t => isDone(t.id)).length;
+    const h = s.tasks.filter(t => (state.tasks[t.id] || {}).status === "helped").length;
+    tb.append(el("tr", null, el("td", null, (si+1) + ". " + s.title), el("td", { class:"n" }, d + "/" + core.length + (d === core.length ? " ✓" : "")), el("td", { class:"n" }, pl.length ? pl.filter(t => isDone(t.id)).length + "/" + pl.length : "–"), el("td", { class:"n" }, String(h))));
+  });
+  main.append(el("table", { class:"summary" }, el("thead", null, el("tr", null, el("th", null, "Section"), el("th", null, "Tasks"), el("th", null, "+1"), el("th", null, "Answers shown"))), tb));
+  const firstGap = CORE.find(x => !isDone(x.t.id));
+  const row = el("div", { class:"btnrow" });
+  if (firstGap) row.append(el("button", { class:"btn primary", onclick: ()=>go(firstGap.s.id, firstGap.ti) }, "Go to your first unfinished task"));
+  row.append(el("button", { class:"btn quiet", onclick: ()=>{ if (confirm("Clear all your answers on this computer and start again?")){ state = { tasks:{}, view:{ page:"intro", task:0 }, started:null }; try{ localStorage.removeItem(STORE_KEY); }catch(e){} render(); } } }, "Start again"));
+  main.append(row);
+  const now = new Date();
+  main.append(el("p", { class:"stamp" }, "Summary made " + now.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" }) + " at " + now.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" }) + ". Progress is saved in this browser only."));
+}
+
+/* ---------- boot ---------- */
+buildNav();
+render();
+startPy();
+window.__app = { SECTIONS, get state(){ return state; }, PY, runPy, explainError, go };
+})();
+
+</script>
+</body>
+</html>
