@@ -187,7 +187,7 @@ function el(tag, attrs, ...kids){
   return e;
 }
 function normName(s){ return String(s || "").toLowerCase().replace(/[^a-zÀ-ɏ]+/g, " ").trim(); }
-function mins(secs){ return Math.round((secs || 0) / 60); }
+function mins(secs){ return secs > 0 && secs < 30 ? "<1" : Math.round((secs || 0) / 60); }
 function median(a){ if (!a.length) return 0; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
 function list(names){ return names.join(", "); }
 function daysAgo(t){ return Math.floor((Date.now() - t) / DAY); }
