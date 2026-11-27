@@ -38,7 +38,7 @@ Each activity is **one self-contained HTML file**: markup, CSS and JavaScript to
 Make `functions-procedures.html` (or two pages if it is too big for one), matching the existing pages.
 
 - **Use J277 terms precisely.** A **subroutine** is a named block of code. A **procedure** is a subroutine that does a job and does **not** return a value. A **function** returns a value. Teach **parameters** (in the definition) vs **arguments** (in the call), `return`, **local vs global** variables, and why subroutines help: reuse, decomposition, easier testing and maintenance.
-- **"True for now" simplification:** in Python both are written with `def`, and a "procedure" really returns `None`. Say this once, plainly, so pupils aren't confused later.
+- **Python wording:** Simon tells pupils that in Python we just call both of them functions (both are written with `def`). Use that wording; don't bring in `None` or other technical detail.
 - **Misconceptions to target** with `predict` options and feedback: `print` vs `return` (a function that prints but doesn't return); calling a subroutine before it is defined; expecting a local variable to exist outside the subroutine; thinking parameter names must match the argument names; forgetting the brackets in a call; forgetting to use the returned value.
 - **Simon's teaching style:** use close comparisons (function vs procedure: where are they the same, where are they different, and where does the comparison break down?), analogies with their limits stated, and the prerequisite knowledge (variables, selection, loops) recalled at the start.
 - Check the Python in every `expected`, `exampleOut` and `solution` by actually running it.
