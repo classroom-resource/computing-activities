@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Python practice: class overview</title>
+<style>
+:root{color-scheme:light;--bg:#f3f3f3;--ink:#212121;--soft:#4f4f4f;--green:#008741;--deep:#00642d;--card:#d9f3d0;--amber-bg:#fff4dc;--amber:#7a4a00;--line:#d6d6d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Aptos,"Segoe UI",Arial,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px;color:var(--deep)}
+h2{font-size:24px;margin:36px 0 10px;color:var(--deep)}
+h3{font-size:19px;margin:20px 0 8px}
+p.lead{margin:0 0 20px;color:var(--soft);max-width:820px}
+.drop{border:3px dashed var(--green);border-radius:14px;background:#fff;padding:24px;text-align:center}
+.drop.over{background:#eef8ea}
+.btn{border-radius:10px;padding:8px 16px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.quiet{border-color:#9a9a9a;font-weight:400}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1a6fd6;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px}
+.note{font-size:15px;color:var(--soft)}
+.warn{color:var(--amber)}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{background:#f7f7f7;font-weight:700}
+td.c,th.c{text-align:center}
+.cell{display:block;border-radius:8px;padding:3px 6px;text-align:center;font-weight:700}
+.cell small{display:block;font-weight:400;font-size:13px}
+.full{background:var(--card);color:var(--deep)}
+.part{background:var(--amber-bg);color:var(--amber)}
+.none{color:#777;font-weight:400}
+button.name{background:none;border:none;padding:0;color:var(--deep);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--green);border-radius:14px;padding:14px 18px}
+.card h3{margin-top:0;color:var(--deep)}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:6px 0}
+.tip{font-size:14px;color:var(--soft)}
+.names{font-size:14px}
+.pill{display:inline-block;border-radius:8px;padding:0 7px;font-size:13px;font-weight:700;margin:0 4px 4px 0}
+.pill.show{background:var(--amber-bg);color:var(--amber)}
+.pill.ok{background:var(--card);color:var(--deep)}
+.pill.once{background:#eee;color:#444}
+.caveat{background:#fff;border-left:6px solid #9a9a9a;border-radius:0;padding:10px 16px;font-size:15px;color:var(--soft)}
+pre{background:#1e1e1e;color:#f3f3f3;border-radius:8px;padding:10px 12px;overflow-x:auto;font:14px/1.45 "Cascadia Mono",Consolas,monospace;margin:6px 0}
+details summary{cursor:pointer;color:var(--deep)}
+#detail{scroll-margin-top:16px}
+.st-done{color:var(--deep);font-weight:700}
+.st-helped{color:var(--amber);font-weight:700}
+.st-skipped{color:#9b1c1c;font-weight:700}
+footer{margin-top:40px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Python practice: class overview</h1>
+  <p class="lead">Drag in the progress files your class handed in on Teams. The files are read in this browser only: nothing is uploaded or saved, and everything disappears when you close the page.</p>
+  <div class="drop" id="drop">
+    <p style="margin:0 0 4px"><strong>Drop progress files here</strong> (files called python-practice- followed by a name)</p>
+    <div class="row"><button class="btn primary" id="pick">Choose files</button><button class="btn quiet" id="clear" hidden>Clear all</button></div>
+    <p class="note" id="status" role="status" style="margin:10px 0 0"></p>
+  </div>
+  <div id="out"></div>
+  <footer>Aspiration · Respect · Kindness. This page keeps no data: files stay on your computer.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+/* ===== shared analysis (same code as the practice pages) ===== */
+/* Shared by the practice pages (Finish screen) and python-overview.html. Keep identical in both. */
+const TAGS = {
+  "quotes-vs-variable":   ["Text in quotes vs a variable or calculation", "Without quotes, Python uses the value a name holds, or works the calculation out. With quotes, it prints the text exactly."],
+  "indentation-scope":    ["Which lines are inside a loop or if", "Only the indented lines belong to the loop or the if. A line that isn't indented runs once, afterwards."],
+  "loop-variable":        ["What the loop variable holds each time round", "Each time round, the loop variable holds the next character, item or number, one at a time."],
+  "loop-count":           ["How many times a loop runs", "Count the characters, items or numbers. The indented lines run once for each one."],
+  "range-start":          ["range() starts at 0, and the start number is included", "range(4) starts at 0. range(2, 6) starts at 2, and 2 is included."],
+  "range-stop":           ["range() stops before the stop number", "range() stops before the stop number: range(1, 4) gives 1, 2, 3."],
+  "range-step":           ["Steps and counting down with range()", "The third number is the step. A negative step counts down, and the stop number is still never reached."],
+  "condition-boundary":   ["< or <= at the edge of a condition", "Check the last value carefully: does < or <= let it through?"],
+  "condition-first":      ["A while condition is checked before the loop runs", "A while loop checks its condition first, so it can run zero times."],
+  "update-order":         ["The order of lines inside a loop", "Trace the lines in order: does the print come before or after the update?"],
+  "infinite-loop":        ["Why a loop never ends", "Something inside the loop must change the variable in the condition, so it can become False."],
+  "selection-logic":      ["Which branch of an if runs", "Only one branch of an if, elif and else runs: the first one whose condition is True."],
+  "plus-adds-or-joins":   ["+ adds numbers but joins text", "+ adds two numbers, but joins two pieces of text."],
+  "index-from-zero":      ["List indexes start at 0", "The first item is at index 0, so index 1 is the second item."],
+  "index-one-item":       ["An index gives one item", "An index picks one item from the list, not the whole list."],
+  "index-vs-value":       ["An index is a position, not a value", "The number in square brackets is a position. In a for loop over a list, the variable holds the items themselves."],
+  "append-vs-change":     ["append adds; an index with = replaces", "append adds a new item to the end. names[2] = \"x\" replaces the item at index 2."],
+  "row-then-item":        ["2D lists: the row comes first", "In a 2D list, the first index picks the row and the second picks the item in it."],
+  "rows-are-lists":       ["2D lists: each row is a list", "Each row of a 2D list is a list of its own. len() counts the rows."],
+  "def-not-run":          ["def doesn't run the code until it's called", "def only defines a subroutine. Its body runs each time it is called."],
+  "call-brackets":        ["A call needs brackets", "To call a subroutine, write its name with brackets: greet()."],
+  "define-before-call":   ["Define a subroutine before calling it", "Python reads from the top, so the def must come before the first call."],
+  "argument-passing":     ["Passing values in: names don't have to match", "The value in the call is copied into the parameter. The names don't have to match."],
+  "argument-order":       ["Passing values in: they are matched in order", "Values are matched in order: the first value goes into the first parameter."],
+  "print-vs-return":      ["print vs return", "print shows a value on the screen. return sends it back to the program so it can be used."],
+  "use-return-value":     ["Using a returned value", "Store a returned value in a variable, print it, or use it in a calculation. Otherwise it is lost."],
+  "return-stops":         ["return stops the function", "As soon as Python reaches return, the function stops."],
+  "function-or-procedure":["Telling a function from a procedure", "Ask: does it send a value back with return? If yes, it is a function. If not, it is a procedure."],
+  "local-variables":      ["Local and global variables", "A variable made inside a subroutine is local: the rest of the program can't see it. Return the value instead."],
+  "why-subroutines":      ["Why we use subroutines", "Subroutines let you reuse code, break a problem into parts, and test and fix each part on its own."]
+};
+const ERR_LABELS = {
+  "indentation": "Indentation", "colon": "Missing colon", "str-join": "Joining text and numbers without str()",
+  "brackets": "Brackets", "quotes": "Quote marks", "equals": "= instead of ==", "name": "Unknown names (spelling, or used before created)",
+  "no-return": "Using a function that didn't return", "arguments": "Wrong number of values passed in", "index": "List index out of range",
+  "int-input": "int() given text", "infinite-loop": "Loops that never end", "no-input": "Asked for more input than given",
+  "syntax": "Other syntax errors", "other": "Other errors", "comma": "Commas in print instead of +", "forbid": "A shortcut the task asked them not to use"
+};
+function taskSecs(r){ let n = 0; if (r && r.secs) for (const v of Object.values(r.secs)) n += v; return n; }
+function pageSecs(st){ let n = 0; for (const r of Object.values(st.tasks || {})) n += taskSecs(r); if (st.pageSecs) for (const v of Object.values(st.pageSecs)) n += v; return n; }
+/* Misconception evidence across all of one pupil's pages.
+   A hit: a wrong predict option with that tag, or a tagged task where the answer was shown or it took 3+ tries.
+   Resolved: a later task with that tag done first time, with no hints. */
+function tagEvidence(pages){
+  const ev = {};
+  const get = (tag) => ev[tag] || (ev[tag] = { hits: [], oks: [], strong: false });
+  for (const st of Object.values(pages)){
+    if (!st || !st.meta) continue;
+    for (const sec of st.meta.sections) for (const mt of sec.tasks){
+      const r = (st.tasks || {})[mt.id]; if (!r) continue;
+      const when = r.doneAt || st.updatedAt || 0;
+      for (const h of (r.tags || [])) get(h.tag).hits.push({ at: h.at || when, task: mt.id, page: st.meta.title });
+      if ((mt.ttags || []).length && (r.status === "helped" || (r.attempts || 0) >= 3))
+        for (const tag of mt.ttags){ const e = get(tag); e.hits.push({ at: when, task: mt.id, page: st.meta.title }); e.strong = true; }
+      if (r.status === "done" && !(r.attempts || 0) && !(r.hints || 0))
+        for (const tag of (mt.tags || [])) get(tag).oks.push(when);
+    }
+  }
+  const out = [];
+  for (const [tag, e] of Object.entries(ev)){
+    if (!e.hits.length) continue;
+    const last = Math.max(...e.hits.map(h => h.at || 0));
+    const resolved = e.oks.some(t => t > last);
+    const level = resolved ? "resolved" : (e.hits.length >= 2 || e.strong) ? "showing" : "once";
+    out.push({ tag, level, hits: e.hits });
+  }
+  return out;
+}
+/* Merging progress: the better result wins for each task; counts, tags, errors and time are combined without double counting. */
+function rank(s){ return s === "done" ? 2 : s === "helped" ? 1 : 0; }
+function maxMap(a, b){ const m = {}; for (const src of [a || {}, b || {}]) for (const [k, v] of Object.entries(src)) m[k] = Math.max(m[k] || 0, v); return m; }
+function mergeTask(x, y, yNewer){
+  if (!x) return y; if (!y) return x;
+  const rx = rank(x.status), ry = rank(y.status);
+  const base = (ry > rx || (ry === rx && yNewer)) ? y : x, other = base === y ? x : y;
+  const m = Object.assign({}, other, base);
+  m.attempts = Math.max(x.attempts || 0, y.attempts || 0);
+  m.hints = Math.max(x.hints || 0, y.hints || 0);
+  if (x.revealed || y.revealed) m.revealed = true;
+  if (x.wrong || y.wrong) m.wrong = [...new Set([...(x.wrong || []), ...(y.wrong || [])])];
+  if (x.tags || y.tags){ const seen = new Set(); m.tags = [...(x.tags || []), ...(y.tags || [])].filter(z => { const k = z.tag + "@" + z.at; if (seen.has(k)) return false; seen.add(k); return true; }); }
+  for (const f of ["errs", "habits", "secs"]) if (x[f] || y[f]) m[f] = maxMap(x[f], y[f]);
+  if (x.code != null && y.code != null){ const yc = (y.codeAt || 0) > (x.codeAt || 0); m.code = yc ? y.code : x.code; m.codeAt = Math.max(x.codeAt || 0, y.codeAt || 0); }
+  if (x.doneAt || y.doneAt) m.doneAt = base.doneAt || other.doneAt;
+  return m;
+}
+function mergeState(a, b){
+  if (!a) return b; if (!b) return a;
+  const yNewer = (b.updatedAt || 0) > (a.updatedAt || 0);
+  const m = Object.assign({}, a);
+  m.tasks = {};
+  for (const id of new Set([...Object.keys(a.tasks || {}), ...Object.keys(b.tasks || {})])) m.tasks[id] = mergeTask((a.tasks || {})[id], (b.tasks || {})[id], yNewer);
+  m.pageSecs = maxMap(a.pageSecs, b.pageSecs);
+  m.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+  m.lastActive = Math.max(a.lastActive || 0, b.lastActive || 0);
+  if (a.started && b.started) m.started = a.started < b.started ? a.started : b.started; else m.started = a.started || b.started || null;
+  m.meta = a.meta || b.meta;
+  return m;
+}
+
+/* ===== page catalogue, used when a file holds progress from before a page was updated ===== */
+const CATALOG = {"bhoa-for-loops-v1": {"python": true, "v": 1, "title": "For loops", "file": "for-loops.html", "sections": [{"id": "s1", "title": "Looping over a string", "tasks": [{"id": "s1-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["loop-count", "quotes-vs-variable", "loop-variable"], "ttags": []}, {"id": "s1-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["loop-variable", "loop-count", "quotes-vs-variable"], "ttags": []}, {"id": "s1-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s1-4", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}]}, {"id": "s2", "title": "Looping over a list", "tasks": [{"id": "s2-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["quotes-vs-variable", "loop-variable", "loop-count"], "ttags": []}, {"id": "s2-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["indentation-scope", "quotes-vs-variable", "loop-count"], "ttags": []}, {"id": "s2-3", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s2-4", "title": "Fix the bugs", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s2-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}]}, {"id": "s3", "title": "Counting with range()", "tasks": [{"id": "s3-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-start", "range-stop", "loop-count"], "ttags": []}, {"id": "s3-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-stop", "range-start"], "ttags": []}, {"id": "s3-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s3-4", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s3-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}]}, {"id": "s4", "title": "Steps and counting down", "tasks": [{"id": "s4-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-stop", "range-start", "range-step"], "ttags": []}, {"id": "s4-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-stop", "range-step"], "ttags": []}, {"id": "s4-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s4-4", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s4-5", "title": "Count down in odd numbers", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s5", "title": "Calculating with the loop variable", "tasks": [{"id": "s5-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-start", "quotes-vs-variable", "range-stop"], "ttags": []}, {"id": "s5-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-start", "range-stop", "indentation-scope"], "ttags": []}, {"id": "s5-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s5-4", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s5-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s5-6", "title": "Ticket prices", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s6", "title": "Running totals", "tasks": [{"id": "s6-1", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s6-2", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s6-3", "title": "Fix the bugs", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s6-4", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}]}, {"id": "s7", "title": "Using if inside a loop", "tasks": [{"id": "s7-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["selection-logic", "indentation-scope"], "ttags": []}, {"id": "s7-2", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s7-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s7-4", "title": "Fix the bugs", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s7-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}]}, {"id": "s8", "title": "Problem solving", "tasks": [{"id": "s8-1", "title": "Vowel counter", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s8-2", "title": "Fizz", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s8-3", "title": "Shopping basket", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}, {"id": "s8-4", "title": "Star triangle", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}, {"id": "s8-5", "title": "Backwards", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}]}]}, "bhoa-while-loops-v1": {"python": true, "v": 1, "title": "While loops", "file": "while-loops.html", "sections": [{"id": "s1", "title": "Counting with while", "tasks": [{"id": "s1-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["condition-boundary", "quotes-vs-variable"], "ttags": []}, {"id": "s1-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["indentation-scope", "condition-boundary", "loop-count"], "ttags": []}, {"id": "s1-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s1-4", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s1-5", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s1-6", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}]}, {"id": "s2", "title": "Counting down and in steps", "tasks": [{"id": "s2-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["condition-boundary", "update-order"], "ttags": []}, {"id": "s2-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["condition-first", "infinite-loop", "indentation-scope"], "ttags": []}, {"id": "s2-3", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s2-4", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s2-5", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": ["condition-boundary"], "ttags": ["condition-boundary"]}, {"id": "s2-6", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s2-7", "title": "Powers of 2", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s3", "title": "Loops that never end", "tasks": [{"id": "s3-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["infinite-loop", "condition-first"], "ttags": []}, {"id": "s3-2", "title": "Spot the one that stops", "type": "predict", "kind": null, "plus": false, "tags": ["infinite-loop", "indentation-scope"], "ttags": []}, {"id": "s3-3", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": ["infinite-loop"], "ttags": ["infinite-loop"]}, {"id": "s3-4", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": ["infinite-loop"], "ttags": ["infinite-loop"]}, {"id": "s3-5", "title": "Never equal", "type": "code", "kind": "Fix", "plus": true, "tags": ["infinite-loop"], "ttags": ["infinite-loop"]}]}, {"id": "s4", "title": "Repeat until a target", "tasks": [{"id": "s4-1", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s4-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["condition-boundary", "loop-count"], "ttags": []}, {"id": "s4-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s4-4", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s4-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s4-6", "title": "Going viral", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s5", "title": "Asking until the user stops", "tasks": [{"id": "s5-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["update-order", "condition-first"], "ttags": []}, {"id": "s5-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["condition-first", "indentation-scope", "infinite-loop"], "ttags": []}, {"id": "s5-3", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s5-4", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s5-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s5-6", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s5-7", "title": "while True and break", "type": "code", "kind": "Modify", "plus": true, "tags": [], "ttags": []}]}, {"id": "s6", "title": "Checking input", "tasks": [{"id": "s6-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["condition-boundary", "condition-first"], "ttags": []}, {"id": "s6-2", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s6-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s6-4", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s6-5", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s6-6", "title": "Three tries", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s7", "title": "Problem solving", "tasks": [{"id": "s7-1", "title": "Guessing game", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s7-2", "title": "Score counter", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s7-3", "title": "Highest score", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}, {"id": "s7-4", "title": "Digit counter", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}, {"id": "s7-5", "title": "Hailstone numbers", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}]}]}, "bhoa-lists-v1": {"python": true, "v": 1, "title": "Lists", "file": "lists.html", "sections": [{"id": "s1", "title": "Lists and index numbers", "tasks": [{"id": "s1-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "quotes-vs-variable", "index-one-item"], "ttags": []}, {"id": "s1-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "plus-adds-or-joins"], "ttags": []}, {"id": "s1-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s1-4", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s1-5", "title": "Fix two bugs", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s1-6", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s1-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s1-8", "title": "Last item, any length", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s2", "title": "Changing and adding items", "tasks": [{"id": "s2-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "append-vs-change", "index-one-item"], "ttags": []}, {"id": "s2-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["append-vs-change"], "ttags": []}, {"id": "s2-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s2-4", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s2-5", "title": "Fix two bugs", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s2-6", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s2-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s2-8", "title": "Shopping list", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s3", "title": "Looping through a list", "tasks": [{"id": "s3-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["loop-variable", "index-vs-value", "loop-count"], "ttags": []}, {"id": "s3-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "index-vs-value", "quotes-vs-variable"], "ttags": []}, {"id": "s3-3", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s3-4", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s3-5", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s3-6", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s3-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s3-8", "title": "Tallest", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}, {"id": "s3-9", "title": "Where is it?", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s4", "title": "2D lists: rows and items", "tasks": [{"id": "s4-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "row-then-item", "rows-are-lists"], "ttags": []}, {"id": "s4-2", "title": "Choose the code", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "row-then-item", "index-vs-value"], "ttags": []}, {"id": "s4-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s4-4", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s4-5", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s4-6", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s4-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s4-8", "title": "How big is the table?", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s5", "title": "Changing a 2D list", "tasks": [{"id": "s5-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["row-then-item", "index-from-zero", "append-vs-change"], "ttags": []}, {"id": "s5-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["append-vs-change", "index-from-zero"], "ttags": []}, {"id": "s5-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s5-4", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s5-5", "title": "Move the rook", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s5-6", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["append-vs-change", "rows-are-lists", "index-from-zero"], "ttags": []}, {"id": "s5-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s5-8", "title": "Book a seat", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s5-9", "title": "Already taken?", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s6", "title": "Looping through a 2D list", "tasks": [{"id": "s6-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["rows-are-lists", "loop-count"], "ttags": []}, {"id": "s6-2", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s6-3", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s6-4", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s6-5", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s6-6", "title": "Print each record", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s6-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s6-8", "title": "Happy birthday", "type": "code", "kind": "Modify", "plus": true, "tags": [], "ttags": []}, {"id": "s6-9", "title": "A loop inside a loop", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s7", "title": "Build a quiz", "tasks": [{"id": "s7-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["index-from-zero", "row-then-item", "rows-are-lists"], "ttags": []}, {"id": "s7-2", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s7-3", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": [], "ttags": []}, {"id": "s7-4", "title": "Add a question", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s7-5", "title": "Keep score", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s7-6", "title": "Show the right answer", "type": "code", "kind": "Modify", "plus": true, "tags": [], "ttags": []}, {"id": "s7-7", "title": "Only A, B or C", "type": "code", "kind": "Modify", "plus": true, "tags": [], "ttags": []}]}, {"id": "s8", "title": "Problem solving", "tasks": [{"id": "s8-1", "title": "Free seats", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s8-2", "title": "Stock check", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s8-3", "title": "Winning house", "type": "code", "kind": "Problem", "plus": false, "tags": [], "ttags": []}, {"id": "s8-4", "title": "Whole cinema", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}, {"id": "s8-5", "title": "Battleships", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}, {"id": "s8-6", "title": "Three in a row", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}]}]}, "bhoa-functions-procedures-v1": {"python": true, "v": 1, "title": "Functions and procedures", "file": "functions-procedures.html", "sections": [{"id": "s1", "title": "Recall, and why subroutines", "tasks": [{"id": "s1-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["range-stop", "indentation-scope", "loop-variable"], "ttags": []}, {"id": "s1-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["selection-logic"], "ttags": []}, {"id": "s1-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s1-4", "title": "Why subroutines?", "type": "predict", "kind": null, "plus": false, "tags": ["why-subroutines"], "ttags": []}, {"id": "s1-5", "title": "Decomposition", "type": "predict", "kind": null, "plus": false, "tags": ["why-subroutines"], "ttags": []}, {"id": "s1-6", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s1-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s1-8", "title": "Clap", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s2", "title": "Procedures: def and calling", "tasks": [{"id": "s2-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["def-not-run", "quotes-vs-variable"], "ttags": []}, {"id": "s2-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["call-brackets", "quotes-vs-variable", "def-not-run"], "ttags": []}, {"id": "s2-3", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["define-before-call"], "ttags": []}, {"id": "s2-4", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": ["call-brackets"], "ttags": ["call-brackets"]}, {"id": "s2-5", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s2-6", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": [], "ttags": []}, {"id": "s2-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s2-8", "title": "Two bugs", "type": "code", "kind": "Fix", "plus": true, "tags": ["define-before-call", "call-brackets"], "ttags": ["define-before-call", "call-brackets"]}]}, {"id": "s3", "title": "Passing values in", "tasks": [{"id": "s3-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["argument-passing", "quotes-vs-variable", "def-not-run"], "ttags": []}, {"id": "s3-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["argument-passing", "quotes-vs-variable"], "ttags": []}, {"id": "s3-3", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["argument-order", "def-not-run"], "ttags": []}, {"id": "s3-4", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s3-5", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s3-6", "title": "Modify", "type": "code", "kind": "Modify", "plus": false, "tags": ["argument-order"], "ttags": ["argument-order"]}, {"id": "s3-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s3-8", "title": "Grades", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s4", "title": "Functions return a value", "tasks": [{"id": "s4-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["use-return-value", "print-vs-return", "quotes-vs-variable"], "ttags": []}, {"id": "s4-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["print-vs-return", "quotes-vs-variable"], "ttags": []}, {"id": "s4-3", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["use-return-value", "print-vs-return"], "ttags": []}, {"id": "s4-4", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["return-stops", "selection-logic"], "ttags": []}, {"id": "s4-5", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": ["print-vs-return"], "ttags": ["print-vs-return"]}, {"id": "s4-6", "title": "Put in order", "type": "parsons", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s4-7", "title": "Return, don't print", "type": "code", "kind": "Fix", "plus": false, "tags": ["print-vs-return"], "ttags": ["print-vs-return"]}, {"id": "s4-8", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": ["use-return-value"], "ttags": ["use-return-value"]}, {"id": "s4-9", "title": "Biggest of three", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}]}, {"id": "s5", "title": "Function or procedure?", "tasks": [{"id": "s5-1", "title": "Spot the function", "type": "predict", "kind": null, "plus": false, "tags": ["function-or-procedure"], "ttags": []}, {"id": "s5-2", "title": "Spot the procedure", "type": "predict", "kind": null, "plus": false, "tags": ["function-or-procedure"], "ttags": []}, {"id": "s5-3", "title": "Who is right?", "type": "predict", "kind": null, "plus": false, "tags": ["function-or-procedure"], "ttags": []}, {"id": "s5-4", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["print-vs-return", "use-return-value"], "ttags": []}, {"id": "s5-5", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": ["use-return-value"], "ttags": ["use-return-value"]}, {"id": "s5-6", "title": "Procedure to function", "type": "code", "kind": "Modify", "plus": false, "tags": ["print-vs-return", "function-or-procedure"], "ttags": ["print-vs-return", "function-or-procedure"]}, {"id": "s5-7", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s5-8", "title": "One of each", "type": "code", "kind": "Make", "plus": true, "tags": [], "ttags": []}]}, {"id": "s6", "title": "Local and global variables", "tasks": [{"id": "s6-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["local-variables", "quotes-vs-variable"], "ttags": []}, {"id": "s6-2", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["local-variables"], "ttags": []}, {"id": "s6-3", "title": "Fix the bug", "type": "code", "kind": "Fix", "plus": false, "tags": ["local-variables"], "ttags": ["local-variables"]}]}, {"id": "s7", "title": "Problem solving with subroutines", "tasks": [{"id": "s7-1", "title": "Predict", "type": "predict", "kind": null, "plus": false, "tags": ["use-return-value", "indentation-scope", "loop-count"], "ttags": []}, {"id": "s7-2", "title": "Trace table", "type": "trace", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s7-3", "title": "Fill the gaps", "type": "gap", "kind": null, "plus": false, "tags": [], "ttags": []}, {"id": "s7-4", "title": "Make", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s7-5", "title": "Count the vowels", "type": "code", "kind": "Make", "plus": false, "tags": [], "ttags": []}, {"id": "s7-6", "title": "Strong password", "type": "code", "kind": "Problem", "plus": true, "tags": [], "ttags": []}]}]}};
+const FORMAT = "bhoa-python-progress", DAY = 86400000;
+
+const $ = (s, r = document) => r.querySelector(s);
+function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)){ if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); }
+  for (const k of kids.flat()){ if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return e;
+}
+function normName(s){ return String(s || "").toLowerCase().replace(/[^a-zÀ-ɏ]+/g, " ").trim(); }
+function mins(secs){ return Math.round((secs || 0) / 60); }
+function median(a){ if (!a.length) return 0; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+function list(names){ return names.join(", "); }
+function daysAgo(t){ return Math.floor((Date.now() - t) / DAY); }
+function fmtDate(t){ return t ? new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "–"; }
+
+let FILES = [], BAD = [];
+const input = el("input", { type: "file", accept: ".json,application/json", multiple: true, hidden: true });
+document.body.append(input);
+$("#pick").onclick = () => input.click();
+input.onchange = () => { addFiles([...input.files]); input.value = ""; };
+$("#clear").onclick = () => { FILES = []; BAD = []; draw(); };
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); if (ev === "drop" || e.target === document.documentElement) drop.classList.remove("over"); }));
+document.addEventListener("drop", e => { addFiles([...(e.dataTransfer && e.dataTransfer.files || [])]); });
+
+async function addFiles(fs){
+  for (const f of fs){
+    let d = null; try { d = JSON.parse(await f.text()); } catch(e){}
+    if (!d || d.format !== FORMAT || !d.pages || typeof d.pages !== "object") { BAD.push(f.name); continue; }
+    FILES.push({ file: f.name, data: d });
+  }
+  draw();
+}
+
+/* ---------- build the class model ---------- */
+const ORDER = Object.keys(CATALOG);
+function metaFor(key, pupils){
+  let best = null;
+  for (const p of pupils){ const st = p.pages[key]; if (st && st.meta && (!best || (st.meta.sections || []).length >= (best.sections || []).length)) best = st.meta; }
+  return best || CATALOG[key] || null;
+}
+function model(){
+  const by = new Map();
+  for (const { data } of FILES){
+    const k = normName(data.name) || "(no name)";
+    let p = by.get(k);
+    if (!p){ p = { key: k, name: data.name || "(no name)", exported: 0, pages: {}, files: 0 }; by.set(k, p); }
+    p.files++;
+    const t = Date.parse(data.exportedAt) || 0;
+    if (t >= p.exported){ p.exported = t; p.name = data.name || p.name; }
+    for (const [key, st] of Object.entries(data.pages)){
+      if (!st || typeof st !== "object" || !st.tasks || /y11mock/.test(key)) continue;
+      p.pages[key] = p.pages[key] ? mergeState(p.pages[key], st) : st;
+    }
+  }
+  const pupils = [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const keys = [...new Set([...ORDER, ...pupils.flatMap(p => Object.keys(p.pages))])].filter(k => pupils.some(p => p.pages[k]) );
+  const metas = {}; for (const k of keys) metas[k] = metaFor(k, pupils);
+  for (const p of pupils){
+    p.stats = {}; p.last = 0;
+    for (const k of keys){
+      const st = p.pages[k]; if (!st) continue;
+      if (metas[k] && !st.meta) st.meta = metas[k];
+      p.stats[k] = pageStats(st, metas[k]);
+      p.last = Math.max(p.last, st.lastActive || 0, st.updatedAt || 0);
+    }
+    p.tags = tagEvidence(p.pages);
+  }
+  return { pupils, keys, metas };
+}
+function taskState(r, laterDone){
+  if (!r) return laterDone ? "skipped" : "none";
+  if (r.status === "done") return "done";
+  if (r.status === "helped") return "helped";
+  if (laterDone) return "skipped";
+  return (r.attempts || r.hints || r.code != null || r.gapv || r.order || r.cells) ? "started" : "none";
+}
+function pageStats(st, meta){
+  const s = { core: 0, coreDone: 0, plus: 0, plusDone: 0, helped: 0, hints: 0, skipped: [], guess: 0, secs: pageSecs(st), errs: {}, habits: {}, tasks: {} };
+  const T = st.tasks || {};
+  if (meta){
+    for (const sec of meta.sections){
+      const ids = sec.tasks.map(t => t.id);
+      sec.tasks.forEach((t, i) => {
+        const r = T[t.id];
+        const laterDone = ids.slice(i + 1).some(id => T[id] && (T[id].status === "done" || T[id].status === "helped"));
+        let ts = taskState(r, laterDone); if (t.plus && ts === "skipped") ts = "none";
+        s.tasks[t.id] = ts;
+        if (t.plus){ s.plus++; if (ts === "done" || ts === "helped") s.plusDone++; }
+        else { s.core++; if (ts === "done" || ts === "helped") s.coreDone++; if (ts === "skipped") s.skipped.push(t.id); }
+        if (r && t.type === "predict" && (r.wrong || []).length >= 2) s.guess++;
+      });
+    }
+  } else for (const [id, r] of Object.entries(T)) if (r.status === "done" || r.status === "helped") s.coreDone++;
+  for (const r of Object.values(T)){
+    if (r.status === "helped") s.helped++;
+    s.hints += r.hints || 0;
+    for (const [c, n] of Object.entries(r.errs || {})) s.errs[c] = (s.errs[c] || 0) + n;
+    for (const [c, n] of Object.entries(r.habits || {})) s.habits[c] = (s.habits[c] || 0) + n;
+  }
+  return s;
+}
+function taskName(meta, id){
+  if (!meta) return id;
+  for (let si = 0; si < meta.sections.length; si++){ const sec = meta.sections[si]; const i = sec.tasks.findIndex(t => t.id === id); if (i >= 0){ const t = sec.tasks[i]; return (si + 1) + "." + (i + 1) + (t.plus ? " (+1)" : "") + " " + t.title; } }
+  return id;
+}
+function pageTitle(M, k){ return (M.metas[k] && M.metas[k].title) || k.replace(/^bhoa-|-v\d+$/g, "").replace(/-/g, " "); }
+
+/* ---------- draw ---------- */
+function draw(){
+  const out = $("#out"); out.innerHTML = "";
+  $("#clear").hidden = !FILES.length;
+  const M = model();
+  $("#status").textContent = FILES.length ? FILES.length + " file" + (FILES.length === 1 ? "" : "s") + " loaded, " + M.pupils.length + " pupil" + (M.pupils.length === 1 ? "" : "s") + "." + (BAD.length ? " Not read (not a progress file): " + BAD.join(", ") + "." : "") : (BAD.length ? "Not read (not a progress file): " + BAD.join(", ") + "." : "");
+  if (!M.pupils.length) return;
+  out.append(gridSection(M), reteachSection(M), el("div", { id: "detail" }));
+}
+
+function gridSection(M){
+  const medians = {}; for (const k of M.keys) medians[k] = median(M.pupils.map(p => p.stats[k] && p.stats[k].secs).filter(Boolean));
+  const head = el("tr", null, el("th", { scope: "col" }, "Pupil"), M.keys.map(k => el("th", { scope: "col", class: "c" }, pageTitle(M, k), el("div", { class: "note", style: "font-weight:400" }, medians[k] ? "median " + mins(medians[k]) + " min" : ""))),
+    el("th", { scope: "col", class: "c" }, "+1 done"), el("th", { scope: "col", class: "c" }, "Hints"), el("th", { scope: "col", class: "c" }, "Answers shown"), el("th", { scope: "col" }, "Last worked"), el("th", { scope: "col" }, "File saved"));
+  const rows = M.pupils.map(p => {
+    let plus = 0, hints = 0, helped = 0;
+    const cells = M.keys.map(k => {
+      const s = p.stats[k];
+      if (!s) return el("td", { class: "c" }, el("span", { class: "cell none" }, "–"));
+      plus += s.plusDone; hints += s.hints; helped += s.helped;
+      const cls = s.core && s.coreDone >= s.core ? "full" : s.coreDone ? "part" : "none";
+      return el("td", { class: "c" }, el("span", { class: "cell " + cls }, s.core ? s.coreDone + "/" + s.core : s.coreDone + " done", el("small", null, mins(s.secs) + " min")));
+    });
+    const old = p.exported && daysAgo(p.exported) >= 7;
+    return el("tr", null, el("th", { scope: "row" }, el("button", { class: "name", onclick: () => showPupil(M, p) }, p.name)), cells,
+      el("td", { class: "c" }, String(plus)), el("td", { class: "c" }, String(hints)), el("td", { class: "c" }, String(helped)),
+      el("td", null, p.last ? fmtDate(p.last) : "–"), el("td", { class: old ? "warn" : null }, fmtDate(p.exported) + (old ? " (" + daysAgo(p.exported) + " days ago)" : "")));
+  });
+  return el("section", null, el("h2", null, "Class grid"),
+    el("p", { class: "note" }, "Tasks done out of core tasks (challenges not included), with active minutes underneath. Green: all core tasks done. Amber: some done. Click a name to see every task."),
+    el("div", { class: "wrap" }, el("table", null, el("thead", null, head), el("tbody", null, rows))));
+}
+
+function reteachSection(M){
+  const sec = el("section", null, el("h2", null, "What to reteach"));
+  const cards = el("div", { class: "cards" });
+  cards.append(miscCard(M), tasksCard(M), errorsCard(M), checkCard(M), stretchCard(M), slowCard(M));
+  sec.append(cards, el("p", { class: "caveat" }, "Read these as prompts, not verdicts. Lots of hints can mean a careful pupil rather than a struggling one. Time only counts while the page is open and the pupil is active, so work done in Thonny is undercounted. A misconception counts as showing after two wrong answers that point to it, or an answer shown on a task that tests it, and as resolved when a later question on it is right first time. Only the files you've loaded are included."));
+  return sec;
+}
+function miscCard(M){
+  const agg = {};
+  for (const p of M.pupils) for (const e of p.tags){ const a = agg[e.tag] || (agg[e.tag] = { showing: [], once: [], resolved: [] }); a[e.level].push(p.name); }
+  const rows = Object.entries(agg).sort((a, b) => b[1].showing.length - a[1].showing.length || b[1].once.length - a[1].once.length);
+  const card = el("div", { class: "card" }, el("h3", null, "Misconceptions"));
+  if (!rows.length) return card.append(el("p", { class: "note" }, "None recorded yet.")), card;
+  card.append(el("ul", null, rows.slice(0, 10).map(([tag, a]) => el("li", null,
+    el("strong", null, (TAGS[tag] || [tag])[0]), el("br"),
+    a.showing.length ? el("span", { class: "pill show" }, a.showing.length + " showing") : null,
+    a.once.length ? el("span", { class: "pill once" }, a.once.length + " once") : null,
+    a.resolved.length ? el("span", { class: "pill ok" }, a.resolved.length + " resolved") : null,
+    a.showing.length ? el("div", { class: "names" }, "Showing: " + list(a.showing)) : null,
+    a.once.length ? el("div", { class: "names" }, "Once: " + list(a.once)) : null,
+    el("div", { class: "tip" }, (TAGS[tag] || [])[1] || "")))));
+  return card;
+}
+function tasksCard(M){
+  const rows = [];
+  for (const k of M.keys){
+    const meta = M.metas[k]; if (!meta) continue;
+    for (const sec of meta.sections) for (const t of sec.tasks){
+      const helped = [], skipped = [], hints = [], tries = [];
+      for (const p of M.pupils){
+        const st = p.pages[k]; if (!st) continue;
+        const r = (st.tasks || {})[t.id], s = p.stats[k].tasks[t.id];
+        if (s === "helped") helped.push(p.name);
+        if (s === "skipped") skipped.push(p.name);
+        if (r && (r.hints || 0) >= 2) hints.push(p.name);
+        if (r && (r.attempts || 0) >= 3 && s !== "helped") tries.push(p.name);
+      }
+      const score = helped.length * 2 + skipped.length * 1.5 + hints.length + tries.length;
+      if (score > 0) rows.push({ k, t, helped, skipped, hints, tries, score });
+    }
+  }
+  rows.sort((a, b) => b.score - a.score);
+  const card = el("div", { class: "card" }, el("h3", null, "Hardest tasks"));
+  if (!rows.length) return card.append(el("p", { class: "note" }, "No struggles recorded yet.")), card;
+  card.append(el("ul", null, rows.slice(0, 8).map(x => el("li", null,
+    el("strong", null, pageTitle(M, x.k) + " " + taskName(M.metas[x.k], x.t.id)),
+    [["Answer shown", x.helped], ["Skipped", x.skipped], ["2+ hints", x.hints], ["3+ tries", x.tries]].filter(z => z[1].length).map(z => el("div", { class: "names" }, z[0] + " (" + z[1].length + "): " + list(z[1])))))));
+  return card;
+}
+function errorsCard(M){
+  const agg = {};
+  for (const p of M.pupils){
+    const tot = {};
+    for (const s of Object.values(p.stats)){ for (const [c, n] of Object.entries(s.errs)) tot[c] = (tot[c] || 0) + n; for (const [c, n] of Object.entries(s.habits)) tot[c] = (tot[c] || 0) + n; }
+    for (const [c, n] of Object.entries(tot)){ const a = agg[c] || (agg[c] = { total: 0, pupils: [] }); a.total += n; if (n >= 3) a.pupils.push(p.name + " (" + n + ")"); }
+  }
+  const rows = Object.entries(agg).filter(([c]) => c !== "other").sort((a, b) => b[1].pupils.length - a[1].pupils.length || b[1].total - a[1].total);
+  const card = el("div", { class: "card" }, el("h3", null, "Error habits"), el("p", { class: "tip" }, "Python errors hit while running or checking code. Names are pupils with 3 or more of that kind."));
+  if (!rows.length) return card.append(el("p", { class: "note" }, "No errors recorded yet.")), card;
+  card.append(el("ul", null, rows.slice(0, 8).map(([c, a]) => el("li", null, el("strong", null, ERR_LABELS[c] || c), " · " + a.total + " in total",
+    a.pupils.length ? el("div", { class: "names" }, list(a.pupils)) : null))));
+  return card;
+}
+function checkCard(M){
+  const medians = {}; for (const k of M.keys) medians[k] = median(M.pupils.map(p => p.stats[k] && p.stats[k].secs).filter(Boolean));
+  const items = [];
+  for (const p of M.pupils){
+    const why = [];
+    for (const k of M.keys){
+      const s = p.stats[k]; if (!s) continue; const T = pageTitle(M, k);
+      if (s.helped >= 3) why.push(s.helped + " answers shown in " + T);
+      if (s.skipped.length >= 3) why.push("skipped " + s.skipped.length + " tasks in " + T);
+      if (s.guess >= 3) why.push("clicked through the options on " + s.guess + " predict questions in " + T);
+      if (medians[k] >= 300 && s.secs > 2 * medians[k] && s.core && s.coreDone < s.core / 2) why.push(mins(s.secs) + " minutes on " + T + " (class median " + mins(medians[k]) + ") with under half done");
+    }
+    const showing = p.tags.filter(e => e.level === "showing").length;
+    if (showing >= 3) why.push("showing " + showing + " misconceptions");
+    const last = Math.max(p.last, p.exported);
+    if (last && daysAgo(last) >= 7) why.push("nothing recorded for " + daysAgo(last) + " days (check their file is up to date)");
+    if (why.length) items.push(el("li", null, el("button", { class: "name", onclick: () => showPupil(M, p) }, p.name), ": " + why.join("; ") + "."));
+  }
+  const card = el("div", { class: "card" }, el("h3", null, "Pupils to check in with"));
+  card.append(items.length ? el("ul", null, items) : el("p", { class: "note" }, "Nobody stands out at the moment."));
+  return card;
+}
+function stretchCard(M){
+  const items = [];
+  for (const p of M.pupils) for (const k of M.keys){ const s = p.stats[k]; if (s && s.core && s.coreDone >= s.core && s.plus && s.plusDone >= Math.ceil(s.plus / 2)) items.push(el("li", null, p.name + ": " + pageTitle(M, k) + ", all tasks and " + s.plusDone + "/" + s.plus + " challenges")); }
+  const card = el("div", { class: "card" }, el("h3", null, "Ready for a stretch"));
+  card.append(items.length ? el("ul", null, items) : el("p", { class: "note" }, "Nobody has finished a page and half its challenges yet."));
+  return card;
+}
+function slowCard(M){
+  const rows = [];
+  for (const k of M.keys){ const meta = M.metas[k]; if (!meta) continue;
+    for (const sec of meta.sections) for (const t of sec.tasks){
+      const secs = M.pupils.map(p => p.pages[k] && taskSecs((p.pages[k].tasks || {})[t.id])).filter(x => x > 0);
+      if (secs.length >= 3) rows.push({ k, t, med: median(secs), n: secs.length });
+    } }
+  rows.sort((a, b) => b.med - a.med);
+  const card = el("div", { class: "card" }, el("h3", null, "Slowest tasks"), el("p", { class: "tip" }, "Median active time, for tasks at least 3 pupils have worked on. A slow task may need clearer wording rather than reteaching."));
+  card.append(rows.length ? el("ul", null, rows.slice(0, 5).map(x => el("li", null, pageTitle(M, x.k) + " " + taskName(M.metas[x.k], x.t.id) + ": " + Math.round(x.med / 6) / 10 + " min (" + x.n + " pupils)"))) : el("p", { class: "note" }, "Not enough timing data yet."));
+  return card;
+}
+
+function showPupil(M, p){
+  const box = $("#detail"); box.innerHTML = "";
+  box.append(el("h2", null, p.name), el("p", { class: "note" }, "From " + p.files + " file" + (p.files === 1 ? "" : "s") + ", last saved " + fmtDate(p.exported) + ". Time is active minutes."));
+  const showing = p.tags.filter(e => e.level !== "resolved");
+  if (p.tags.length) box.append(el("p", null, el("strong", null, "Misconceptions: "),
+    [...p.tags].sort((a, b) => ["showing", "once", "resolved"].indexOf(a.level) - ["showing", "once", "resolved"].indexOf(b.level)).map(e => el("span", { class: "pill " + (e.level === "showing" ? "show" : e.level === "resolved" ? "ok" : "once") }, (TAGS[e.tag] || [e.tag])[0] + " (" + e.level + ")"))));
+  for (const k of M.keys){
+    const st = p.pages[k], s = p.stats[k], meta = M.metas[k]; if (!st || !meta) continue;
+    const rows = [];
+    meta.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => {
+      const r = (st.tasks || {})[t.id], ts = s.tasks[t.id];
+      if (ts === "none" && !r) return;
+      const label = { done: "Done", helped: "Answer shown", skipped: "Skipped", started: "Started", none: "Not started" }[ts];
+      const notes = [];
+      for (const h of (r && r.tags) || []) notes.push("picked: " + (TAGS[h.tag] || [h.tag])[0].toLowerCase());
+      for (const [c, n] of Object.entries((r && r.errs) || {})) notes.push((ERR_LABELS[c] || c).toLowerCase() + " ×" + n);
+      for (const [c, n] of Object.entries((r && r.habits) || {})) notes.push((ERR_LABELS[c] || c).toLowerCase() + " ×" + n);
+      const code = r && r.code != null && t.type === "code" ? el("details", null, el("summary", null, "Code"), el("pre", null, r.code)) : null;
+      rows.push(el("tr", null, el("td", null, taskName(meta, t.id)), el("td", { class: "st-" + ts }, label),
+        el("td", { class: "c" }, String((r && r.attempts) || 0)), el("td", { class: "c" }, String((r && r.hints) || 0)), el("td", { class: "c" }, r ? Math.round(taskSecs(r) / 6) / 10 + "" : "0"),
+        el("td", null, notes.join("; "), code)));
+    }));
+    box.append(el("h3", null, pageTitle(M, k) + ": " + s.coreDone + "/" + s.core + " tasks, " + s.plusDone + "/" + s.plus + " challenges, " + mins(s.secs) + " min"),
+      el("div", { class: "wrap" }, el("table", null, el("thead", null, el("tr", null, ["Task", "Status", "Wrong tries", "Hints", "Minutes", "Notes"].map(h => el("th", { scope: "col" }, h)))), el("tbody", null, rows))));
+  }
+  box.scrollIntoView({ behavior: "smooth" });
+}
+draw();
+})();
+</script>
+</body>
+</html>

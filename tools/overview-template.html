@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Python practice: class overview</title>
+<style>
+:root{color-scheme:light;--bg:#f3f3f3;--ink:#212121;--soft:#4f4f4f;--green:#008741;--deep:#00642d;--card:#d9f3d0;--amber-bg:#fff4dc;--amber:#7a4a00;--line:#d6d6d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Aptos,"Segoe UI",Arial,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px;color:var(--deep)}
+h2{font-size:24px;margin:36px 0 10px;color:var(--deep)}
+h3{font-size:19px;margin:20px 0 8px}
+p.lead{margin:0 0 20px;color:var(--soft);max-width:820px}
+.drop{border:3px dashed var(--green);border-radius:14px;background:#fff;padding:24px;text-align:center}
+.drop.over{background:#eef8ea}
+.btn{border-radius:10px;padding:8px 16px;font-weight:700;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.quiet{border-color:#9a9a9a;font-weight:400}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1a6fd6;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px}
+.note{font-size:15px;color:var(--soft)}
+.warn{color:var(--amber)}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{background:#f7f7f7;font-weight:700}
+td.c,th.c{text-align:center}
+.cell{display:block;border-radius:8px;padding:3px 6px;text-align:center;font-weight:700}
+.cell small{display:block;font-weight:400;font-size:13px}
+.full{background:var(--card);color:var(--deep)}
+.part{background:var(--amber-bg);color:var(--amber)}
+.none{color:#777;font-weight:400}
+button.name{background:none;border:none;padding:0;color:var(--deep);text-decoration:underline;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--green);border-radius:14px;padding:14px 18px}
+.card h3{margin-top:0;color:var(--deep)}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:6px 0}
+.tip{font-size:14px;color:var(--soft)}
+.names{font-size:14px}
+.pill{display:inline-block;border-radius:8px;padding:0 7px;font-size:13px;font-weight:700;margin:0 4px 4px 0}
+.pill.show{background:var(--amber-bg);color:var(--amber)}
+.pill.ok{background:var(--card);color:var(--deep)}
+.pill.once{background:#eee;color:#444}
+.caveat{background:#fff;border-left:6px solid #9a9a9a;border-radius:0;padding:10px 16px;font-size:15px;color:var(--soft)}
+pre{background:#1e1e1e;color:#f3f3f3;border-radius:8px;padding:10px 12px;overflow-x:auto;font:14px/1.45 "Cascadia Mono",Consolas,monospace;margin:6px 0}
+details summary{cursor:pointer;color:var(--deep)}
+#detail{scroll-margin-top:16px}
+.st-done{color:var(--deep);font-weight:700}
+.st-helped{color:var(--amber);font-weight:700}
+.st-skipped{color:#9b1c1c;font-weight:700}
+footer{margin-top:40px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Python practice: class overview</h1>
+  <p class="lead">Drag in the progress files your class handed in on Teams. The files are read in this browser only: nothing is uploaded or saved, and everything disappears when you close the page.</p>
+  <div class="drop" id="drop">
+    <p style="margin:0 0 4px"><strong>Drop progress files here</strong> (files called python-practice- followed by a name)</p>
+    <div class="row"><button class="btn primary" id="pick">Choose files</button><button class="btn quiet" id="clear" hidden>Clear all</button></div>
+    <p class="note" id="status" role="status" style="margin:10px 0 0"></p>
+  </div>
+  <div id="out"></div>
+  <footer>Aspiration · Respect · Kindness. This page keeps no data: files stay on your computer.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+/* ===== shared analysis (same code as the practice pages) ===== */
+@@ANALYSE@@
+/* ===== page catalogue, used when a file holds progress from before a page was updated ===== */
+const CATALOG = @@CATALOG@@;
+const FORMAT = "bhoa-python-progress", DAY = 86400000;
+
+const $ = (s, r = document) => r.querySelector(s);
+function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)){ if (v == null || v === false) continue; if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); }
+  for (const k of kids.flat()){ if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return e;
+}
+function normName(s){ return String(s || "").toLowerCase().replace(/[^a-zÀ-ɏ]+/g, " ").trim(); }
+function mins(secs){ return Math.round((secs || 0) / 60); }
+function median(a){ if (!a.length) return 0; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+function list(names){ return names.join(", "); }
+function daysAgo(t){ return Math.floor((Date.now() - t) / DAY); }
+function fmtDate(t){ return t ? new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "–"; }
+
+let FILES = [], BAD = [];
+const input = el("input", { type: "file", accept: ".json,application/json", multiple: true, hidden: true });
+document.body.append(input);
+$("#pick").onclick = () => input.click();
+input.onchange = () => { addFiles([...input.files]); input.value = ""; };
+$("#clear").onclick = () => { FILES = []; BAD = []; draw(); };
+const drop = $("#drop");
+["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); if (ev === "drop" || e.target === document.documentElement) drop.classList.remove("over"); }));
+document.addEventListener("drop", e => { addFiles([...(e.dataTransfer && e.dataTransfer.files || [])]); });
+
+async function addFiles(fs){
+  for (const f of fs){
+    let d = null; try { d = JSON.parse(await f.text()); } catch(e){}
+    if (!d || d.format !== FORMAT || !d.pages || typeof d.pages !== "object") { BAD.push(f.name); continue; }
+    FILES.push({ file: f.name, data: d });
+  }
+  draw();
+}
+
+/* ---------- build the class model ---------- */
+const ORDER = Object.keys(CATALOG);
+function metaFor(key, pupils){
+  let best = null;
+  for (const p of pupils){ const st = p.pages[key]; if (st && st.meta && (!best || (st.meta.sections || []).length >= (best.sections || []).length)) best = st.meta; }
+  return best || CATALOG[key] || null;
+}
+function model(){
+  const by = new Map();
+  for (const { data } of FILES){
+    const k = normName(data.name) || "(no name)";
+    let p = by.get(k);
+    if (!p){ p = { key: k, name: data.name || "(no name)", exported: 0, pages: {}, files: 0 }; by.set(k, p); }
+    p.files++;
+    const t = Date.parse(data.exportedAt) || 0;
+    if (t >= p.exported){ p.exported = t; p.name = data.name || p.name; }
+    for (const [key, st] of Object.entries(data.pages)){
+      if (!st || typeof st !== "object" || !st.tasks || /y11mock/.test(key)) continue;
+      p.pages[key] = p.pages[key] ? mergeState(p.pages[key], st) : st;
+    }
+  }
+  const pupils = [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+  const keys = [...new Set([...ORDER, ...pupils.flatMap(p => Object.keys(p.pages))])].filter(k => pupils.some(p => p.pages[k]) );
+  const metas = {}; for (const k of keys) metas[k] = metaFor(k, pupils);
+  for (const p of pupils){
+    p.stats = {}; p.last = 0;
+    for (const k of keys){
+      const st = p.pages[k]; if (!st) continue;
+      if (metas[k] && !st.meta) st.meta = metas[k];
+      p.stats[k] = pageStats(st, metas[k]);
+      p.last = Math.max(p.last, st.lastActive || 0, st.updatedAt || 0);
+    }
+    p.tags = tagEvidence(p.pages);
+  }
+  return { pupils, keys, metas };
+}
+function taskState(r, laterDone){
+  if (!r) return laterDone ? "skipped" : "none";
+  if (r.status === "done") return "done";
+  if (r.status === "helped") return "helped";
+  if (laterDone) return "skipped";
+  return (r.attempts || r.hints || r.code != null || r.gapv || r.order || r.cells) ? "started" : "none";
+}
+function pageStats(st, meta){
+  const s = { core: 0, coreDone: 0, plus: 0, plusDone: 0, helped: 0, hints: 0, skipped: [], guess: 0, secs: pageSecs(st), errs: {}, habits: {}, tasks: {} };
+  const T = st.tasks || {};
+  if (meta){
+    for (const sec of meta.sections){
+      const ids = sec.tasks.map(t => t.id);
+      sec.tasks.forEach((t, i) => {
+        const r = T[t.id];
+        const laterDone = ids.slice(i + 1).some(id => T[id] && (T[id].status === "done" || T[id].status === "helped"));
+        let ts = taskState(r, laterDone); if (t.plus && ts === "skipped") ts = "none";
+        s.tasks[t.id] = ts;
+        if (t.plus){ s.plus++; if (ts === "done" || ts === "helped") s.plusDone++; }
+        else { s.core++; if (ts === "done" || ts === "helped") s.coreDone++; if (ts === "skipped") s.skipped.push(t.id); }
+        if (r && t.type === "predict" && (r.wrong || []).length >= 2) s.guess++;
+      });
+    }
+  } else for (const [id, r] of Object.entries(T)) if (r.status === "done" || r.status === "helped") s.coreDone++;
+  for (const r of Object.values(T)){
+    if (r.status === "helped") s.helped++;
+    s.hints += r.hints || 0;
+    for (const [c, n] of Object.entries(r.errs || {})) s.errs[c] = (s.errs[c] || 0) + n;
+    for (const [c, n] of Object.entries(r.habits || {})) s.habits[c] = (s.habits[c] || 0) + n;
+  }
+  return s;
+}
+function taskName(meta, id){
+  if (!meta) return id;
+  for (let si = 0; si < meta.sections.length; si++){ const sec = meta.sections[si]; const i = sec.tasks.findIndex(t => t.id === id); if (i >= 0){ const t = sec.tasks[i]; return (si + 1) + "." + (i + 1) + (t.plus ? " (+1)" : "") + " " + t.title; } }
+  return id;
+}
+function pageTitle(M, k){ return (M.metas[k] && M.metas[k].title) || k.replace(/^bhoa-|-v\d+$/g, "").replace(/-/g, " "); }
+
+/* ---------- draw ---------- */
+function draw(){
+  const out = $("#out"); out.innerHTML = "";
+  $("#clear").hidden = !FILES.length;
+  const M = model();
+  $("#status").textContent = FILES.length ? FILES.length + " file" + (FILES.length === 1 ? "" : "s") + " loaded, " + M.pupils.length + " pupil" + (M.pupils.length === 1 ? "" : "s") + "." + (BAD.length ? " Not read (not a progress file): " + BAD.join(", ") + "." : "") : (BAD.length ? "Not read (not a progress file): " + BAD.join(", ") + "." : "");
+  if (!M.pupils.length) return;
+  out.append(gridSection(M), reteachSection(M), el("div", { id: "detail" }));
+}
+
+function gridSection(M){
+  const medians = {}; for (const k of M.keys) medians[k] = median(M.pupils.map(p => p.stats[k] && p.stats[k].secs).filter(Boolean));
+  const head = el("tr", null, el("th", { scope: "col" }, "Pupil"), M.keys.map(k => el("th", { scope: "col", class: "c" }, pageTitle(M, k), el("div", { class: "note", style: "font-weight:400" }, medians[k] ? "median " + mins(medians[k]) + " min" : ""))),
+    el("th", { scope: "col", class: "c" }, "+1 done"), el("th", { scope: "col", class: "c" }, "Hints"), el("th", { scope: "col", class: "c" }, "Answers shown"), el("th", { scope: "col" }, "Last worked"), el("th", { scope: "col" }, "File saved"));
+  const rows = M.pupils.map(p => {
+    let plus = 0, hints = 0, helped = 0;
+    const cells = M.keys.map(k => {
+      const s = p.stats[k];
+      if (!s) return el("td", { class: "c" }, el("span", { class: "cell none" }, "–"));
+      plus += s.plusDone; hints += s.hints; helped += s.helped;
+      const cls = s.core && s.coreDone >= s.core ? "full" : s.coreDone ? "part" : "none";
+      return el("td", { class: "c" }, el("span", { class: "cell " + cls }, s.core ? s.coreDone + "/" + s.core : s.coreDone + " done", el("small", null, mins(s.secs) + " min")));
+    });
+    const old = p.exported && daysAgo(p.exported) >= 7;
+    return el("tr", null, el("th", { scope: "row" }, el("button", { class: "name", onclick: () => showPupil(M, p) }, p.name)), cells,
+      el("td", { class: "c" }, String(plus)), el("td", { class: "c" }, String(hints)), el("td", { class: "c" }, String(helped)),
+      el("td", null, p.last ? fmtDate(p.last) : "–"), el("td", { class: old ? "warn" : null }, fmtDate(p.exported) + (old ? " (" + daysAgo(p.exported) + " days ago)" : "")));
+  });
+  return el("section", null, el("h2", null, "Class grid"),
+    el("p", { class: "note" }, "Tasks done out of core tasks (challenges not included), with active minutes underneath. Green: all core tasks done. Amber: some done. Click a name to see every task."),
+    el("div", { class: "wrap" }, el("table", null, el("thead", null, head), el("tbody", null, rows))));
+}
+
+function reteachSection(M){
+  const sec = el("section", null, el("h2", null, "What to reteach"));
+  const cards = el("div", { class: "cards" });
+  cards.append(miscCard(M), tasksCard(M), errorsCard(M), checkCard(M), stretchCard(M), slowCard(M));
+  sec.append(cards, el("p", { class: "caveat" }, "Read these as prompts, not verdicts. Lots of hints can mean a careful pupil rather than a struggling one. Time only counts while the page is open and the pupil is active, so work done in Thonny is undercounted. A misconception counts as showing after two wrong answers that point to it, or an answer shown on a task that tests it, and as resolved when a later question on it is right first time. Only the files you've loaded are included."));
+  return sec;
+}
+function miscCard(M){
+  const agg = {};
+  for (const p of M.pupils) for (const e of p.tags){ const a = agg[e.tag] || (agg[e.tag] = { showing: [], once: [], resolved: [] }); a[e.level].push(p.name); }
+  const rows = Object.entries(agg).sort((a, b) => b[1].showing.length - a[1].showing.length || b[1].once.length - a[1].once.length);
+  const card = el("div", { class: "card" }, el("h3", null, "Misconceptions"));
+  if (!rows.length) return card.append(el("p", { class: "note" }, "None recorded yet.")), card;
+  card.append(el("ul", null, rows.slice(0, 10).map(([tag, a]) => el("li", null,
+    el("strong", null, (TAGS[tag] || [tag])[0]), el("br"),
+    a.showing.length ? el("span", { class: "pill show" }, a.showing.length + " showing") : null,
+    a.once.length ? el("span", { class: "pill once" }, a.once.length + " once") : null,
+    a.resolved.length ? el("span", { class: "pill ok" }, a.resolved.length + " resolved") : null,
+    a.showing.length ? el("div", { class: "names" }, "Showing: " + list(a.showing)) : null,
+    a.once.length ? el("div", { class: "names" }, "Once: " + list(a.once)) : null,
+    el("div", { class: "tip" }, (TAGS[tag] || [])[1] || "")))));
+  return card;
+}
+function tasksCard(M){
+  const rows = [];
+  for (const k of M.keys){
+    const meta = M.metas[k]; if (!meta) continue;
+    for (const sec of meta.sections) for (const t of sec.tasks){
+      const helped = [], skipped = [], hints = [], tries = [];
+      for (const p of M.pupils){
+        const st = p.pages[k]; if (!st) continue;
+        const r = (st.tasks || {})[t.id], s = p.stats[k].tasks[t.id];
+        if (s === "helped") helped.push(p.name);
+        if (s === "skipped") skipped.push(p.name);
+        if (r && (r.hints || 0) >= 2) hints.push(p.name);
+        if (r && (r.attempts || 0) >= 3 && s !== "helped") tries.push(p.name);
+      }
+      const score = helped.length * 2 + skipped.length * 1.5 + hints.length + tries.length;
+      if (score > 0) rows.push({ k, t, helped, skipped, hints, tries, score });
+    }
+  }
+  rows.sort((a, b) => b.score - a.score);
+  const card = el("div", { class: "card" }, el("h3", null, "Hardest tasks"));
+  if (!rows.length) return card.append(el("p", { class: "note" }, "No struggles recorded yet.")), card;
+  card.append(el("ul", null, rows.slice(0, 8).map(x => el("li", null,
+    el("strong", null, pageTitle(M, x.k) + " " + taskName(M.metas[x.k], x.t.id)),
+    [["Answer shown", x.helped], ["Skipped", x.skipped], ["2+ hints", x.hints], ["3+ tries", x.tries]].filter(z => z[1].length).map(z => el("div", { class: "names" }, z[0] + " (" + z[1].length + "): " + list(z[1])))))));
+  return card;
+}
+function errorsCard(M){
+  const agg = {};
+  for (const p of M.pupils){
+    const tot = {};
+    for (const s of Object.values(p.stats)){ for (const [c, n] of Object.entries(s.errs)) tot[c] = (tot[c] || 0) + n; for (const [c, n] of Object.entries(s.habits)) tot[c] = (tot[c] || 0) + n; }
+    for (const [c, n] of Object.entries(tot)){ const a = agg[c] || (agg[c] = { total: 0, pupils: [] }); a.total += n; if (n >= 3) a.pupils.push(p.name + " (" + n + ")"); }
+  }
+  const rows = Object.entries(agg).filter(([c]) => c !== "other").sort((a, b) => b[1].pupils.length - a[1].pupils.length || b[1].total - a[1].total);
+  const card = el("div", { class: "card" }, el("h3", null, "Error habits"), el("p", { class: "tip" }, "Python errors hit while running or checking code. Names are pupils with 3 or more of that kind."));
+  if (!rows.length) return card.append(el("p", { class: "note" }, "No errors recorded yet.")), card;
+  card.append(el("ul", null, rows.slice(0, 8).map(([c, a]) => el("li", null, el("strong", null, ERR_LABELS[c] || c), " · " + a.total + " in total",
+    a.pupils.length ? el("div", { class: "names" }, list(a.pupils)) : null))));
+  return card;
+}
+function checkCard(M){
+  const medians = {}; for (const k of M.keys) medians[k] = median(M.pupils.map(p => p.stats[k] && p.stats[k].secs).filter(Boolean));
+  const items = [];
+  for (const p of M.pupils){
+    const why = [];
+    for (const k of M.keys){
+      const s = p.stats[k]; if (!s) continue; const T = pageTitle(M, k);
+      if (s.helped >= 3) why.push(s.helped + " answers shown in " + T);
+      if (s.skipped.length >= 3) why.push("skipped " + s.skipped.length + " tasks in " + T);
+      if (s.guess >= 3) why.push("clicked through the options on " + s.guess + " predict questions in " + T);
+      if (medians[k] >= 300 && s.secs > 2 * medians[k] && s.core && s.coreDone < s.core / 2) why.push(mins(s.secs) + " minutes on " + T + " (class median " + mins(medians[k]) + ") with under half done");
+    }
+    const showing = p.tags.filter(e => e.level === "showing").length;
+    if (showing >= 3) why.push("showing " + showing + " misconceptions");
+    const last = Math.max(p.last, p.exported);
+    if (last && daysAgo(last) >= 7) why.push("nothing recorded for " + daysAgo(last) + " days (check their file is up to date)");
+    if (why.length) items.push(el("li", null, el("button", { class: "name", onclick: () => showPupil(M, p) }, p.name), ": " + why.join("; ") + "."));
+  }
+  const card = el("div", { class: "card" }, el("h3", null, "Pupils to check in with"));
+  card.append(items.length ? el("ul", null, items) : el("p", { class: "note" }, "Nobody stands out at the moment."));
+  return card;
+}
+function stretchCard(M){
+  const items = [];
+  for (const p of M.pupils) for (const k of M.keys){ const s = p.stats[k]; if (s && s.core && s.coreDone >= s.core && s.plus && s.plusDone >= Math.ceil(s.plus / 2)) items.push(el("li", null, p.name + ": " + pageTitle(M, k) + ", all tasks and " + s.plusDone + "/" + s.plus + " challenges")); }
+  const card = el("div", { class: "card" }, el("h3", null, "Ready for a stretch"));
+  card.append(items.length ? el("ul", null, items) : el("p", { class: "note" }, "Nobody has finished a page and half its challenges yet."));
+  return card;
+}
+function slowCard(M){
+  const rows = [];
+  for (const k of M.keys){ const meta = M.metas[k]; if (!meta) continue;
+    for (const sec of meta.sections) for (const t of sec.tasks){
+      const secs = M.pupils.map(p => p.pages[k] && taskSecs((p.pages[k].tasks || {})[t.id])).filter(x => x > 0);
+      if (secs.length >= 3) rows.push({ k, t, med: median(secs), n: secs.length });
+    } }
+  rows.sort((a, b) => b.med - a.med);
+  const card = el("div", { class: "card" }, el("h3", null, "Slowest tasks"), el("p", { class: "tip" }, "Median active time, for tasks at least 3 pupils have worked on. A slow task may need clearer wording rather than reteaching."));
+  card.append(rows.length ? el("ul", null, rows.slice(0, 5).map(x => el("li", null, pageTitle(M, x.k) + " " + taskName(M.metas[x.k], x.t.id) + ": " + Math.round(x.med / 6) / 10 + " min (" + x.n + " pupils)"))) : el("p", { class: "note" }, "Not enough timing data yet."));
+  return card;
+}
+
+function showPupil(M, p){
+  const box = $("#detail"); box.innerHTML = "";
+  box.append(el("h2", null, p.name), el("p", { class: "note" }, "From " + p.files + " file" + (p.files === 1 ? "" : "s") + ", last saved " + fmtDate(p.exported) + ". Time is active minutes."));
+  const showing = p.tags.filter(e => e.level !== "resolved");
+  if (p.tags.length) box.append(el("p", null, el("strong", null, "Misconceptions: "),
+    [...p.tags].sort((a, b) => ["showing", "once", "resolved"].indexOf(a.level) - ["showing", "once", "resolved"].indexOf(b.level)).map(e => el("span", { class: "pill " + (e.level === "showing" ? "show" : e.level === "resolved" ? "ok" : "once") }, (TAGS[e.tag] || [e.tag])[0] + " (" + e.level + ")"))));
+  for (const k of M.keys){
+    const st = p.pages[k], s = p.stats[k], meta = M.metas[k]; if (!st || !meta) continue;
+    const rows = [];
+    meta.sections.forEach((sec, si) => sec.tasks.forEach((t, ti) => {
+      const r = (st.tasks || {})[t.id], ts = s.tasks[t.id];
+      if (ts === "none" && !r) return;
+      const label = { done: "Done", helped: "Answer shown", skipped: "Skipped", started: "Started", none: "Not started" }[ts];
+      const notes = [];
+      for (const h of (r && r.tags) || []) notes.push("picked: " + (TAGS[h.tag] || [h.tag])[0].toLowerCase());
+      for (const [c, n] of Object.entries((r && r.errs) || {})) notes.push((ERR_LABELS[c] || c).toLowerCase() + " ×" + n);
+      for (const [c, n] of Object.entries((r && r.habits) || {})) notes.push((ERR_LABELS[c] || c).toLowerCase() + " ×" + n);
+      const code = r && r.code != null && t.type === "code" ? el("details", null, el("summary", null, "Code"), el("pre", null, r.code)) : null;
+      rows.push(el("tr", null, el("td", null, taskName(meta, t.id)), el("td", { class: "st-" + ts }, label),
+        el("td", { class: "c" }, String((r && r.attempts) || 0)), el("td", { class: "c" }, String((r && r.hints) || 0)), el("td", { class: "c" }, r ? Math.round(taskSecs(r) / 6) / 10 + "" : "0"),
+        el("td", null, notes.join("; "), code)));
+    }));
+    box.append(el("h3", null, pageTitle(M, k) + ": " + s.coreDone + "/" + s.core + " tasks, " + s.plusDone + "/" + s.plus + " challenges, " + mins(s.secs) + " min"),
+      el("div", { class: "wrap" }, el("table", null, el("thead", null, el("tr", null, ["Task", "Status", "Wrong tries", "Hints", "Minutes", "Notes"].map(h => el("th", { scope: "col" }, h)))), el("tbody", null, rows))));
+  }
+  box.scrollIntoView({ behavior: "smooth" });
+}
+draw();
+})();
+</script>
+</body>
+</html>

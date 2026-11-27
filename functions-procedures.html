@@ -221,6 +221,30 @@ h1.title:focus{outline:none}
 .inote{font-size:15px;color:var(--muted);margin:6px 0 0}
 .inputs label{display:block}
 
+/* progress kit css */
+#kitpanel{margin-top:16px;padding-top:14px;border-top:1px solid #d6d6d6;display:flex;flex-direction:column;gap:8px}
+nav.sections #kitpanel .kitbtn{width:100%;display:block;text-align:center;font-size:16px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;font-weight:700;background:#fff;color:var(--ink)}
+nav.sections #kitpanel .kitbtn.primary{border-color:var(--accent);background:var(--accent);color:#fff}
+nav.sections #kitpanel .kitbtn.primary:hover{background:var(--accent-deep)}
+nav.sections #kitpanel .kitbtn.quiet{border-color:#9a9a9a;font-weight:400}
+.kitname{margin:0;display:flex;flex-direction:column;font-size:16px;gap:2px}
+.kitlbl{font-size:14px;color:var(--muted)}
+nav.sections .kitlink,.kitlink{background:none;border:none;padding:0;width:auto;display:inline;color:var(--accent-deep);text-decoration:underline;font-size:15px;font-weight:400;text-align:left;cursor:pointer}
+nav.sections .kitlink:hover{background:none}
+.kitstatus{margin:0;font-size:15px;color:var(--muted)}
+.kitstatus.warn{color:#8a4b00;font-weight:700}
+.kitnote{font-size:15px;color:var(--muted);margin:6px 0}
+.kitdlg{border:2px solid var(--card-border);border-radius:var(--radius);padding:20px 24px;max-width:460px;width:calc(100% - 32px)}
+.kitdlg::backdrop{background:rgba(0,0,0,.45)}
+.kitdlg h2{margin-top:0}
+.kitdlg input,.kitwho input{display:block;width:100%;max-width:420px;font-size:18px;padding:8px 10px;border:2px solid var(--card-border);border-radius:10px;margin:4px 0}
+.kiterr{color:var(--err-ink);margin:4px 0;font-weight:700}
+.kiterr:empty{display:none}
+.kitwelcome{margin:-6px 0 16px}
+.kitfinname{margin:0 0 8px;font-size:18px}
+#kittoast,#kitnudge{margin:0 0 16px}
+@media (max-width: 880px){#kitpanel{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:8px;padding-top:8px}nav.sections #kitpanel .kitbtn{width:auto}}
+/* end progress kit css */
 </style>
 </head>
 <body>
@@ -266,9 +290,9 @@ for n in range(1, 4):
 print(total)`,
   options: [
       { out: "6", fb: "Yes. `n` is 1, 2, then 3, so `total` is 1 + 2 + 3 = 6. The print is **not indented**, so it runs once, after the loop." },
-      { out: "10", fb: "`range(1, 4)` stops **before** 4, so `n` is only 1, 2 and 3." },
-      { out: "1\n3\n6", fb: "The print is **not indented**, so it isn't inside the loop. It runs once, at the end." },
-      { out: "3", fb: "3 is the last value of `n`. The program prints `total`." }
+      { tag: "range-stop", out: "10", fb: "`range(1, 4)` stops **before** 4, so `n` is only 1, 2 and 3." },
+      { tag: "indentation-scope", out: "1\n3\n6", fb: "The print is **not indented**, so it isn't inside the loop. It runs once, at the end." },
+      { tag: "loop-variable", out: "3", fb: "3 is the last value of `n`. The program prints `total`." }
     ],
   answer: 0 },
 { id: "s1-2", type: "predict", title: "Predict",
@@ -281,10 +305,10 @@ elif age >= 13:
 else:
     print("Too young")`,
   options: [
-      { out: "You can apply", fb: "Is `15 >= 16` True? No, so the first branch is skipped." },
-      { out: "Ask a parent\nToo young", fb: "Only **one** branch of an if, elif, else ever runs. Once one is True, the rest are skipped." },
+      { tag: "selection-logic", out: "You can apply", fb: "Is `15 >= 16` True? No, so the first branch is skipped." },
+      { tag: "selection-logic", out: "Ask a parent\nToo young", fb: "Only **one** branch of an if, elif, else ever runs. Once one is True, the rest are skipped." },
       { out: "Ask a parent", fb: "Yes. `15 >= 16` is False, then `15 >= 13` is True, so that branch runs and the rest are skipped." },
-      { out: "Too young", fb: "`else` only runs if **every** condition above it was False. Check `15 >= 13`." }
+      { tag: "selection-logic", out: "Too young", fb: "`else` only runs if **every** condition above it was False. Check `15 >= 13`." }
     ],
   answer: 2 },
 { id: "s1-3", type: "gap", title: "Fill the gaps",
@@ -303,20 +327,20 @@ while count [[1]] 0:
   prompt: "A program prints the same 4-line menu in **6 different places**. One line of the menu has a spelling mistake. Why does putting the menu in a subroutine help most here?",
   choose: "Choose the best answer:",
   options: [
-      { out: "The program will run faster.", fb: "Speed isn't the point. The computer still runs the same lines." },
+      { tag: "why-subroutines", out: "The program will run faster.", fb: "Speed isn't the point. The computer still runs the same lines." },
       { out: "You fix the spelling in one place, and every call uses the fixed version.", fb: "Yes. This is **easier maintenance**: one change, and all 6 calls use the new version." },
-      { out: "You no longer need to test the program.", fb: "You still need to test. Subroutines make testing **easier**, because you can test each one on its own." },
-      { out: "Python only lets you print a menu from a subroutine.", fb: "Python lets you print anything, anywhere. Subroutines are about organising your code." }
+      { tag: "why-subroutines", out: "You no longer need to test the program.", fb: "You still need to test. Subroutines make testing **easier**, because you can test each one on its own." },
+      { tag: "why-subroutines", out: "Python only lets you print a menu from a subroutine.", fb: "Python lets you print anything, anywhere. Subroutines are about organising your code." }
     ],
   answer: 1 },
 { id: "s1-5", type: "predict", title: "Decomposition",
   prompt: "A team is writing a quiz game. Which plan uses **decomposition**?",
   choose: "Choose the best answer:",
   options: [
-      { out: "Write the whole game as one long program, top to bottom.", fb: "That is one big block, not broken down. It would be hard to test and to share out." },
-      { out: "Copy and paste the question code for every question.", fb: "That repeats code. If one copy has a bug, you have to fix every copy." },
+      { tag: "why-subroutines", out: "Write the whole game as one long program, top to bottom.", fb: "That is one big block, not broken down. It would be hard to test and to share out." },
+      { tag: "why-subroutines", out: "Copy and paste the question code for every question.", fb: "That repeats code. If one copy has a bug, you have to fix every copy." },
       { out: "Split it into subroutines: show_question, check_answer, update_score and show_results.", fb: "Yes. **Decomposition** means breaking a big problem into smaller jobs. Each subroutine can be written and tested on its own, even by different people." },
-      { out: "Ask the best programmer to write it all.", fb: "That is about who writes it, not how the problem is broken down." }
+      { tag: "why-subroutines", out: "Ask the best programmer to write it all.", fb: "That is about who writes it, not how the problem is broken down." }
     ],
   answer: 2 },
 { id: "s1-6", type: "code", kind: "Modify",
@@ -393,10 +417,10 @@ print("Start")
 stars()
 print("End")`,
   options: [
-      { out: "*****\nStart\nEnd", fb: "The def line only **defines** the procedure. Its body runs when it is **called**, which is after Start." },
+      { tag: "def-not-run", out: "*****\nStart\nEnd", fb: "The def line only **defines** the procedure. Its body runs when it is **called**, which is after Start." },
       { out: "Start\n*****\nEnd", fb: "Yes. Python skips over the body when it reads the def. `stars()` calls it between Start and End." },
-      { out: "Start\nEnd", fb: "`stars()` is a **call**, so the body does run." },
-      { out: `Start
+      { tag: "def-not-run", out: "Start\nEnd", fb: "`stars()` is a **call**, so the body does run." },
+      { tag: "quotes-vs-variable", out: `Start
 stars()
 End`, fb: "`stars()` has no quotes, so it isn't text. It is a call that runs the procedure." }
     ],
@@ -409,10 +433,10 @@ End`, fb: "`stars()` has no quotes, so it isn't text. It is a call that runs the
 beep
 print("Done")`,
   options: [
-      { out: "Beep!\nDone", fb: "Look again at `beep`. Without brackets, it isn't a call." },
-      { out: "beep\nDone", fb: "There is no print around `beep`, so its name isn't printed." },
+      { tag: "call-brackets", out: "Beep!\nDone", fb: "Look again at `beep`. Without brackets, it isn't a call." },
+      { tag: "quotes-vs-variable", out: "beep\nDone", fb: "There is no print around `beep`, so its name isn't printed." },
       { out: "Done", fb: "Yes. Without brackets, `beep` just names the subroutine. It is **not a call**, so the body never runs. Python doesn't even give an error, which makes this bug easy to miss. Always add the brackets: `beep()`" },
-      { out: "Beep!\nBeep!\nDone", fb: "The body can run at most once here, and it only runs if there is a call **with brackets**." }
+      { tag: "def-not-run", out: "Beep!\nBeep!\nDone", fb: "The body can run at most once here, and it only runs if there is a call **with brackets**." }
     ],
   answer: 2 },
 { id: "s2-3", type: "predict", title: "Predict",
@@ -422,13 +446,13 @@ print("Done")`,
 def say_hi():
     print("Hi there")`,
   options: [
-      { out: "Hi there", fb: "Python runs from the top. On line 1 it hasn't read the def yet, so it doesn't know `say_hi`." },
-      { out: "(nothing is printed)", fb: "The call on line 1 does try to run. Something goes wrong first." },
-      { out: "Hi there\nHi there", fb: "There is only one call, and it comes too early." },
+      { tag: "define-before-call", out: "Hi there", fb: "Python runs from the top. On line 1 it hasn't read the def yet, so it doesn't know `say_hi`." },
+      { tag: "define-before-call", out: "(nothing is printed)", fb: "The call on line 1 does try to run. Something goes wrong first." },
+      { tag: "define-before-call", out: "Hi there\nHi there", fb: "There is only one call, and it comes too early." },
       { out: "NameError: name 'say_hi' is not defined", fb: "Yes. Python reads from the top. When it reaches `say_hi()` on line 1, the def hasn't happened yet. **Define before you call.**" }
     ],
   answer: 3 },
-{ id: "s2-4", type: "gap", title: "Fill the gaps",
+{ id: "s2-4", type: "gap", tags: ["call-brackets"], title: "Fill the gaps",
   prompt: "Complete the program so it prints a line, then **Menu**, then another line.",
   code: `[[0]] line()[[1]]
     print("----------")
@@ -491,7 +515,7 @@ banner()` },
 
 countdown()
 countdown()` },
-{ id: "s2-8", type: "code", kind: "Fix",
+{ id: "s2-8", type: "code", tags: ["define-before-call", "call-brackets"], kind: "Fix",
   title: "Two bugs",
   plus: true,
   prompt: "This program should print the rules, then **Let's play**, then the rules again. It has **two** bugs. Run it, read the error, and fix both.",
@@ -548,9 +572,9 @@ double(4)
 double(10)`,
   options: [
       { out: "8\n20", fb: "Yes. The first call puts 4 into `n`, the second puts 10 into `n`. Each call prints double." },
-      { out: "4\n10", fb: "Those are the values passed in. The procedure prints `n * 2`." },
-      { out: "n * 2\nn * 2", fb: "`n * 2` has no quotes, so Python works it out." },
-      { out: "8", fb: "There are **two** calls, and each one runs the body." }
+      { tag: "argument-passing", out: "4\n10", fb: "Those are the values passed in. The procedure prints `n * 2`." },
+      { tag: "quotes-vs-variable", out: "n * 2\nn * 2", fb: "`n * 2` has no quotes, so Python works it out." },
+      { tag: "def-not-run", out: "8", fb: "There are **two** calls, and each one runs the body." }
     ],
   answer: 0 },
 { id: "s3-2", type: "predict", title: "Predict",
@@ -561,10 +585,10 @@ double(10)`,
 my_score = 7
 show_score(my_score)`,
   options: [
-      { out: "NameError: name 'points' is not defined", fb: "`points` is the parameter. The call copies a value into it, so it does exist inside the procedure." },
-      { out: "Score: my_score", fb: "`my_score` has no quotes, so its **value** is passed in, not its name." },
+      { tag: "argument-passing", out: "NameError: name 'points' is not defined", fb: "`points` is the parameter. The call copies a value into it, so it does exist inside the procedure." },
+      { tag: "quotes-vs-variable", out: "Score: my_score", fb: "`my_score` has no quotes, so its **value** is passed in, not its name." },
       { out: "Score: 7", fb: "Yes. The names **don't have to match**. The value of `my_score`, 7, is copied into the parameter `points`." },
-      { out: "Score: points", fb: "`points` is inside `str()`, with no quotes, so Python uses the value it holds." }
+      { tag: "quotes-vs-variable", out: "Score: points", fb: "`points` is inside `str()`, with no quotes, so Python uses the value it holds." }
     ],
   answer: 2 },
 { id: "s3-3", type: "predict", title: "Predict",
@@ -575,10 +599,10 @@ show_score(my_score)`,
 subtract(10, 3)
 subtract(3, 10)`,
   options: [
-      { out: "7\n7", fb: "Order matters. In the second call, `a` is 3 and `b` is 10." },
+      { tag: "argument-order", out: "7\n7", fb: "Order matters. In the second call, `a` is 3 and `b` is 10." },
       { out: "7\n-7", fb: "Yes. First call: 10 - 3. Second call: the first value, 3, goes into `a`, so it is 3 - 10." },
       { out: "13\n13", fb: "The procedure takes away: `a - b`." },
-      { out: "7", fb: "There are two calls, so two lines are printed." }
+      { tag: "def-not-run", out: "7", fb: "There are two calls, so two lines are printed." }
     ],
   answer: 1 },
 { id: "s3-4", type: "gap", title: "Fill the gaps",
@@ -607,7 +631,7 @@ total_to(4)`,
   rows: [[["1", 1], ["1", 1]], [["2"], ["3"]], [["3"], ["6"]], [["4"], ["10"]]],
   outputAccept: ["10"],
   hints: ["`n` is 4, so `range(1, n + 1)` is 1, 2, 3, 4.", "Each row, add `i` to the total: 1, then 1 + 2, then…", "The print is after the loop, so it prints the final total once."] },
-{ id: "s3-6", type: "code", kind: "Modify",
+{ id: "s3-6", type: "code", tags: ["argument-order"], kind: "Modify",
   title: "Modify",
   prompt: "Add a second parameter, `room`, so the procedure prints which room to go to. Then change the calls so the program prints the output shown.",
   starter: `def welcome(name):
@@ -702,10 +726,10 @@ tasks: [
 x = triple(5)
 print(x + 1)`,
   options: [
-      { out: "15", fb: "The returned value, 15, is stored in `x`. Then the program prints `x + 1`." },
-      { out: "15\n16", fb: "`return` doesn't print anything. It only hands the value back." },
+      { tag: "use-return-value", out: "15", fb: "The returned value, 15, is stored in `x`. Then the program prints `x + 1`." },
+      { tag: "print-vs-return", out: "15\n16", fb: "`return` doesn't print anything. It only hands the value back." },
       { out: "16", fb: "Yes. `triple(5)` returns 15, which is stored in `x`. Then `x + 1` is printed." },
-      { out: "x + 1", fb: "No quotes, so Python works out `x + 1`." }
+      { tag: "quotes-vs-variable", out: "x + 1", fb: "No quotes, so Python works out `x + 1`." }
     ],
   answer: 2 },
 { id: "s4-2", type: "predict", title: "Predict",
@@ -716,9 +740,9 @@ print(x + 1)`,
 square(4)
 print("Done")`,
   options: [
-      { out: "16\nDone", fb: "The function works out 16 and stores it in `answer`, but it never prints or returns it. The answer is lost." },
+      { tag: "print-vs-return", out: "16\nDone", fb: "The function works out 16 and stores it in `answer`, but it never prints or returns it. The answer is lost." },
       { out: "Done", fb: "Yes. Working out a value isn't the same as showing it or sending it back. Without `print` or `return`, the 16 is lost when the function ends." },
-      { out: "answer\nDone", fb: "There is no print inside the function." },
+      { tag: "quotes-vs-variable", out: "answer\nDone", fb: "There is no print inside the function." },
       { out: "16", fb: "`print(\"Done\")` is in the main program, so it definitely runs." }
     ],
   answer: 1 },
@@ -730,10 +754,10 @@ print("Done")`,
 add_fee(100)
 print("Finished")`,
   options: [
-      { out: "120\nFinished", fb: "`return` sends 120 back, but the call doesn't **store** it or **print** it, so it is thrown away." },
+      { tag: "use-return-value", out: "120\nFinished", fb: "`return` sends 120 back, but the call doesn't **store** it or **print** it, so it is thrown away." },
       { out: "Finished", fb: "Yes. The function returns 120, but the program doesn't use it. To see it, write `print(add_fee(100))` or store it: `cost = add_fee(100)`." },
-      { out: "100\nFinished", fb: "Nothing prints the price. And the value returned would be 120, not 100." },
-      { out: "price + 20\nFinished", fb: "Nothing is printed by the function at all." }
+      { tag: "use-return-value", out: "100\nFinished", fb: "Nothing prints the price. And the value returned would be 120, not 100." },
+      { tag: "print-vs-return", out: "price + 20\nFinished", fb: "Nothing is printed by the function at all." }
     ],
   answer: 1 },
 { id: "s4-4", type: "predict", title: "Predict",
@@ -746,13 +770,13 @@ print("Finished")`,
 print(check(20))
 print(check(9))`,
   options: [
-      { out: "Adult\nChild\nChild", fb: "When `age` is 20, the function returns \"Adult\" and **stops**. The last line of the function never runs for that call." },
-      { out: "Adult\nAdult", fb: "When `age` is 9, `9 >= 18` is False, so the first return is skipped." },
+      { tag: "return-stops", out: "Adult\nChild\nChild", fb: "When `age` is 20, the function returns \"Adult\" and **stops**. The last line of the function never runs for that call." },
+      { tag: "selection-logic", out: "Adult\nAdult", fb: "When `age` is 9, `9 >= 18` is False, so the first return is skipped." },
       { out: "Adult\nChild", fb: "Yes. For 20, it returns \"Adult\" and stops. For 9, the if is False, so it reaches `return \"Child\"`." },
-      { out: "Child\nChild", fb: "For 20, the if is True, so it returns \"Adult\" first." }
+      { tag: "selection-logic", out: "Child\nChild", fb: "For 20, the if is True, so it returns \"Adult\" first." }
     ],
   answer: 2 },
-{ id: "s4-5", type: "gap", title: "Fill the gaps",
+{ id: "s4-5", type: "gap", tags: ["print-vs-return"], title: "Fill the gaps",
   prompt: "Complete the program so it prints **2 cubed is 8**.",
   code: `def cube(n):
     [[0]] n * n * n
@@ -774,7 +798,7 @@ print("2 cubed is " + [[2]](result))`,
   solutions: [[0, 1, 2, 3, 4]],
   output: "Perimeter: 16",
   hints: ["The def comes first, then its body.", "Inside the function, work out `total` **before** you return it.", "Store the returned value in `p`, then print it."] },
-{ id: "s4-7", type: "code", kind: "Fix",
+{ id: "s4-7", type: "code", tags: ["print-vs-return"], kind: "Fix",
   title: "Return, don't print",
   prompt: "This `area` function **prints** its answer, so the program can't use it. Change it so it **returns** the area. Then change the last line so the program prints **Area: 12**.",
   starter: `def area(width, height):
@@ -792,7 +816,7 @@ area(3, 4)`,
     return width * height
 
 print("Area: " + str(area(3, 4)))` },
-{ id: "s4-8", type: "code", kind: "Make",
+{ id: "s4-8", type: "code", tags: ["use-return-value"], kind: "Make",
   title: "Make",
   prompt: "Write a function `to_minutes(hours)` that **returns** the number of minutes in that many hours. Then use it to print **3 hours is 180 minutes**.",
   starter: "# Write your function here\n",
@@ -867,11 +891,11 @@ tasks: [
   choose: "Choose the function:",
   codeOptions: true,
   options: [
-      { out: `def hello():
+      { tag: "function-or-procedure", out: `def hello():
     print("Hello")`, fb: "It prints, but nothing is sent back. That is a **procedure**." },
-      { out: `def show_half(n):
+      { tag: "function-or-procedure", out: `def show_half(n):
     print(n / 2)`, fb: "It works out an answer and prints it, but doesn't **return** it. That is a **procedure**." },
-      { out: `def line(n):
+      { tag: "function-or-procedure", out: `def line(n):
     for i in range(n):
         print("-")`, fb: "A parameter and a loop don't make it a function. Nothing is returned, so it is a **procedure**." },
       { out: `def half(n):
@@ -883,15 +907,15 @@ tasks: [
   choose: "Choose the procedure:",
   codeOptions: true,
   options: [
-      { out: `def total(a, b):
+      { tag: "function-or-procedure", out: `def total(a, b):
     t = a + b
     print(t)
     return t`, fb: "It prints, but it **also returns** `t`. Anything that returns a value is a **function**." },
       { out: `def welcome(name):
     print("Hi " + name)`, fb: "Yes. It does a job (printing) and returns nothing, so it is a **procedure**." },
-      { out: `def is_even(n):
+      { tag: "function-or-procedure", out: `def is_even(n):
     return n % 2 == 0`, fb: "It returns True or False. That is still a returned value, so it is a **function**." },
-      { out: `def double(n):
+      { tag: "function-or-procedure", out: `def double(n):
     return n * 2`, fb: "It returns a value, so it is a **function**." }
     ],
   answer: 1 },
@@ -899,10 +923,10 @@ tasks: [
   prompt: "Sam says: \"If a subroutine prints something, it must be a procedure.\" Is Sam right?",
   choose: "Choose the best answer:",
   options: [
-      { out: "Yes. Printing means it is a procedure.", fb: "Printing doesn't decide it. Look for **return**." },
-      { out: "Yes. Functions are not allowed to print.", fb: "A function can print as well as return. It is still a function." },
+      { tag: "function-or-procedure", out: "Yes. Printing means it is a procedure.", fb: "Printing doesn't decide it. Look for **return**." },
+      { tag: "function-or-procedure", out: "Yes. Functions are not allowed to print.", fb: "A function can print as well as return. It is still a function." },
       { out: "No. If it also returns a value, it is a function.", fb: "Yes. The test is whether it **returns** a value. A subroutine that prints and returns is a function." },
-      { out: "No. Anything written with def is a procedure.", fb: "Both functions and procedures are written with def in Python, so def doesn't tell you which." }
+      { tag: "function-or-procedure", out: "No. Anything written with def is a procedure.", fb: "Both functions and procedures are written with def in Python, so def doesn't tell you which." }
     ],
   answer: 2 },
 { id: "s5-4", type: "predict", title: "Predict",
@@ -918,12 +942,12 @@ show(x)
 show(add_ten(x))`,
   options: [
       { out: "Value: 15\nValue: 25", fb: "Yes. `x` is 15, so `show(x)` prints Value: 15. Then `add_ten(x)` returns 25, which is passed straight into `show`." },
-      { out: "15\nValue: 15\nValue: 25", fb: "`add_ten` **returns** its answer. It doesn't print it." },
-      { out: "Value: 5\nValue: 15", fb: "`x` holds the **returned** value, 5 + 10." },
-      { out: "Value: 15\nValue: 15", fb: "`add_ten(x)` adds another 10 to `x`, so it returns 25." }
+      { tag: "print-vs-return", out: "15\nValue: 15\nValue: 25", fb: "`add_ten` **returns** its answer. It doesn't print it." },
+      { tag: "use-return-value", out: "Value: 5\nValue: 15", fb: "`x` holds the **returned** value, 5 + 10." },
+      { tag: "use-return-value", out: "Value: 15\nValue: 15", fb: "`add_ten(x)` adds another 10 to `x`, so it returns 25." }
     ],
   answer: 0 },
-{ id: "s5-5", type: "gap", title: "Fill the gaps",
+{ id: "s5-5", type: "gap", tags: ["use-return-value"], title: "Fill the gaps",
   prompt: "Complete the **function** and use it, so the program prints **3000 grams**.",
   code: `def kg_to_g(kg):
     [[0]] kg * 1000
@@ -936,7 +960,7 @@ print(str(weight) + " grams")`,
     ],
   output: "3000 grams",
   hints: ["A function sends its answer back with which keyword?", "Call the function with 3 kg, and store the returned value: `kg_to_g(...)`"] },
-{ id: "s5-6", type: "code", kind: "Modify",
+{ id: "s5-6", type: "code", tags: ["print-vs-return", "function-or-procedure"], kind: "Modify",
   title: "Procedure to function",
   prompt: "`show_cost` is a **procedure**. Change it into a **function** called `ticket_cost` that **returns** the cost of the tickets (5 pounds each). Then print **Cost: 20** using the value it returns.",
   starter: `def show_cost(tickets):
@@ -1025,10 +1049,10 @@ tasks: [
 set_score()
 print(score)`,
   options: [
-      { out: "10", fb: "`score` was made **inside** the subroutine, so it is **local**. It is gone once the subroutine ends." },
+      { tag: "local-variables", out: "10", fb: "`score` was made **inside** the subroutine, so it is **local**. It is gone once the subroutine ends." },
       { out: "NameError: name 'score' is not defined", fb: "Yes. `score` is **local** to `set_score`. The main program can't see it. To get it out, the subroutine should **return** it." },
-      { out: "0", fb: "Nothing sets `score` to 0. The main program has no `score` at all." },
-      { out: "score", fb: "`score` has no quotes, so Python looks for a variable with that name." }
+      { tag: "local-variables", out: "0", fb: "Nothing sets `score` to 0. The main program has no `score` at all." },
+      { tag: "quotes-vs-variable", out: "score", fb: "`score` has no quotes, so Python looks for a variable with that name." }
     ],
   answer: 1 },
 { id: "s6-2", type: "predict", title: "Predict",
@@ -1041,13 +1065,13 @@ def change():
 change()
 print(x)`,
   options: [
-      { out: "99", fb: "The `x = 99` inside `change` makes a new **local** `x`. It doesn't touch the global one." },
+      { tag: "local-variables", out: "99", fb: "The `x = 99` inside `change` makes a new **local** `x`. It doesn't touch the global one." },
       { out: "1", fb: "Yes. The `x` inside `change` is a separate **local** variable. The global `x` is still 1." },
-      { out: "NameError: name 'x' is not defined", fb: "`x = 1` is in the main program, so the global `x` exists." },
+      { tag: "local-variables", out: "NameError: name 'x' is not defined", fb: "`x = 1` is in the main program, so the global `x` exists." },
       { out: "1\n99", fb: "There is only one print, in the main program." }
     ],
   answer: 1 },
-{ id: "s6-3", type: "code", kind: "Fix",
+{ id: "s6-3", type: "code", tags: ["local-variables"], kind: "Fix",
   title: "Fix the bug",
   prompt: "This program should print **Hello Priya**, but it gives an error. Run it to see the error. Fix it by making `get_name` a function that **returns** the name.",
   starter: `def get_name():
@@ -1098,10 +1122,10 @@ for i in range(1, 4):
     total = total + square(i)
 print(total)`,
   options: [
-      { out: "6", fb: "That is 1 + 2 + 3. Each number is **squared** first." },
-      { out: "1\n4\n9", fb: "The print is after the loop, so it prints once." },
+      { tag: "use-return-value", out: "6", fb: "That is 1 + 2 + 3. Each number is **squared** first." },
+      { tag: "indentation-scope", out: "1\n4\n9", fb: "The print is after the loop, so it prints once." },
       { out: "14", fb: "Yes. 1 + 4 + 9 = 14. Each time round, `square(i)` returns a value that is added to `total`." },
-      { out: "9", fb: "9 is only the last square. The loop adds them all up." }
+      { tag: "loop-count", out: "9", fb: "9 is only the last square. The loop adds them all up." }
     ],
   answer: 2 },
 { id: "s7-2", type: "trace", title: "Trace table",
@@ -1592,7 +1616,7 @@ function taskPredict(card, ctx){
         success(ctx, box, md(o.fb));
       } else {
         attempt(ctx);
-        if (!r.wrong.includes(i)) r.wrong.push(i); save();
+        if (!r.wrong.includes(i)){ r.wrong.push(i); KIT.wrong(t, i); } save();
         b.classList.add("wrong"); b.querySelector(".olabel").textContent = "Option " + "ABCD"[i] + " · not this one";
         showMsg(box, "bad", "Not this one", md(o.fb) + "<p>Try again.</p>");
       }
@@ -1825,7 +1849,7 @@ function taskCode(card, ctx){
       tests[0].after ? codeBlock(tests[0].after, "Test line added by Check") : null));
   const offNote = el("div", { class:"offline-note", hidden: true });
   card.append(offNote);
-  const ed = makeEditor(r.code != null ? r.code : t.starter, v => { r.code = v; save(); });
+  const ed = makeEditor(r.code != null ? r.code : t.starter, v => { r.code = v; KIT.codeAt(r); save(); });
   const inTa = el("textarea", { id: "inputs-" + t.id, spellcheck:"false", autocomplete:"off", autocapitalize:"off", rows: 4 });
   inTa.value = r.inputs != null ? r.inputs : tests[0].inputs.join("\n");
   inTa.addEventListener("input", ()=>{ r.inputs = inTa.value; save(); });
@@ -1897,7 +1921,7 @@ function taskCode(card, ctx){
     }
     return { kind:"ok", out: res.out };
   }
-  function errorMsg(res, checking){
+  function errorMsg(res, checking){ KIT.runError(t.id, res);
     if (res.kind === "timeout") showMsg(box, "bad", "Your program ran for ever", "<p>It ran for more than 6 seconds and was stopped. That usually means an <strong>infinite loop</strong>: does something inside the loop change the variable in the condition, so it can become False? Python is restarting, which takes a few seconds.</p>");
     else if (res.kind === "toomuch") showMsg(box, "bad", "Too much output", "<p>Your program printed a huge amount, so it was stopped. Is your loop running <strong>for ever</strong>? Check the update line and the condition.</p>");
     else if (res.kind === "noinput") showMsg(box, "bad", "Your program wanted more input", "<p>" + (checking ? md("Your program kept asking after the last input. Check that your loop **stops** when the user types the stop value, or a valid answer.") : md("Your program asked for more input than there is in the **Inputs** box. Add another line, or check that your loop stops when it should.")) + "</p>");
@@ -1921,8 +1945,8 @@ function taskCode(card, ctx){
         if (!sameOut(x.expected, res.out, t.ignoreSpaces)) break;
       }
     }
-    for (const f of (t.forbid || [])) if (new RegExp(f.re).test(code)){ showMsg(box, "info", "Try another way", "<p>" + md(f.msg) + "</p>"); return; }
-    if (printUsesComma(code)){ showMsg(box, "info", "Use + to join, not commas", "<p>" + md("In our lessons we join the parts of a print with **+**, not commas. Put spaces **inside the quotes**, and turn numbers into text with **str()**: `print(\"Total: \" + str(total))`") + "</p>"); return; }
+    for (const f of (t.forbid || [])) if (new RegExp(f.re).test(code)){ KIT.habit(t.id, "forbid"); showMsg(box, "info", "Try another way", "<p>" + md(f.msg) + "</p>"); return; }
+    if (printUsesComma(code)){ KIT.habit(t.id, "comma"); showMsg(box, "info", "Use + to join, not commas", "<p>" + md("In our lessons we join the parts of a print with **+**, not commas. Put spaces **inside the quotes**, and turn numbers into text with **str()**: `print(\"Total: \" + str(total))`") + "</p>"); return; }
     const fail = results.find(x => !sameOut(x.test.expected, x.out, t.ignoreSpaces));
     if (!fail){
       const missing = (t.require || []).find(q => !new RegExp(q.re).test(code));
@@ -2009,11 +2033,369 @@ function renderFinish(main){
   main.append(el("p", { class:"stamp" }, "Summary made " + now.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" }) + " at " + now.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" }) + ". Progress is saved in this browser only."));
 }
 
+
+
+
+
+
+
+
+
+
+/* ===== Progress kit v1: keep this block identical on every Python practice page ===== */
+/* Name, one progress file for all Python pages (save, load with merge), reminders to save,
+   close warning, active time, misconception tags and error tracking. Nothing is sent anywhere. */
+var KIT = (function(){
+const PUPIL_KEY = "bhoa-pupil-v1", FORMAT = "bhoa-python-progress", NUDGE_EVERY = 5, IDLE_MS = 120000, TICK = 5;
+/* Shared by the practice pages (Finish screen) and python-overview.html. Keep identical in both. */
+const TAGS = {
+  "quotes-vs-variable":   ["Text in quotes vs a variable or calculation", "Without quotes, Python uses the value a name holds, or works the calculation out. With quotes, it prints the text exactly."],
+  "indentation-scope":    ["Which lines are inside a loop or if", "Only the indented lines belong to the loop or the if. A line that isn't indented runs once, afterwards."],
+  "loop-variable":        ["What the loop variable holds each time round", "Each time round, the loop variable holds the next character, item or number, one at a time."],
+  "loop-count":           ["How many times a loop runs", "Count the characters, items or numbers. The indented lines run once for each one."],
+  "range-start":          ["range() starts at 0, and the start number is included", "range(4) starts at 0. range(2, 6) starts at 2, and 2 is included."],
+  "range-stop":           ["range() stops before the stop number", "range() stops before the stop number: range(1, 4) gives 1, 2, 3."],
+  "range-step":           ["Steps and counting down with range()", "The third number is the step. A negative step counts down, and the stop number is still never reached."],
+  "condition-boundary":   ["< or <= at the edge of a condition", "Check the last value carefully: does < or <= let it through?"],
+  "condition-first":      ["A while condition is checked before the loop runs", "A while loop checks its condition first, so it can run zero times."],
+  "update-order":         ["The order of lines inside a loop", "Trace the lines in order: does the print come before or after the update?"],
+  "infinite-loop":        ["Why a loop never ends", "Something inside the loop must change the variable in the condition, so it can become False."],
+  "selection-logic":      ["Which branch of an if runs", "Only one branch of an if, elif and else runs: the first one whose condition is True."],
+  "plus-adds-or-joins":   ["+ adds numbers but joins text", "+ adds two numbers, but joins two pieces of text."],
+  "index-from-zero":      ["List indexes start at 0", "The first item is at index 0, so index 1 is the second item."],
+  "index-one-item":       ["An index gives one item", "An index picks one item from the list, not the whole list."],
+  "index-vs-value":       ["An index is a position, not a value", "The number in square brackets is a position. In a for loop over a list, the variable holds the items themselves."],
+  "append-vs-change":     ["append adds; an index with = replaces", "append adds a new item to the end. names[2] = \"x\" replaces the item at index 2."],
+  "row-then-item":        ["2D lists: the row comes first", "In a 2D list, the first index picks the row and the second picks the item in it."],
+  "rows-are-lists":       ["2D lists: each row is a list", "Each row of a 2D list is a list of its own. len() counts the rows."],
+  "def-not-run":          ["def doesn't run the code until it's called", "def only defines a subroutine. Its body runs each time it is called."],
+  "call-brackets":        ["A call needs brackets", "To call a subroutine, write its name with brackets: greet()."],
+  "define-before-call":   ["Define a subroutine before calling it", "Python reads from the top, so the def must come before the first call."],
+  "argument-passing":     ["Passing values in: names don't have to match", "The value in the call is copied into the parameter. The names don't have to match."],
+  "argument-order":       ["Passing values in: they are matched in order", "Values are matched in order: the first value goes into the first parameter."],
+  "print-vs-return":      ["print vs return", "print shows a value on the screen. return sends it back to the program so it can be used."],
+  "use-return-value":     ["Using a returned value", "Store a returned value in a variable, print it, or use it in a calculation. Otherwise it is lost."],
+  "return-stops":         ["return stops the function", "As soon as Python reaches return, the function stops."],
+  "function-or-procedure":["Telling a function from a procedure", "Ask: does it send a value back with return? If yes, it is a function. If not, it is a procedure."],
+  "local-variables":      ["Local and global variables", "A variable made inside a subroutine is local: the rest of the program can't see it. Return the value instead."],
+  "why-subroutines":      ["Why we use subroutines", "Subroutines let you reuse code, break a problem into parts, and test and fix each part on its own."]
+};
+const ERR_LABELS = {
+  "indentation": "Indentation", "colon": "Missing colon", "str-join": "Joining text and numbers without str()",
+  "brackets": "Brackets", "quotes": "Quote marks", "equals": "= instead of ==", "name": "Unknown names (spelling, or used before created)",
+  "no-return": "Using a function that didn't return", "arguments": "Wrong number of values passed in", "index": "List index out of range",
+  "int-input": "int() given text", "infinite-loop": "Loops that never end", "no-input": "Asked for more input than given",
+  "syntax": "Other syntax errors", "other": "Other errors", "comma": "Commas in print instead of +", "forbid": "A shortcut the task asked them not to use"
+};
+function taskSecs(r){ let n = 0; if (r && r.secs) for (const v of Object.values(r.secs)) n += v; return n; }
+function pageSecs(st){ let n = 0; for (const r of Object.values(st.tasks || {})) n += taskSecs(r); if (st.pageSecs) for (const v of Object.values(st.pageSecs)) n += v; return n; }
+/* Misconception evidence across all of one pupil's pages.
+   A hit: a wrong predict option with that tag, or a tagged task where the answer was shown or it took 3+ tries.
+   Resolved: a later task with that tag done first time, with no hints. */
+function tagEvidence(pages){
+  const ev = {};
+  const get = (tag) => ev[tag] || (ev[tag] = { hits: [], oks: [], strong: false });
+  for (const st of Object.values(pages)){
+    if (!st || !st.meta) continue;
+    for (const sec of st.meta.sections) for (const mt of sec.tasks){
+      const r = (st.tasks || {})[mt.id]; if (!r) continue;
+      const when = r.doneAt || st.updatedAt || 0;
+      for (const h of (r.tags || [])) get(h.tag).hits.push({ at: h.at || when, task: mt.id, page: st.meta.title });
+      if ((mt.ttags || []).length && (r.status === "helped" || (r.attempts || 0) >= 3))
+        for (const tag of mt.ttags){ const e = get(tag); e.hits.push({ at: when, task: mt.id, page: st.meta.title }); e.strong = true; }
+      if (r.status === "done" && !(r.attempts || 0) && !(r.hints || 0))
+        for (const tag of (mt.tags || [])) get(tag).oks.push(when);
+    }
+  }
+  const out = [];
+  for (const [tag, e] of Object.entries(ev)){
+    if (!e.hits.length) continue;
+    const last = Math.max(...e.hits.map(h => h.at || 0));
+    const resolved = e.oks.some(t => t > last);
+    const level = resolved ? "resolved" : (e.hits.length >= 2 || e.strong) ? "showing" : "once";
+    out.push({ tag, level, hits: e.hits });
+  }
+  return out;
+}
+/* Merging progress: the better result wins for each task; counts, tags, errors and time are combined without double counting. */
+function rank(s){ return s === "done" ? 2 : s === "helped" ? 1 : 0; }
+function maxMap(a, b){ const m = {}; for (const src of [a || {}, b || {}]) for (const [k, v] of Object.entries(src)) m[k] = Math.max(m[k] || 0, v); return m; }
+function mergeTask(x, y, yNewer){
+  if (!x) return y; if (!y) return x;
+  const rx = rank(x.status), ry = rank(y.status);
+  const base = (ry > rx || (ry === rx && yNewer)) ? y : x, other = base === y ? x : y;
+  const m = Object.assign({}, other, base);
+  m.attempts = Math.max(x.attempts || 0, y.attempts || 0);
+  m.hints = Math.max(x.hints || 0, y.hints || 0);
+  if (x.revealed || y.revealed) m.revealed = true;
+  if (x.wrong || y.wrong) m.wrong = [...new Set([...(x.wrong || []), ...(y.wrong || [])])];
+  if (x.tags || y.tags){ const seen = new Set(); m.tags = [...(x.tags || []), ...(y.tags || [])].filter(z => { const k = z.tag + "@" + z.at; if (seen.has(k)) return false; seen.add(k); return true; }); }
+  for (const f of ["errs", "habits", "secs"]) if (x[f] || y[f]) m[f] = maxMap(x[f], y[f]);
+  if (x.code != null && y.code != null){ const yc = (y.codeAt || 0) > (x.codeAt || 0); m.code = yc ? y.code : x.code; m.codeAt = Math.max(x.codeAt || 0, y.codeAt || 0); }
+  if (x.doneAt || y.doneAt) m.doneAt = base.doneAt || other.doneAt;
+  return m;
+}
+function mergeState(a, b){
+  if (!a) return b; if (!b) return a;
+  const yNewer = (b.updatedAt || 0) > (a.updatedAt || 0);
+  const m = Object.assign({}, a);
+  m.tasks = {};
+  for (const id of new Set([...Object.keys(a.tasks || {}), ...Object.keys(b.tasks || {})])) m.tasks[id] = mergeTask((a.tasks || {})[id], (b.tasks || {})[id], yNewer);
+  m.pageSecs = maxMap(a.pageSecs, b.pageSecs);
+  m.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
+  m.lastActive = Math.max(a.lastActive || 0, b.lastActive || 0);
+  if (a.started && b.started) m.started = a.started < b.started ? a.started : b.started; else m.started = a.started || b.started || null;
+  m.meta = a.meta || b.meta;
+  return m;
+}
+
+let quiet = false, blocked = false, lastAct = Date.now(), ticks = 0, memPupil = null;
+function readPupil(){
+  let p = memPupil ? JSON.parse(memPupil) : {};
+  if (!memPupil) try { p = JSON.parse(localStorage.getItem(PUPIL_KEY) || "{}") || {}; } catch(e){}
+  return Object.assign({ name:"", dev:"", lastExport:null, doneSince:0, nextNudge:NUDGE_EVERY, dirty:false }, p);
+}
+function writePupil(p){ try { localStorage.setItem(PUPIL_KEY, JSON.stringify(p)); memPupil = null; } catch(e){ memPupil = JSON.stringify(p); } }
+function updPupil(f){ const p = readPupil(); f(p); writePupil(p); return p; }
+if (!readPupil().dev) updPupil(p => { p.dev = Math.random().toString(36).slice(2, 10); });
+const DEV = readPupil().dev;
+function normName(s){ return String(s || "").toLowerCase().replace(/[^a-zÀ-ɏ]+/g, " ").trim(); }
+
+/* ---- page description, so a progress file explains itself ---- */
+function pageMeta(){
+  return { python: true, v: 1, title: ($(".brand") || {}).textContent || document.title, file: location.pathname.split("/").pop() || "",
+    sections: SECTIONS.map(s => ({ id: s.id, title: s.title, tasks: s.tasks.map(t => {
+      const tags = new Set(t.tags || []);
+      (t.options || []).forEach((o, i) => { if (o.tag && i !== t.answer) tags.add(o.tag); });
+      return { id: t.id, title: t.title, type: t.type, kind: t.kind || null, plus: !!t.plus, tags: [...tags], ttags: t.tags || [] };
+    }) })) };
+}
+state.meta = pageMeta();
+
+/* ---- wrap engine functions (all declared in this same scope) ---- */
+const _save = save;
+save = function(){ if (blocked) return; if (!quiet) state.updatedAt = Date.now(); _save(); };
+function quietSave(){ quiet = true; save(); quiet = false; }
+const _setStatus = setStatus;
+setStatus = function(id, s){
+  const before = (state.tasks[id] || {}).status;
+  _setStatus(id, s);
+  const r = state.tasks[id];
+  if (r && r.status !== before){
+    r.doneAt = Date.now(); save();
+    const p = updPupil(p => { p.doneSince = (p.doneSince || 0) + 1; p.dirty = true; });
+    refresh();
+    if (p.doneSince >= (p.nextNudge || NUDGE_EVERY)) setTimeout(showNudge, 400);
+  }
+};
+const _buildNav = buildNav;
+buildNav = function(){ _buildNav(); mountPanel(); };
+const _refreshChrome = refreshChrome;
+refreshChrome = function(){ _refreshChrome(); refresh(); };
+const _renderIntro = renderIntro;
+renderIntro = function(main){ _renderIntro(main); introExtras(main); };
+const _renderFinish = renderFinish;
+renderFinish = function(main){ _renderFinish(main); finishExtras(main); };
+
+/* ---- recorders called from small hooks in the engine ---- */
+function wrong(t, i){
+  const o = t.options && t.options[i]; if (!o || !o.tag || isDone(t.id)) return;
+  const r = ts(t.id); (r.tags = r.tags || []).push({ tag: o.tag, at: Date.now() });
+}
+function errCategory(res){
+  if (res.kind === "timeout" || res.kind === "toomuch") return "infinite-loop";
+  if (res.kind === "noinput") return "no-input";
+  const s = (res.ex && (res.ex.last || "")) || "";
+  const rules = [[/Indentation|unindent|inconsistent use of tabs/, "indentation"], [/expected ':'/, "colon"], [/NoneType/, "no-return"],
+    [/can only concatenate str|unsupported operand type\(s\) for \+: '(int|str)' and '(int|str)'/, "str-join"],
+    [/positional argument/, "arguments"], [/NameError/, "name"], [/IndexError/, "index"], [/invalid literal for int/, "int-input"],
+    [/never closed|unmatched|does not match|unexpected EOF/, "brackets"], [/unterminated string|EOL while scanning/, "quotes"],
+    [/Maybe you meant '=='/, "equals"], [/SyntaxError/, "syntax"]];
+  for (const [re, c] of rules) if (re.test(s)) return c;
+  return "other";
+}
+function runError(id, res){
+  if (!res || res.kind === "ok") return;
+  const r = ts(id), c = errCategory(res); r.errs = r.errs || {}; r.errs[c] = (r.errs[c] || 0) + 1; save();
+}
+function habit(id, kind){ const r = ts(id); r.habits = r.habits || {}; r.habits[kind] = (r.habits[kind] || 0) + 1; save(); }
+
+/* ---- active time: counts only while this tab is visible and the pupil was active in the last 2 minutes ---- */
+["pointerdown", "keydown", "wheel", "scroll", "touchstart", "mousemove"].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+setInterval(() => {
+  if (document.hidden || Date.now() - lastAct > IDLE_MS) return;
+  const v = state.view, sec = SECTIONS.find(s => s.id === v.page);
+  let bucket;
+  if (sec){ const t = sec.tasks[Math.min(v.task || 0, sec.tasks.length - 1)]; const r = ts(t.id); bucket = r.secs = r.secs || {}; }
+  else bucket = state.pageSecs = state.pageSecs || {};
+  bucket[DEV] = (bucket[DEV] || 0) + TICK;
+  state.lastActive = Date.now();
+  if (++ticks % 6 === 0) quietSave();
+}, TICK * 1000);
+addEventListener("pagehide", () => { quietSave(); });
+
+/* ---- close warning when tasks have been done since the last save to a file ---- */
+addEventListener("beforeunload", e => { if (!blocked && readPupil().dirty){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ---- collect, merge, export, import ---- */
+function isPythonState(k, v){ return /^bhoa-/.test(k) && k !== PUPIL_KEY && !/y11mock/.test(k) && v && typeof v === "object" && v.tasks && typeof v.tasks === "object"; }
+function lsKeys(){ const a = []; try { for (let i = 0; i < localStorage.length; i++) a.push(localStorage.key(i)); } catch(e){} return a; }
+function lsGet(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+function collect(){
+  const pages = {};
+  for (const k of lsKeys()){ const v = lsGet(k); if (isPythonState(k, v)) pages[k] = v; }
+  pages[STORE_KEY] = state;
+  return pages;
+}
+function fileName(name){ return "python-practice-" + (String(name).trim().replace(/[^A-Za-z0-9À-ɏ]+/g, "-").replace(/^-+|-+$/g, "") || "progress") + ".json"; }
+function buildExport(){
+  state.meta = pageMeta(); quietSave();
+  return { format: FORMAT, version: 1, name: readPupil().name, exportedAt: new Date().toISOString(), device: DEV, pages: collect() };
+}
+function exportFile(){
+  const p = readPupil();
+  if (!p.name){ askName(exportFile); return; }
+  const data = buildExport();
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+  const a = el("a", { href: url, download: fileName(p.name) }); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  updPupil(q => { q.lastExport = data.exportedAt; q.doneSince = 0; q.nextNudge = NUDGE_EVERY; q.dirty = false; });
+  const n = $("#kitnudge"); if (n) n.remove();
+  refresh();
+  toast("Saved " + fileName(p.name) + ". It is usually in your **Downloads** folder: move it to **OneDrive**, or hand it in on **Teams**.");
+}
+function pickFile(){
+  const inp = el("input", { type: "file", accept: ".json,application/json", hidden: true });
+  inp.addEventListener("change", () => { const f = inp.files && inp.files[0]; inp.remove(); if (f) f.text().then(loadText, () => toast("That file couldn't be read.")); });
+  document.body.append(inp); inp.click();
+}
+function loadText(text){
+  let d = null; try { d = JSON.parse(text); } catch(e){}
+  if (!d || d.format !== FORMAT || !d.pages){ toast("That isn't a Python practice progress file. Look for a file called **python-practice-** followed by your name."); return; }
+  const p = readPupil();
+  if (p.name && d.name && normName(p.name) !== normName(d.name)){
+    if (!confirm("This file belongs to " + d.name + ", but this computer has " + p.name + "'s progress. Loading it will mix the two together.\n\nLoad it anyway?")) return;
+  }
+  let n = 0;
+  for (const [k, v] of Object.entries(d.pages)){
+    if (!isPythonState(k, v)) continue;
+    n++;
+    if (k === STORE_KEY){ state = mergeState(state, v); state.meta = pageMeta(); }
+    else { const cur = lsGet(k); try { localStorage.setItem(k, JSON.stringify(mergeState(cur, v))); } catch(e){} }
+  }
+  if (!p.name && d.name) updPupil(q => { q.name = d.name; });
+  save(); render();
+  toast("Progress loaded from your file: " + n + " page" + (n === 1 ? "" : "s") + ". Anything you had already done on this computer has been kept too.");
+}
+function startFresh(){
+  if (!confirm("Start fresh?\n\nThis removes the name and all Python practice progress from this computer. If this is your work, press Cancel and save your progress file first.")) return;
+  blocked = true;
+  const keys = lsKeys().filter(k => k === PUPIL_KEY || isPythonState(k, lsGet(k)));
+  keys.forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+  location.reload();
+}
+
+/* ---- name ---- */
+function askName(then){
+  const d = el("dialog", { class: "kitdlg", "aria-labelledby": "kitdlgh" });
+  const inp = el("input", { type: "text", id: "kitname", maxlength: "60", autocomplete: "name", value: readPupil().name });
+  const err = el("p", { class: "kiterr", role: "alert" });
+  const ok = () => { const v = inp.value.trim().replace(/\s+/g, " "); if (v.length < 2){ err.textContent = "Type your first name and surname."; inp.focus(); return; } updPupil(p => { p.name = v; }); d.close(); d.remove(); refresh(); render(); if (then) then(); };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); ok(); } });
+  inp.addEventListener("input", () => { err.textContent = ""; });
+  d.append(el("h2", { id: "kitdlgh" }, "What's your name?"),
+    el("label", { for: "kitname", class: "lbl" }, "First name and surname"), inp, err,
+    el("p", { class: "kitnote" }, "It is only kept on this computer and in your progress file, so your teacher knows whose work it is."),
+    el("div", { class: "btnrow" }, el("button", { class: "btn primary", onclick: ok }, "Save my name"), el("button", { class: "btn quiet", onclick: () => { d.close(); d.remove(); } }, "Cancel")));
+  document.body.append(d); d.showModal(); inp.focus();
+}
+
+/* ---- sidebar panel ---- */
+function ago(iso){
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (m < 1) return "just now"; if (m < 60) return m + " minute" + (m === 1 ? "" : "s") + " ago";
+  const h = Math.round(m / 60); if (h < 24) return h + " hour" + (h === 1 ? "" : "s") + " ago";
+  const dd = Math.round(h / 24); return dd + " day" + (dd === 1 ? "" : "s") + " ago";
+}
+function mountPanel(){
+  const nav = $("nav.sections"); if (!nav || $("#kitpanel")) return;
+  nav.append(el("div", { id: "kitpanel", "aria-label": "Your progress file" }));
+  refresh();
+}
+function refresh(){
+  const box = $("#kitpanel"); if (!box) return;
+  const p = readPupil(); box.innerHTML = "";
+  if (p.name) box.append(el("p", { class: "kitname" }, el("span", { class: "kitlbl" }, "Your name"), el("b", null, p.name), el("button", { class: "kitlink", onclick: startFresh }, "Not you? Start fresh")));
+  else box.append(el("button", { class: "btn quiet kitbtn", onclick: () => askName() }, "Add your name"));
+  box.append(el("button", { class: "btn primary kitbtn", onclick: exportFile }, "⤓ Save my progress"),
+             el("button", { class: "btn quiet kitbtn", onclick: pickFile }, "⤒ Load progress"));
+  const warn = p.doneSince > 0;
+  box.append(el("p", { class: "kitstatus" + (warn ? " warn" : "") }, p.lastExport ? "Last saved " + ago(p.lastExport) + "." + (warn ? " " + p.doneSince + " task" + (p.doneSince === 1 ? "" : "s") + " done since." : "") : warn ? "Not saved to a file yet. " + p.doneSince + " task" + (p.doneSince === 1 ? "" : "s") + " done." : "Save at the end of every lesson."));
+}
+
+/* ---- reminders and messages ---- */
+function toast(text){
+  const old = $("#kittoast"); if (old) old.remove();
+  const t = el("div", { id: "kittoast", class: "msg info", role: "status" }, el("p", { html: md(text) }), el("button", { class: "btn quiet", onclick: () => t.remove() }, "OK"));
+  const main = $("main"); main.prepend(t); t.scrollIntoView({ block: "nearest" });
+}
+function showNudge(){
+  if ($("#kitnudge")) return;
+  const p = readPupil();
+  const card = el("div", { id: "kitnudge", class: "msg info", role: "status" },
+    el("h3", null, "Time to save"),
+    el("p", { html: md("You've done **" + p.doneSince + " tasks** since you last saved. Save your progress so you can carry on from any computer, and hand it in on Teams.") }),
+    el("div", { class: "btnrow" }, el("button", { class: "btn primary", onclick: exportFile }, "⤓ Save now"),
+      el("button", { class: "btn quiet", onclick: () => { updPupil(q => { q.nextNudge = (q.doneSince || 0) + NUDGE_EVERY; }); card.remove(); } }, "Later")));
+  const nn = $(".nav-next"); if (nn) nn.before(card); else $("main").append(card);
+}
+
+/* ---- intro and finish additions ---- */
+function introExtras(main){
+  const steps = $("ol.steps", main);
+  if (steps) steps.append(el("li", { html: md("At the end of each lesson, press **Save my progress** (in the menu). It saves **all** your Python pages in one file. Hand it in on Teams, and use **Load progress** to carry on from another computer.") }));
+  const p = readPupil();
+  const head = $(".sechead", main);
+  if (!p.name){
+    const inp = el("input", { type: "text", id: "kitintroname", maxlength: "60", autocomplete: "name" });
+    const err = el("p", { class: "kiterr", role: "alert" });
+    const go2 = () => { const v = inp.value.trim().replace(/\s+/g, " "); if (v.length < 2){ err.textContent = "Type your first name and surname."; inp.focus(); return; } updPupil(q => { q.name = v; }); refresh(); render(); };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") go2(); });
+    inp.addEventListener("input", () => { err.textContent = ""; });
+    const card = el("div", { class: "card kitwho" }, el("h2", null, "What's your name?"),
+      el("label", { for: "kitintroname", class: "lbl" }, "First name and surname"), inp, err,
+      el("p", { class: "kitnote" }, "It is only kept on this computer and in your progress file. Coming from another computer? Load your file instead."),
+      el("div", { class: "btnrow" }, el("button", { class: "btn primary", onclick: go2 }, "Save my name"), el("button", { class: "btn quiet", onclick: pickFile }, "⤒ Load my file")));
+    if (head) head.after(card); else main.prepend(card);
+  } else if (head) head.after(el("p", { class: "kitwelcome", html: md("Welcome, **" + p.name + "**. ") }, el("button", { class: "kitlink", onclick: startFresh }, "Not you? Start fresh")));
+}
+function finishExtras(main){
+  const p = readPupil();
+  const card = $(".card", main);
+  const mins = Math.round(pageSecs(state) / 60);
+  const big = $(".bigstat", main);
+  if (big) big.append(el("div", null, el("b", null, String(mins)), "minutes on this page"));
+  if (card && p.name) card.querySelector("h2").after(el("p", { class: "kitfinname" }, "Name: ", el("b", null, p.name)));
+  const sv = el("div", { class: "card kitfin" }, el("h2", null, "Save and hand in"),
+    el("ol", { class: "steps" },
+      el("li", { html: md("Press **Save my progress**. The file covers **all** your Python pages.") }),
+      el("li", { html: md("Hand in the file on **Teams**, and keep a copy in **OneDrive**.") })),
+    el("div", { class: "btnrow" }, el("button", { class: "btn primary", onclick: exportFile }, "⤓ Save my progress")));
+  const watch = tagEvidence(collect()).filter(x => x.level === "showing").slice(0, 5);
+  if (watch.length) sv.append(el("h3", null, "Things to watch"),
+    el("p", { class: "kitnote" }, "Ideas that tripped you up. Keep them in mind; they will come up again."),
+    el("ul", { class: "qs" }, watch.map(w => el("li", { html: md("**" + (TAGS[w.tag] || [w.tag])[0] + ".** " + ((TAGS[w.tag] || [])[1] || "")) }))));
+  if (card) card.after(sv); else main.append(sv);
+}
+return { wrong, runError, habit, codeAt: (r) => { r.codeAt = Date.now(); },
+  test: { buildExport, loadText, mergeState, collect, tagEvidence, readPupil, showNudge } };
+})();
+/* ===== end progress kit ===== */
 /* ---------- boot ---------- */
 buildNav();
 render();
 startPy();
-window.__app = { SECTIONS, get state(){ return state; }, PY, runPy, explainError, go };
+window.__app = { SECTIONS, get state(){ return state; }, PY, runPy, explainError, go, KIT };
 })();
 
 </script>
